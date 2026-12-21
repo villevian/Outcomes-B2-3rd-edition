@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1A · Teacher's Lesson Plan — What kind of things are you into?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --teacher:#a34848; --teacher-tint:#faf1f1; --teacher-soft:#f5e0e0;
+  --aim:#2b6b7a; --aim-tint:#e6f1f3;
+  --script:#5a8a71; --script-tint:#eef5f0;
+  --answer:#876f0a; --answer-tint:#fff8de;
+  --tip:#7a4a8a; --tip-tint:#f3ecf7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* TOP RIBBON — distinct teacher style */
+.ribbon{background:var(--teacher);color:white;padding:10px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.ribbon-left{display:flex;align-items:center;gap:10px}
+.ribbon-badge{background:white;color:var(--teacher);padding:3px 10px;font-weight:800;font-size:11px;letter-spacing:0.14em}
+.ribbon-title{font-size:13.5px;font-weight:600}
+.ribbon-right{display:flex;gap:6px;flex-wrap:wrap}
+.ribbon-right a{background:rgba(255,255,255,0.15);color:white;padding:5px 12px;text-decoration:none;font-size:12px;font-weight:600;border-radius:3px;transition:background .15s}
+.ribbon-right a:hover{background:rgba(255,255,255,0.3)}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+
+/* LESSON HEADER */
+.lesson-head{max-width:1200px;margin:0 auto;padding:24px 40px 20px}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:32px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-bottom:8px}
+.lesson-sub{font-size:14px;color:var(--muted);margin-bottom:16px}
+.lesson-sub strong{color:var(--ink)}
+
+/* LESSON OUTCOMES + TIMING GRID */
+.header-grid{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-top:20px}
+@media (max-width:860px){.header-grid{grid-template-columns:1fr}}
+.outcomes-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:18px 22px}
+.outcomes-head{font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.outcomes-card ul{list-style:none;font-size:14px;line-height:1.7}
+.outcomes-card li{padding:2px 0 2px 16px;position:relative;color:var(--ink)}
+.outcomes-card li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+
+.timing-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teacher);padding:18px 22px}
+.timing-card .t-head{font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--teacher);margin-bottom:10px}
+.timing-card .t-total{font-size:28px;font-weight:800;color:var(--ink);line-height:1;margin-bottom:12px}
+.timing-list{list-style:none;font-size:12.5px;line-height:1.6}
+.timing-list li{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dotted var(--line)}
+.timing-list li:last-child{border-bottom:none}
+.timing-list li .ta{color:var(--ink);font-weight:500}
+.timing-list li .tb{color:var(--teacher);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* MAIN SECTIONS */
+main{max-width:1200px;margin:0 auto;padding:36px 40px 20px}
+
+.section{margin-bottom:48px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teacher);padding:0;overflow:hidden}
+.section-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding:20px 28px;
+  background:linear-gradient(180deg, var(--teacher-tint) 0%, white 100%);
+  border-bottom:1px solid var(--teacher-soft);
+  flex-wrap:wrap;
+}
+.section-head-left{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.section-n{
+  background:var(--teacher);color:white;
+  width:38px;height:38px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:16px;
+  flex-shrink:0;
+}
+.section-kind{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--teacher);background:white;padding:3px 8px;border:1px solid var(--teacher-soft)}
+.section-name{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-0.015em}
+.section-meta{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+.section-meta .time{color:var(--teacher);font-weight:800;font-size:14px}
+.section-meta .open-s{color:var(--teacher);text-decoration:none;border:1px solid var(--teacher);padding:5px 12px;font-size:11.5px;letter-spacing:0.04em}
+.section-meta .open-s:hover{background:var(--teacher);color:white}
+
+.section-body{padding:28px}
+
+/* AIM BOX */
+.aim{
+  background:var(--aim-tint);border:1px solid #c8dde2;
+  border-left:4px solid var(--aim);
+  padding:14px 18px;margin-bottom:22px;
+}
+.aim-label{font-size:10.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--aim);margin-bottom:5px}
+.aim-text{font-size:14px;line-height:1.55;color:var(--ink)}
+
+/* EXERCISE BLOCK */
+.ex{margin-bottom:28px;padding-bottom:20px;border-bottom:1px dashed var(--line)}
+.ex:last-child{border-bottom:none;margin-bottom:0}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.ex-num{font-size:24px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-title{font-size:16px;font-weight:700;color:var(--ink);line-height:1.4}
+.ex-time{margin-left:auto;font-size:12px;color:var(--teacher);font-weight:700;background:var(--teacher-tint);padding:3px 10px;border-radius:3px;white-space:nowrap}
+
+/* WHAT TO DO — teacher procedure */
+.procedure{
+  background:#fafaf7;border:1px solid var(--line);
+  padding:14px 18px;margin-bottom:14px;
+}
+.procedure-label{font-size:10.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.procedure-steps{list-style:none;counter-reset:ps}
+.procedure-steps li{
+  counter-increment:ps;
+  padding:6px 0 6px 28px;
+  position:relative;
+  font-size:14px;line-height:1.55;color:var(--ink);
+}
+.procedure-steps li::before{
+  content:counter(ps);
+  position:absolute;left:0;top:7px;
+  width:20px;height:20px;background:var(--ink);color:white;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+}
+.procedure-steps li em{font-style:italic;color:#444}
+.procedure-steps li strong{font-weight:700}
+
+/* TEACHER SCRIPT — what to say, verbatim */
+.script{
+  background:var(--script-tint);border:1px solid #cde0d4;
+  border-left:4px solid var(--script);
+  padding:14px 18px;margin-bottom:14px;
+}
+.script-label{font-size:10.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--script);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.script-label::before{content:'🗣';font-size:14px}
+.script-lines{display:grid;gap:7px}
+.script-lines .line{
+  font-size:13.5px;line-height:1.55;color:var(--ink);
+  font-style:italic;padding-left:12px;border-left:2px solid #cde0d4;
+}
+.script-lines .line.direct{font-style:normal;color:var(--script);font-weight:600;border-left-color:var(--script)}
+
+/* ANSWER KEY */
+.answer{
+  background:var(--answer-tint);border:1px solid #f0d47a;
+  border-left:4px solid var(--answer);
+  padding:14px 18px;margin-bottom:14px;
+}
+.answer-label{font-size:10.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--answer);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.answer-label::before{content:'✓';font-size:14px;color:var(--answer)}
+.answer-list{list-style:none;counter-reset:al;display:grid;gap:4px}
+.answer-list li{counter-increment:al;padding:3px 0 3px 26px;position:relative;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.answer-list li::before{content:counter(al);position:absolute;left:0;top:3px;font-weight:700;color:var(--answer);min-width:20px}
+.answer-list li strong{color:var(--answer);font-weight:700}
+.answer-list li em{font-style:italic;color:#555}
+.answer-text{font-size:14px;line-height:1.6;color:var(--ink)}
+.answer-text strong{color:var(--answer)}
+
+/* TIPS / EXTRA / LANGUAGE NOTES */
+.tip{
+  background:var(--tip-tint);border:1px solid #ddd0e5;
+  border-left:4px solid var(--tip);
+  padding:14px 18px;margin-bottom:14px;
+}
+.tip-label{font-size:10.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--tip);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.tip-label.extra::before{content:'➕';font-size:12px}
+.tip-label.language::before{content:'📖';font-size:12px}
+.tip-label.watch::before{content:'⚠';font-size:12px}
+.tip-label.culture::before{content:'🌍';font-size:12px}
+.tip-text{font-size:13.5px;line-height:1.6;color:var(--ink)}
+.tip-text ul{list-style:none;margin-top:6px}
+.tip-text ul li{padding:2px 0 2px 12px;position:relative}
+.tip-text ul li::before{content:'·';position:absolute;left:0;color:var(--tip);font-weight:800}
+.tip-text em{font-style:italic;color:#555}
+.tip-text strong{font-weight:700}
+
+/* AUDIO SCRIPT INSET */
+.audio-script{
+  background:white;border:1px solid var(--line);
+  padding:14px 18px;margin:12px 0 14px;
+}
+.audio-script-label{font-size:10.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.audio-script-label::before{content:'🎧';font-size:12px}
+.as-list{list-style:none;counter-reset:asc;display:grid;gap:8px}
+.as-list li{counter-increment:asc;padding:4px 0 4px 26px;position:relative;font-size:13px;line-height:1.55;color:var(--ink)}
+.as-list li::before{content:counter(asc);position:absolute;left:0;top:4px;font-weight:700;color:var(--muted);min-width:20px}
+.as-list li strong{font-weight:700;background:var(--yellow-soft);padding:1px 4px}
+
+/* MINI AUDIO (preview inline) */
+.mini-audio{margin:10px 0 14px}
+.mini-audio audio{width:100%;max-width:520px}
+
+/* STICKY CHECKLIST */
+.checklist-sticky{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);
+  background:white;border:1px solid var(--line);
+  padding:14px 16px;width:220px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  z-index:50;
+  max-height:70vh;overflow-y:auto;
+}
+.checklist-sticky h4{font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--teacher);margin-bottom:10px}
+.cl-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:12px;cursor:pointer;color:var(--ink);border-bottom:1px dotted var(--line)}
+.cl-item:last-child{border-bottom:none}
+.cl-item input{margin-top:2px;cursor:pointer;accent-color:var(--teacher)}
+.cl-item.done{opacity:0.5;text-decoration:line-through}
+.cl-close{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px}
+.cl-toggle{
+  position:fixed;right:20px;bottom:20px;z-index:51;
+  background:var(--teacher);color:white;border:none;
+  padding:10px 16px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:0.04em;
+  cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  display:none;
+}
+@media (max-width:1300px){.checklist-sticky{display:none}.cl-toggle{display:inline-block}.cl-toggle.open+.checklist-sticky{display:block;top:auto;bottom:70px;right:20px;transform:none;max-height:60vh}}
+
+/* NAV FOOT */
+.nav-foot{max-width:1200px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--teacher);color:white}
+.btn-primary:hover{background:#7f3737}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media print{
+  .ribbon,.checklist-sticky,.cl-toggle,.nav-foot{display:none!important}
+  main{padding:0 20px}
+  .section{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border-top-color:#888}
+  body{background:white}
+}
+
+@media (max-width:860px){
+  .ribbon{padding:10px 20px}
+  .crumb{padding:16px 20px 0}
+  .lesson-head{padding:20px 20px 16px}
+  .lesson-title{font-size:24px}
+  main{padding:24px 20px 20px}
+  .section-body{padding:20px 18px}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">
+  <div class="ribbon-left">
+    <span class="ribbon-badge">Teacher</span>
+    <span class="ribbon-title">Lesson plan · 1A · 60 minutes · all exercises with scripts and answers</span>
+  </div>
+  <div class="ribbon-right">
+    <a href="#s1">1 Listening</a>
+    <a href="#s2">2 Grammar</a>
+    <a href="#s3">3 Vocab</a>
+    <a href="#s4">4 Listening 2</a>
+    <a href="#s5">5 Conversations</a>
+    <a href="#s6">6 Practice</a>
+    <a href="javascript:window.print()">🖨 Print</a>
+  </div>
+</div>
+
+<nav class="crumb">
+  <a href="../../../../course-book.html">Unit 1 · Entertainment</a>
+  <span class="crumb-sep">›</span>
+  <a href="../../opener.html">1A</a>
+  <span class="crumb-sep">›</span>
+  <a href="../student/listening.html">Student view</a>
+  <span class="crumb-sep">›</span>
+  <span class="crumb-current">Teacher's Lesson Plan</span>
+</nav>
+
+<header class="lesson-head">
+  <div class="lesson-tag">
+    <span class="lesson-tag-num">1A</span>
+    <span class="lesson-tag-section">Teacher's book · Student's Book pages 8–9</span>
+  </div>
+  <h1 class="lesson-title">What kind of things are you into?</h1>
+  <p class="lesson-sub"><strong>A 60-minute plan</strong> with teacher procedures, exact phrasing to use, expected answers, cultural notes and timing for every exercise. Scripted so you can walk in and teach even without prep time.</p>
+
+  <div class="header-grid">
+    <div class="outcomes-card">
+      <div class="outcomes-head">In this lesson, students</div>
+      <ul>
+        <li>discuss how they spend their free time</li>
+        <li>describe films, books and music</li>
+        <li>practise listening to people talk about films</li>
+        <li>politely disagree with opinions</li>
+      </ul>
+    </div>
+    <div class="timing-card">
+      <div class="t-head">60-minute plan</div>
+      <div class="t-total">60 min total</div>
+      <ul class="timing-list">
+        <li><span class="ta">1 · Listening (Ex 1)</span> <span class="tb">8 min</span></li>
+        <li><span class="ta">2 · Grammar (Ex 2–4)</span> <span class="tb">12 min</span></li>
+        <li><span class="ta">3 · Vocabulary (Ex 5–7)</span> <span class="tb">12 min</span></li>
+        <li><span class="ta">4 · Listening 2 (Ex 8–10)</span> <span class="tb">10 min</span></li>
+        <li><span class="ta">5 · Conversations (Ex 11–12)</span> <span class="tb">8 min</span></li>
+        <li><span class="ta">6 · Practice (Ex 13)</span> <span class="tb">10 min</span></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================ SECTION 1: LISTENING ================ -->
+<section class="section" id="s1">
+  <div class="section-head">
+    <div class="section-head-left">
+      <span class="section-n">1</span>
+      <span class="section-kind">Listening</span>
+      <span class="section-name">Do you … much? — 8 short answers</span>
+    </div>
+    <div class="section-meta">
+      <span class="time">⏱ 8 min</span>
+      <a class="open-s" href="../student/listening.html">Open student view →</a>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="aim">
+      <div class="aim-label">🎯 Aim</div>
+      <div class="aim-text">Give students practice in listening for general understanding; introduce structures and lexis used to talk about present and past habits.</div>
+    </div>
+
+    <div class="mini-audio">
+      <audio controls preload="metadata" src="../audio/1a_ex01_listening.mp3">Audio not supported</audio>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">1</span>
+        <span class="ex-title">Listen and write the question each person was asked</span>
+        <span class="ex-time">6 min</span>
+      </div>
+
+      <div class="script">
+        <div class="script-label">What to say — lead-in</div>
+        <div class="script-lines">
+          <div class="line direct">"OK, before we listen, I want to ask you a few quick questions."</div>
+          <div class="line">Ask around the room: <em>Do you read much? Do you go to the cinema much? Do you go out much? Do you go away much?</em> Elicit a few responses.</div>
+          <div class="line direct">"We're about to hear eight people answer questions just like these. Your job: listen to each answer and work out what question they were asked — using the same structure: Do you… much?"</div>
+        </div>
+      </div>
+
+      <div class="procedure">
+        <div class="procedure-label">Procedure</div>
+        <ol class="procedure-steps">
+          <li>Play audio item 1, elicit <em>(listen to) music</em> as the topic — this models what they're doing.</li>
+          <li>Play the full audio. Students make brief notes about the topic of each person's response, 1–8.</li>
+          <li>Pair work: compare answers and write <em>Do you … much?</em> questions for each.</li>
+          <li>If stuck, point them to the audio script in the Student's Book.</li>
+          <li>Feedback: elicit answers. Ask <em>how did you decide?</em> — what in the audio helped them work out the correct answer.</li>
+        </ol>
+      </div>
+
+      <div class="answer">
+        <div class="answer-label">Example answers</div>
+        <ol class="answer-list">
+          <li>Do you <strong>listen to music</strong> much?</li>
+          <li>Do you <strong>go to the theatre</strong> much?</li>
+          <li>Do you <strong>go swimming</strong> much?</li>
+          <li>Do you <strong>watch TV</strong> much?</li>
+          <li>Do you <strong>exercise</strong> much?</li>
+          <li>Do you <strong>go to the cinema</strong> much?</li>
+          <li>Do you <strong>go out</strong> much?</li>
+          <li>Do you <strong>play computer games / play games online / go online</strong> much?</li>
+        </ol>
+      </div>
+
+      <div class="audio-script">
+        <div class="audio-script-label">Audio script (Track 1A Ex 1)</div>
+        <ol class="as-list">
+          <li>Yeah, <strong>all the time</strong>. My headphones are <strong>glued to my ears</strong>! I like all kinds of stuff as well — reggaeton, hip-hop, even some pop.</li>
+          <li><strong>Not as much as I'd like to</strong>, because I really love it — especially musicals. I do go <strong>now and then</strong>, but the seats are expensive.</li>
+          <li><strong>Very rarely, to be honest</strong>. Maybe in summer if it's hot. <strong>Not really my kind of thing</strong>.</li>
+          <li><strong>Probably less than I think I do</strong>. It's often <strong>on in the background</strong>, but most of it's rubbish.</li>
+          <li>Yeah, I <strong>usually</strong> play football on Wednesdays and go running <strong>now and then</strong>.</li>
+          <li>No, <strong>not as a rule</strong>. I tend to watch films <strong>on demand</strong>. I download quite a lot of <strong>stuff</strong>.</li>
+          <li>Yeah, at weekends. <strong>I don't tend to</strong> during the week — school, homework.</li>
+          <li>Not as much as <strong>I used to</strong>. Was addicted to an online game <strong>for a while</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="tip">
+        <div class="tip-label language">Language notes · informal phrases worth clarifying</div>
+        <div class="tip-text">
+          <ul>
+            <li><em>My headphones are glued to my ears</em> = I wear my headphones all the time</li>
+            <li><em>It's not really my kind of thing</em> = it's not something I have an interest in</li>
+            <li><em>I download quite a lot of stuff</em> = <em>stuff</em> = unspecified things (uncountable)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SECTION 2: GRAMMAR ================ -->
+<section class="section" id="s2">
+  <div class="section-head">
+    <div class="section-head-left">
+      <span class="section-n">2</span>
+      <span class="section-kind">Grammar</span>
+      <span class="section-name">Habits · present + past structures</span>
+    </div>
+    <div class="section-meta">
+      <span class="time">⏱ 12 min</span>
+      <a class="open-s" href="../student/grammar.html">Open student view →</a>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="aim">
+      <div class="aim-label">🎯 Aim</div>
+      <div class="aim-text">Check and extend students' knowledge of structures and lexis for present and past habits; practise using them.</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">2</span>
+        <span class="ex-title">Look at the Grammar box. Find four things in the examples</span>
+        <span class="ex-time">4 min</span>
+      </div>
+      <div class="script">
+        <div class="script-label">What to say</div>
+        <div class="script-lines">
+          <div class="line direct">"Open to the Grammar box on page 8. Read the information with me. Then with your partner, find the four things listed — I'll give you three minutes."</div>
+          <div class="line">While they work: monitor. In feedback, draw attention to pronunciation: <strong>linking</strong> (<em>tend</em>‿<em>to</em>; <em>not</em>‿<em>as</em>‿<em>a rule</em>) and <strong>weak forms</strong> (<em>used to</em> = /ju:stə/, silent 'd').</div>
+        </div>
+      </div>
+      <div class="answer">
+        <div class="answer-label">Answers</div>
+        <ol class="answer-list">
+          <li>Sentences <strong>a, c, f</strong></li>
+          <li><strong>(don't) tend to / tend (not) to</strong></li>
+          <li><strong>b, d, e</strong></li>
+          <li>always: <strong>all the time</strong> · (not) normally: <strong>not as a rule</strong> · sometimes: <strong>now and then</strong> · almost never: <strong>hardly ever</strong></li>
+        </ol>
+      </div>
+      <div class="tip">
+        <div class="tip-label language">Language notes</div>
+        <div class="tip-text">
+          Students at B2 already know present/past simple and <em>usually/sometimes</em>. Focus on what's different:
+          <ul>
+            <li><strong>Present:</strong> we use the auxiliary to avoid repetition (<em>now we hardly ever do</em>) or for emphasis (<em>I do listen to some jazz</em>).</li>
+            <li><strong>Past simple vs <em>used to</em> vs <em>would</em>:</strong> <em>used to</em> emphasizes the habit is no longer true; <em>would</em> avoids repetition of <em>used to</em> in narrative. <em>Would</em> only works with action verbs — not state verbs.</li>
+            <li><strong>Form:</strong> <em>used to</em> conjugates like a regular verb → <em>Did you use to…? / I didn't use to…</em> (note spelling: <em>use to</em>, not <em>used to</em> in questions/negatives).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">3</span>
+        <span class="ex-title">Complete the sentences — one word per gap</span>
+        <span class="ex-time">4 min</span>
+      </div>
+      <div class="procedure">
+        <div class="procedure-label">Procedure</div>
+        <ol class="procedure-steps">
+          <li>Elicit the first answer as a class to model.</li>
+          <li>Students complete individually (3 min).</li>
+          <li>Compare in pairs, then whole-class feedback.</li>
+        </ol>
+      </div>
+      <div class="answer">
+        <div class="answer-label">Answers</div>
+        <ol class="answer-list">
+          <li><strong>tend</strong></li>
+          <li><strong>then</strong></li>
+          <li><strong>time</strong></li>
+          <li><strong>used</strong></li>
+          <li><strong>hardly</strong></li>
+          <li><strong>would</strong></li>
+          <li><strong>rule</strong></li>
+          <li><strong>Did</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">4</span>
+        <span class="ex-title">Take notes on how your habits have changed — share with a partner</span>
+        <span class="ex-time">4 min</span>
+      </div>
+      <div class="script">
+        <div class="script-label">What to say</div>
+        <div class="script-lines">
+          <div class="line direct">"Think about how your habits have changed in these five areas: work, study, holidays, eating, family. You have 90 seconds to make notes using the structures from the box — <em>used to, would, tend to, all the time, hardly ever</em>. Try to use at least two of them."</div>
+        </div>
+      </div>
+      <div class="answer">
+        <div class="answer-label">Example model answers (for feedback)</div>
+        <div class="answer-text">
+          <strong>work:</strong> I used to work nights, but I hardly ever do now. I tend to work in the office most of the time.<br>
+          <strong>study:</strong> When I was younger, I'd spend hours in the library.<br>
+          <strong>holiday:</strong> We hardly ever go on holiday. We tend not to go abroad.<br>
+          <strong>eating:</strong> I used to eat a lot of meat. We tend to eat out a lot.<br>
+          <strong>family:</strong> My parents used to visit often — they'd come over every Sunday.
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-label extra">Optional extension · class survey</div>
+        <div class="tip-text">Divide into groups of 3-4. Give each a topic (sport, time online, outdoor activities, holidays). They prepare 5 questions, then walk around and interview 3 people from other groups. Finally collate findings and present to class. Good 10-minute activity if you have extra time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SECTION 3: VOCABULARY ================ -->
+<section class="section" id="s3">
+  <div class="section-head">
+    <div class="section-head-left">
+      <span class="section-n">3</span>
+      <span class="section-kind">Vocabulary</span>
+      <span class="section-name">Describing films, music and books · 10 adjectives</span>
+    </div>
+    <div class="section-meta">
+      <span class="time">⏱ 12 min</span>
+      <a class="open-s" href="../student/vocabulary.html">Open student view →</a>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="aim">
+      <div class="aim-label">🎯 Aim</div>
+      <div class="aim-text">Introduce and check adjectives and adverbs of degree to describe films, music and books.</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">5</span>
+        <span class="ex-title">Gap-fill: 10 sentences, one adjective each</span>
+        <span class="ex-time">5 min</span>
+      </div>
+      <div class="script">
+        <div class="script-label">What to say</div>
+        <div class="script-lines">
+          <div class="line direct">"We're going to learn how to talk more fluently about films, books and music. Open to the Vocabulary reference 1A."</div>
+          <div class="line direct">"Look at the ten words in the box. Circle any you're not sure of. Share with your partner — if they know one you don't, they should explain it."</div>
+          <div class="line">Then: "Complete the sentences. 3 minutes."</div>
+          <div class="line">Monitor to see which words cause the most trouble — prioritise those in feedback.</div>
+        </div>
+      </div>
+      <div class="answer">
+        <div class="answer-label">Answers</div>
+        <ol class="answer-list">
+          <li><strong>catchy</strong></li>
+          <li><strong>hilarious</strong></li>
+          <li><strong>commercial</strong></li>
+          <li><strong>disturbing</strong></li>
+          <li><strong>over-the-top</strong></li>
+          <li><strong>gripping</strong></li>
+          <li><strong>uplifting</strong></li>
+          <li><strong>weird</strong></li>
+          <li><strong>astonishing</strong></li>
+          <li><strong>dreadful</strong></li>
+        </ol>
+      </div>
+      <div class="tip">
+        <div class="tip-label language">Concept-check questions — use in feedback</div>
+        <div class="tip-text">
+          Don't just check answers — check meaning:
+          <ul>
+            <li><em>Which word means 'very bad'?</em> → <strong>dreadful</strong></li>
+            <li><em>Which word means 'very funny'?</em> → <strong>hilarious</strong></li>
+            <li><em>Which word is the opposite of 'normal'?</em> → <strong>weird</strong></li>
+            <li><em>Can you name a gripping book? A catchy song? A commercial film?</em></li>
+            <li><em>Who's the most hilarious comedian you know?</em></li>
+          </ul>
+          <br>
+          <strong>Extreme adjectives</strong> (<em>hilarious, dreadful, astonishing</em>) don't take <em>very</em> — use <em>absolutely</em> or <em>really</em>: NOT <em>very hilarious</em> → <em>absolutely hilarious</em>.<br><br>
+          <strong>catchy</strong> = sticks in your mind, even if you don't like it. <strong>commercial</strong> = made for money, often negative. <strong>over-the-top</strong> = OTT, too much/unbelievable action.
+        </div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">6</span>
+        <span class="ex-title">Pronunciation practice — listen and repeat</span>
+        <span class="ex-time">3 min</span>
+      </div>
+      <div class="procedure">
+        <div class="procedure-label">Procedure</div>
+        <ol class="procedure-steps">
+          <li>Play audio: each adjective alone, then with a collocating phrase.</li>
+          <li>Pause at difficult phrases, model yourself, class repeats.</li>
+          <li>Second pass: individual students repeat.</li>
+          <li>Ask which were hardest, focus on those.</li>
+        </ol>
+      </div>
+      <div class="audio-script">
+        <div class="audio-script-label">Audio script (Pronunciation · Ex 6)</div>
+        <ol class="as-list">
+          <li><strong>catchy</strong> · It's a very catchy tune.</li>
+          <li><strong>hilarious</strong> · It's hilarious.</li>
+          <li><strong>commercial</strong> · It's very commercial.</li>
+          <li><strong>disturbing</strong> · It's quite disturbing.</li>
+          <li><strong>over-the-top</strong> · It's really over-the-top.</li>
+          <li><strong>gripping</strong> · It's so gripping.</li>
+          <li><strong>uplifting</strong> · It's a really uplifting story.</li>
+          <li><strong>weird</strong> · It's really weird.</li>
+          <li><strong>astonishing</strong> · It's just astonishing.</li>
+          <li><strong>dreadful</strong> · It's absolutely dreadful.</li>
+        </ol>
+      </div>
+      <div class="tip">
+        <div class="tip-label language">Pronunciation points to drill</div>
+        <div class="tip-text">
+          <ul>
+            <li><strong>Adverbs</strong> (very, really, just, absolutely) carry stress — the adverb is what intensifies.</li>
+            <li><strong>Word stress</strong> on longer adjectives: hi<strong>LA</strong>rious · com<strong>MER</strong>cial · dis<strong>TUR</strong>bing · up<strong>LIF</strong>ting · a<strong>STO</strong>nishing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">7</span>
+        <span class="ex-title">Write 2+ connected words/phrases for each adjective — partner guesses</span>
+        <span class="ex-time">4 min</span>
+      </div>
+      <div class="script">
+        <div class="script-label">What to say</div>
+        <div class="script-lines">
+          <div class="line direct">"For <em>astonishing</em>, I might write: <em>just incredible, amazed by it, made me think, watched it ten times</em>. Now you: write at least two for each of the ten. Then you'll read yours to your partner and they guess the adjective."</div>
+        </div>
+      </div>
+      <div class="answer">
+        <div class="answer-label">Example answers — use if students are stuck</div>
+        <div class="answer-text">
+          <strong>catchy:</strong> can't forget it, keep singing it, in my head<br>
+          <strong>hilarious:</strong> very funny, laugh a lot<br>
+          <strong>commercial:</strong> pay for it, lots of ads, everybody knows it<br>
+          <strong>disturbing:</strong> worried me, couldn't sleep, keep thinking about it<br>
+          <strong>over-the-top:</strong> too much, extravagant<br>
+          <strong>gripping:</strong> really exciting, couldn't stop reading/watching<br>
+          <strong>uplifting:</strong> made me feel happy, a really positive feeling<br>
+          <strong>weird:</strong> very strange, makes me feel uncomfortable, don't understand it<br>
+          <strong>astonishing:</strong> just incredible, amazed by it<br>
+          <strong>dreadful:</strong> awful, horrible, worst thing that could happen
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SECTION 4: LISTENING 2 ================ -->
+<section class="section" id="s4">
+  <div class="section-head">
+    <div class="section-head-left">
+      <span class="section-n">4</span>
+      <span class="section-kind">Listening</span>
+      <span class="section-name">Two people talk about films (Ex 8–10)</span>
+    </div>
+    <div class="section-meta">
+      <span class="time">⏱ 10 min</span>
+      <a class="open-s" href="../student/listening-2.html">Open student view →</a>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="aim">
+      <div class="aim-label">🎯 Aim</div>
+      <div class="aim-text">Practise listening for general and specific understanding; expose students to fast-speech chunks and agreement/disagreement language.</div>
+    </div>
+
+    <div class="mini-audio">
+      <audio controls preload="metadata" src="../audio/1a_ex07_08_listening2.mp3">Audio not supported</audio>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">8</span>
+        <span class="ex-title">Fast speech — linking in 3-word chunks</span>
+        <span class="ex-time">3 min</span>
+      </div>
+      <div class="script">
+        <div class="script-label">What to say — lead-in</div>
+        <div class="script-lines">
+          <div class="line">Write on the board: <strong>piece of cake</strong>.</div>
+          <div class="line direct">"Listen how I say this: <em>piece-of-cake</em>. The /s/ at the end of <em>piece</em> links to the vowel of <em>of</em>. In natural speech, three-word chunks often join like this."</div>
+          <div class="line direct">"Now listen and write exactly what you hear — all three words. Don't try to write how it sounds."</div>
+        </div>
+      </div>
+      <div class="answer">
+        <div class="answer-label">Answers</div>
+        <ol class="answer-list">
+          <li><strong>once a week</strong></li>
+          <li><strong>now and then</strong></li>
+          <li><strong>watch at home</strong></li>
+          <li><strong>the special effects</strong></li>
+          <li><strong>to be honest</strong></li>
+          <li><strong>loads of times</strong></li>
+          <li><strong>by the end</strong></li>
+          <li><strong>check it out</strong></li>
+        </ol>
+      </div>
+      <div class="tip">
+        <div class="tip-label language">Three features to point out</div>
+        <div class="tip-text">
+          <ol style="padding-left:18px;margin-top:4px">
+            <li><strong>Consonant → vowel linking:</strong> <em>now</em>‿<em>and</em>; <em>loads</em>‿<em>of</em></li>
+            <li><strong>Sound loss / assimilation:</strong> <em>now and then</em> — the 'd' is not pronounced</li>
+            <li><strong>Intrusive /j/ sound</strong> between some vowels: <em>the</em>‿/j/‿<em>end</em></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">9</span>
+        <span class="ex-title">Which statement is true? (4 options)</span>
+        <span class="ex-time">3 min</span>
+      </div>
+      <div class="script">
+        <div class="script-label">Lead-in — write film names on board</div>
+        <div class="script-lines">
+          <div class="line">Write: <em>Batman, Avengers, Oldboy, The Suicide Squad, Green Book</em></div>
+          <div class="line direct">"What do you know about these films? Which do you think you'd like?"</div>
+          <div class="line">Then play the audio. Students pick one of the four statements.</div>
+        </div>
+      </div>
+      <div class="answer">
+        <div class="answer-label">Answer</div>
+        <div class="answer-text"><strong>3 — They don't agree on very much.</strong></div>
+      </div>
+      <div class="tip">
+        <div class="tip-label culture">Culture notes for the 5 films</div>
+        <div class="tip-text">
+          <ul>
+            <li><strong>Batman, Avengers, The Suicide Squad</strong> — American superhero action movies</li>
+            <li><strong>Oldboy</strong> — Korean gangster movie (famous for intense violence; the octopus scene in the audio is real)</li>
+            <li><strong>Green Book</strong> — serious American drama about racial tension in the 1960s southern US. Won Best Picture Oscar 2019.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">10</span>
+        <span class="ex-title">Listen again — 4 detail questions</span>
+        <span class="ex-time">4 min</span>
+      </div>
+      <div class="procedure">
+        <div class="procedure-label">Procedure</div>
+        <ol class="procedure-steps">
+          <li>Pair work: discuss what they remember from Ex 9.</li>
+          <li>Play the audio again. Students check/complete answers.</li>
+          <li>Pair comparison, then class feedback.</li>
+          <li>In feedback, ask <em>how did you reach your answer?</em> Write any unclear phrases on the board.</li>
+          <li>Point out colloquial usage: <em>all sorts</em> (= lots of different things), <em>stuff</em> (uncountable, = things), <em>check it out</em> (= watch it to see if I like it).</li>
+        </ol>
+      </div>
+      <div class="answer">
+        <div class="answer-label">Answers</div>
+        <ol class="answer-list">
+          <li>A: <strong>no, hardly ever</strong>. B: <strong>yes, at least once a week, often 2-3 times</strong>.</li>
+          <li>A: <strong>drama</strong>. B: <strong>action films</strong>.</li>
+          <li>They both started watching a Korean film, <strong>Oldboy</strong>.</li>
+          <li>A thought it was <strong>too weird and over-the-top</strong> and stopped watching. B <strong>enjoyed it and has seen it lots of times</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SECTION 5: DEVELOPING CONVERSATIONS ================ -->
+<section class="section" id="s5">
+  <div class="section-head">
+    <div class="section-head-left">
+      <span class="section-n">5</span>
+      <span class="section-kind">Developing Conversations</span>
+      <span class="section-name">Disagreeing politely (Ex 11–12)</span>
+    </div>
+    <div class="section-meta">
+      <span class="time">⏱ 8 min</span>
+      <a class="open-s" href="../student/conversations.html">Open student view →</a>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="aim">
+      <div class="aim-label">🎯 Aim</div>
+      <div class="aim-text">Consolidate and practise expressions for disagreeing politely. <em>Mediation focus:</em> establish a supportive environment, handle delicate issues, show appreciation of different perspectives.</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">11</span>
+        <span class="ex-title">Soften B's direct replies — 3 mini-dialogues</span>
+        <span class="ex-time">4 min</span>
+      </div>
+      <div class="script">
+        <div class="script-label">What to say</div>
+        <div class="script-lines">
+          <div class="line direct">"Read the Developing Conversations box. Instead of saying <em>I don't like it</em> directly, we soften — <em>I'm not that keen on, I guess, I suppose, to be honest, for my liking, a bit</em>."</div>
+          <div class="line direct">"Now look at the three mini-dialogues. Each B-response is too direct. Rewrite it using phrases from the box. Here's an example for the first: <em>I'm not that keen on it, to be honest. It's the kind of stuff my dad listens to.</em>"</div>
+          <div class="line direct">"After Ex 11, I'll ask you: <em>How effectively did you soften your disagreement? How does softening help the conversation?</em>"</div>
+        </div>
+      </div>
+      <div class="answer">
+        <div class="answer-label">Example answers</div>
+        <ol class="answer-list">
+          <li>I'm <strong>not that keen on it</strong>. It's the kind of stuff my dad listens to. It's <strong>not really my kind of thing</strong>.</li>
+          <li>He's all right, <strong>I suppose</strong>. It's a <strong>bit too</strong> over-the-top <strong>for my liking</strong>.</li>
+          <li>It was OK, <strong>I guess</strong>, but, <strong>to be honest</strong>, it didn't really do much for me.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">12</span>
+        <span class="ex-title">Write polite disagreements for 3 statements, then act out in pairs</span>
+        <span class="ex-time">4 min</span>
+      </div>
+      <div class="procedure">
+        <div class="procedure-label">Procedure</div>
+        <ol class="procedure-steps">
+          <li>Elicit one possible reply to statement 1 as a model.</li>
+          <li>Students write individual replies — 2 min.</li>
+          <li>Pair work: act out the mini-conversations.</li>
+          <li>A couple of pairs perform for the class.</li>
+          <li>Class feedback: <em>how effectively did the pair soften?</em></li>
+        </ol>
+      </div>
+      <div class="answer">
+        <div class="answer-label">Example answers</div>
+        <ol class="answer-list">
+          <li><strong>To be honest, I'm not that keen on crime novels.</strong></li>
+          <li>It's all a <strong>bit too long and noisy for my liking</strong>.</li>
+          <li>They're OK, <strong>I guess</strong>, but, <strong>to be honest</strong>, they don't really do much for me.</li>
+        </ol>
+      </div>
+      <div class="tip">
+        <div class="tip-label culture">Culture note</div>
+        <div class="tip-text"><em>The Girl With The Dragon Tattoo</em> is a well-known Swedish crime novel by Stieg Larsson (2005), later made into Swedish and American film trilogies.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SECTION 6: CONVERSATION PRACTICE ================ -->
+<section class="section" id="s6">
+  <div class="section-head">
+    <div class="section-head-left">
+      <span class="section-n">6</span>
+      <span class="section-kind">Conversation Practice</span>
+      <span class="section-name">Put it all together — Student A / Student B (Ex 13)</span>
+    </div>
+    <div class="section-meta">
+      <span class="time">⏱ 10 min</span>
+      <a class="open-s" href="../student/practice.html">Open student view →</a>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="aim">
+      <div class="aim-label">🎯 Aim</div>
+      <div class="aim-text">Practise language from the lesson in a free, communicative, personalized speaking activity.</div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-head">
+        <span class="ex-num">13</span>
+        <span class="ex-title">Have the conversation — then swap roles</span>
+        <span class="ex-time">8 min + 2 min feedback</span>
+      </div>
+      <div class="procedure">
+        <div class="procedure-label">Procedure</div>
+        <ol class="procedure-steps">
+          <li><strong>Mix the pairs</strong> — students should work with someone new, not their usual neighbour.</li>
+          <li>Give 1–2 min for each to decide which questions they'll ask.</li>
+          <li>Set the speaking timer on the student page: 4 min for first round.</li>
+          <li><strong>Monitor</strong> — carry a notebook or phone. Note down: (a) good uses of lesson language (habits, adjectives, softeners); (b) errors to correct in feedback.</li>
+          <li><strong>Swap roles</strong>. Repeat for 4 min.</li>
+          <li>Brief feedback: ask 1-2 pairs <em>what did you find out about your partner?</em></li>
+          <li><strong>Error correction & good language</strong> on the board — rewrite 2-3 things better.</li>
+        </ol>
+      </div>
+      <div class="tip">
+        <div class="tip-label watch">What to listen for while monitoring</div>
+        <div class="tip-text">
+          <ul>
+            <li><strong>Habit structures:</strong> are they using <em>tend to, used to, would, all the time, hardly ever</em> — or still just <em>sometimes/usually</em>?</li>
+            <li><strong>New adjectives:</strong> are they reaching for <em>gripping, catchy, over-the-top</em> — or defaulting to <em>good/bad/nice</em>?</li>
+            <li><strong>Softeners when disagreeing:</strong> if they disagree about a film, do they say <em>I don't like it</em> (too direct) or <em>I'm not that keen on it, to be honest</em>?</li>
+            <li><strong>Common errors to catch:</strong> <em>I used to going</em> (→ <em>go</em>); <em>I'm hardly ever going</em> (→ <em>hardly ever go</em>); <em>very hilarious/dreadful</em> (→ <em>absolutely</em>); mixing up <em>used to</em> (habit) vs <em>be used to</em> (familiar with).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-label extra">Optional end-of-lesson game · Just a minute</div>
+        <div class="tip-text">
+          Topics on the board:<br>
+          <em>My favourite films · Things I used to do · Programmes I'll watch at the weekend · The most gripping book I've read · My hobby · Why I love/hate reality TV</em><br><br>
+          Groups of 4. One student talks for 1 minute about a topic — no stopping, no repeating. If they pause or repeat, another student in the group shouts <em>Stop</em> or <em>Repeat</em> and takes over. Person talking at the end of the minute gets 1 point. Move to next topic.<br><br>
+          Great for developing fluency and keeping it English-only. Very competitive once students get the hang of it.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- STICKY CHECKLIST -->
+<button class="cl-toggle" id="clToggle" type="button">☰ Checklist</button>
+<aside class="checklist-sticky" id="checklist">
+  <h4>🗒 Your lesson checklist</h4>
+  <label class="cl-item"><input type="checkbox" data-cl="1"> Listening Ex 1 (8 min)</label>
+  <label class="cl-item"><input type="checkbox" data-cl="2"> Grammar Ex 2 — box analysis</label>
+  <label class="cl-item"><input type="checkbox" data-cl="3"> Grammar Ex 3 — gap-fill</label>
+  <label class="cl-item"><input type="checkbox" data-cl="4"> Grammar Ex 4 — habit reflection</label>
+  <label class="cl-item"><input type="checkbox" data-cl="5"> Vocab Ex 5 — 10 adjectives</label>
+  <label class="cl-item"><input type="checkbox" data-cl="6"> Vocab Ex 6 — pronunciation</label>
+  <label class="cl-item"><input type="checkbox" data-cl="7"> Vocab Ex 7 — associations</label>
+  <label class="cl-item"><input type="checkbox" data-cl="8"> Listening 2 Ex 8 — chunks</label>
+  <label class="cl-item"><input type="checkbox" data-cl="9"> Listening 2 Ex 9 — true/false</label>
+  <label class="cl-item"><input type="checkbox" data-cl="10"> Listening 2 Ex 10 — detail Qs</label>
+  <label class="cl-item"><input type="checkbox" data-cl="11"> DC Ex 11 — softeners rewrite</label>
+  <label class="cl-item"><input type="checkbox" data-cl="12"> DC Ex 12 — open disagreements</label>
+  <label class="cl-item"><input type="checkbox" data-cl="13"> Practice Ex 13 — A/B + swap</label>
+  <label class="cl-item"><input type="checkbox" data-cl="fb"> ✓ Error-correction feedback</label>
+</aside>
+
+<nav class="nav-foot">
+  <a class="btn btn-ghost" href="../../opener.html">← Back to Unit 1</a>
+  <span style="font-size:12px;color:var(--muted);text-align:center">Teacher's Book source: <em>Outcomes 3rd Edition Upper-Intermediate · Hugh Dellar & Andrew Walkley · National Geographic Learning</em></span>
+  <a class="btn btn-primary" href="../student/listening.html">Open student view →</a>
+</nav>
+
+<script>
+(function(){
+  // Sticky checklist persistence
+  const KEY='outcomes-u1a-teacher-checklist';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}};
+  const save=(d)=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+  const state=load();
+  document.querySelectorAll('.cl-item').forEach(label=>{
+    const cb=label.querySelector('input');
+    const id=cb.dataset.cl;
+    if(state[id]){cb.checked=true;label.classList.add('done')}
+    cb.addEventListener('change',()=>{
+      state[id]=cb.checked;
+      label.classList.toggle('done',cb.checked);
+      save(state);
+    });
+  });
+  // Mobile toggle
+  const toggle=document.getElementById('clToggle');
+  const panel=document.getElementById('checklist');
+  toggle.addEventListener('click',()=>{toggle.classList.toggle('open')});
+})();
+</script>
+
+</body>
+</html>
