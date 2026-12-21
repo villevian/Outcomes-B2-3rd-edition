@@ -4,6 +4,31 @@ Interactive LMS materials for the **Outcomes 3rd Edition Upper-Intermediate** En
 
 Author: **Vale (Valentyna Hordiienko)** · Middle Learning Architect · [villevian](https://github.com/villevian)
 
+> 📌 **Working rule for this project:** every file we build goes into this repo. No file lives only in a chat message or a local-only download. Course Book, unit openers, lesson sections, assets, CSVs — all pushed to `main` as they're produced.
+
+## 🌐 Live site (once GitHub Pages is enabled)
+
+To view the HTMLs as an actual website (not source code):
+
+1. Go to Settings → Pages
+2. Source: **Deploy from a branch** → Branch: **main** / **/ (root)** → Save
+3. Wait 1–2 minutes
+
+Then every file is reachable as:
+
+```
+https://villevian.github.io/Outcomes-B2-3rd-edition/<path>
+```
+
+**Starter pages:**
+
+- Course Book: `/course-book.html`
+- Unit 1 opener: `/units/unit-01-entertainment/opener.html`
+- 1A Listening: `/units/unit-01-entertainment/1a-what-kind-of-things/student/listening.html`
+- 1A Grammar: `/units/unit-01-entertainment/1a-what-kind-of-things/student/grammar.html`
+
+> ⚠ Private repos need GitHub Pro/Team to publish Pages. If on free plan, switch repo visibility to public — URLs are long and not indexed, so safe for class use.
+
 ---
 
 ## 📁 Repo structure

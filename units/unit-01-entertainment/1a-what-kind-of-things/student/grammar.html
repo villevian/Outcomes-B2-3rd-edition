@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1A · Grammar (Student) — Habits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --grammar-tint:#f0edf5; --grammar-accent:#6b5a8a;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* CRUMB */
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+@media (max-width:1100px){
+  .layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}
+}
+
+/* LESSON HEAD */
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+body.layout-horizontal main,
+body.layout-horizontal .lesson-head,
+body.layout-horizontal .crumb,
+body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+body.layout-horizontal .grammar-box{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .exercise-card{margin-bottom:16px}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+/* SECTION HEAD */
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:28px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:14px}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:8px}
+.leadin-q-text strong{color:var(--leadin-accent)}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:45px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* GRAMMAR BOX — the signature Outcomes mint/sage block */
+.grammar-box{
+  background:linear-gradient(180deg, #e6f0ea 0%, #daeae0 100%);
+  border:1px solid #c1d8c8;
+  padding:22px 26px;
+  margin-bottom:28px;
+  position:relative;
+}
+.grammar-box::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:#5a8a71;
+}
+.grammar-label{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#2e5a40;
+  margin-bottom:6px;
+}
+.grammar-title{
+  font-size:22px;
+  font-weight:800;
+  color:#2e5a40;
+  letter-spacing:-0.015em;
+  margin-bottom:12px;
+}
+.grammar-intro{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.grammar-intro em{font-style:italic;color:#2e5a40;font-weight:600}
+.grammar-examples{list-style:none;counter-reset:ge}
+.grammar-examples li{
+  counter-increment:ge;
+  padding:8px 0 8px 32px;
+  position:relative;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink);
+  border-bottom:1px dashed rgba(90,138,113,0.3);
+}
+.grammar-examples li:last-child{border-bottom:none}
+.grammar-examples li::before{
+  content:counter(ge, lower-alpha);
+  position:absolute;
+  left:4px;top:8px;
+  font-weight:700;
+  color:#5a8a71;
+  font-size:13px;
+}
+.grammar-examples li strong{font-weight:700;color:#2e5a40;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+.grammar-examples li em{font-style:italic;color:#4a4a4a}
+.grammar-ref{
+  margin-top:12px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:white;
+  border:1px solid #c1d8c8;
+  padding:6px 12px;
+  font-size:12px;
+  font-weight:600;
+  color:#2e5a40;
+  text-decoration:none;
+  letter-spacing:0.02em;
+}
+.grammar-ref:hover{background:#2e5a40;color:white}
+.grammar-ref .ref-badge{
+  background:#5a8a71;
+  color:white;
+  width:18px;height:18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:11px;
+  border-radius:50%;
+}
+
+/* EXERCISE CARD */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+
+/* Ex 2: Grammar-box analysis — checkboxes for finding items */
+.find-list{list-style:none;display:grid;gap:10px}
+.find-item{
+  display:grid;
+  grid-template-columns:34px 1fr auto;
+  gap:12px;
+  align-items:center;
+  padding:12px 14px;
+  background:#fafaf7;
+  border:1px solid transparent;
+  transition:all .15s;
+}
+.find-item:hover{background:white;border-color:var(--line)}
+.find-item-num{font-weight:700;color:var(--muted);font-size:14px;text-align:center}
+.find-item-text{font-size:14px;line-height:1.5;color:var(--ink)}
+.find-item-text em{font-style:italic;color:#555}
+.find-item-input{
+  border:1px solid var(--line);
+  background:white;
+  font-family:inherit;
+  font-size:13.5px;
+  color:var(--ink);
+  padding:6px 10px;
+  width:100%;
+  margin-top:6px;
+  border-radius:2px;
+}
+.find-item-input:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.find-item-done{
+  width:26px;height:26px;
+  border:2px solid var(--line);
+  border-radius:50%;
+  cursor:pointer;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:transparent;
+  transition:all .15s;
+}
+.find-item-done:hover{border-color:var(--yellow-dark)}
+.find-item.done .find-item-done{background:var(--success);border-color:var(--success);color:white}
+
+/* Ex 3: Gap-fill sentences */
+.gap-list{list-style:none;counter-reset:gl;display:grid;gap:8px}
+.gap-list li{
+  counter-increment:gl;
+  padding:12px 14px 12px 42px;
+  position:relative;
+  background:#fafaf7;
+  border:1px solid transparent;
+  font-size:14.5px;
+  line-height:1.6;
+  color:var(--ink);
+  transition:all .15s;
+}
+.gap-list li::before{
+  content:counter(gl);
+  position:absolute;left:14px;top:12px;
+  font-weight:700;
+  color:var(--muted);
+}
+.gap-list li:hover{background:white;border-color:var(--line)}
+.gap-list li:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.gap-input{
+  display:inline-block;
+  border:none;
+  border-bottom:2px solid var(--yellow-dark);
+  background:transparent;
+  font-family:inherit;
+  font-size:14.5px;
+  color:var(--ink);
+  padding:0 6px 1px;
+  min-width:120px;
+  width:auto;
+  text-align:center;
+  font-weight:600;
+}
+.gap-input:focus{outline:none;background:var(--yellow-soft)}
+.gap-input.filled{background:#eef9f0;border-bottom-color:var(--success)}
+
+/* Ex 4: Reflection with topic chips */
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.topic-chip{
+  background:white;
+  border:1px solid var(--line);
+  padding:6px 14px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  border-radius:999px;
+  cursor:pointer;
+  transition:all .15s;
+}
+.topic-chip:hover{border-color:var(--ink);color:var(--ink)}
+.topic-chip.active{background:var(--ink);color:white;border-color:var(--ink)}
+.reflect-pad{
+  width:100%;
+  min-height:110px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  background:#fafaf7;
+  font-family:inherit;
+  font-size:14.5px;
+  color:var(--ink);
+  resize:vertical;
+  line-height:1.6;
+}
+.reflect-pad:focus{outline:none;background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.reflect-pad::placeholder{color:#b8b8b8;font-style:italic;font-size:13.5px}
+
+/* Reveal panel */
+.reveal-wrap{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+.answers{margin-top:16px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:16px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:4px 0 4px 26px;font-size:14px;line-height:1.55;color:var(--ink);position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:4px;font-weight:700;color:var(--yellow-dark);min-width:20px}
+.answers-list li strong{color:var(--yellow-dark);font-weight:700}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  main{padding:32px 20px 20px}
+  .exercise-card{padding:20px 18px}
+  .grammar-box{padding:18px 20px}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+  .find-item{grid-template-columns:28px 1fr}
+  .find-item-done{grid-column:2;justify-self:end;margin-top:-28px}
+}
+</style>
+</head>
+<body>
+
+<nav class="crumb">
+  <div class="crumb-left">
+    <a href="../../../../course-book.html">Unit 1 · Entertainment</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../opener.html">1A</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Grammar</span>
+  </div>
+  <div class="layout-switch" role="radiogroup" aria-label="Page layout">
+    <span class="ls-label">View:</span>
+    <button class="ls-btn active" data-layout="vertical" role="radio" aria-checked="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="1"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
+      Vertical
+    </button>
+    <button class="ls-btn" data-layout="horizontal" role="radio" aria-checked="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="1"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+      Horizontal
+    </button>
+  </div>
+</nav>
+
+<header class="lesson-head">
+  <div>
+    <div class="lesson-tag">
+      <span class="lesson-tag-num">1A</span>
+      <span class="lesson-tag-section">Section 2 · Grammar</span>
+    </div>
+    <h1 class="lesson-title">Habits — how we talk about what we do (and don't do) regularly</h1>
+  </div>
+  <aside class="lesson-outcomes">
+    <div class="lesson-outcomes-label">In this lesson, you:</div>
+    <ul>
+      <li>discuss how you spend your free time</li>
+      <li class="active">describe films, books and music</li>
+      <li>practise listening to people talk about films</li>
+      <li>politely disagree with opinions</li>
+    </ul>
+  </aside>
+</header>
+
+<main>
+  <div class="section-head">
+    <span class="section-kind">Grammar</span>
+    <span class="section-sub">Present &amp; past habits · frequency structures</span>
+  </div>
+
+  <div class="work-area">
+  <div class="work-area-left">
+
+  <!-- LEAD-IN -->
+  <div class="leadin">
+    <div class="leadin-head">
+      <span class="leadin-badge">Lead-in</span>
+      <span class="leadin-title">Before we look at the rules</span>
+      <span class="leadin-meta">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        2 min
+      </span>
+    </div>
+    <p class="leadin-intro">
+      Think about <strong>last week</strong>. What's something you did almost every day — and something you really meant to do but never did?
+    </p>
+    <div class="leadin-q" data-id="g-lead1">
+      <div class="leadin-q-text">Something I did <strong>all the time</strong> last week:</div>
+      <textarea class="leadin-q-input" placeholder="Checking my phone before breakfast… listening to a podcast on the metro…"></textarea>
+    </div>
+    <div class="leadin-q" data-id="g-lead2">
+      <div class="leadin-q-text">Something I <strong>tended not to</strong> do (even though I wanted to):</div>
+      <textarea class="leadin-q-input" placeholder="I don't tend to go to bed before midnight…"></textarea>
+    </div>
+  </div>
+
+  <!-- GRAMMAR BOX -->
+  <div class="grammar-box">
+    <div class="grammar-label">🟢 Grammar box</div>
+    <div class="grammar-title">Habits</div>
+    <p class="grammar-intro">
+      To talk about habits, we use the <strong>present</strong> and <strong>past simple</strong> as well as structures such as <em>tend to</em> and <em>used to</em>. We also use words and phrases such as <em>rarely</em>, <em>not as much as I'd like to</em> and <em>all the time</em> to show how often.
+    </p>
+    <ol class="grammar-examples">
+      <li>My friends and I <strong>go out all the time</strong>.</li>
+      <li>I sometimes <strong>played</strong> it <em>for eight or nine hours a day</em>.</li>
+      <li>I <strong>don't tend to / I tend not to</strong> read much fiction.</li>
+      <li><strong>Did you (ever) use to</strong> watch <em>'Betty, la fea'</em>?</li>
+      <li>We<strong>'d</strong> hang out all the time, but now we <strong>hardly ever do</strong>.</li>
+      <li><strong>Not as a rule</strong>, no, but I <strong>do listen</strong> to some jazz <em>(every) now and then</em>.</li>
+    </ol>
+    <a class="grammar-ref" href="#"><span class="ref-badge">G</span>See Grammar reference 1A</a>
+  </div>
+
+  </div><!-- /work-area-left -->
+  <div class="work-area-right">
+
+  <!-- EXERCISE 2 — FIND -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">2</span>
+      <div class="ex-instr">
+        Look at the examples in the Grammar box. Find:
+        <span class="ex-tip">Mark each row done when you've spotted the items. Write them in the field so you remember.</span>
+      </div>
+    </div>
+    <ul class="find-list" id="findList">
+      <li class="find-item" data-id="find1">
+        <span class="find-item-num">1</span>
+        <div>
+          <div class="find-item-text">three sentences about <strong>present habits</strong></div>
+          <input type="text" class="find-item-input" placeholder="e.g. sentence a, sentence c…">
+        </div>
+        <button class="find-item-done" aria-label="Mark done" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></button>
+      </li>
+      <li class="find-item" data-id="find2">
+        <span class="find-item-num">2</span>
+        <div>
+          <div class="find-item-text">a verb that describes a <strong>current habit</strong> — it means <em>(not) usually / generally</em></div>
+          <input type="text" class="find-item-input" placeholder="the verb is…">
+        </div>
+        <button class="find-item-done" aria-label="Mark done" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></button>
+      </li>
+      <li class="find-item" data-id="find3">
+        <span class="find-item-num">3</span>
+        <div>
+          <div class="find-item-text">three different structures we use to talk about <strong>past habits</strong></div>
+          <input type="text" class="find-item-input" placeholder="1) … 2) … 3) …">
+        </div>
+        <button class="find-item-done" aria-label="Mark done" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></button>
+      </li>
+      <li class="find-item" data-id="find4">
+        <span class="find-item-num">4</span>
+        <div>
+          <div class="find-item-text">phrases that mean <em>always</em>, <em>(not) normally</em>, <em>sometimes</em> and <em>almost never</em></div>
+          <input type="text" class="find-item-input" placeholder="always = … · (not) normally = … · sometimes = … · almost never = …">
+        </div>
+        <button class="find-item-done" aria-label="Mark done" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></button>
+      </li>
+    </ul>
+
+    <div class="reveal-wrap">
+      <button class="reveal-btn" data-target="ansFind" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Reveal answers
+      </button>
+      <span class="save-note" id="saveNote"><span class="ok">✓ Saved</span></span>
+    </div>
+    <div class="answers" id="ansFind">
+      <div class="answers-head">Possible answers</div>
+      <ol class="answers-list">
+        <li>Sentences <strong>a, c, f</strong> describe present habits.</li>
+        <li>The verb is <strong><em>tend to</em></strong> (and the negative <em>tend not to / don't tend to</em>).</li>
+        <li>Three past-habit structures: <strong>past simple</strong> (<em>played</em>), <strong>used to</strong> (<em>Did you use to…?</em>), and <strong>would / 'd</strong> (<em>We'd hang out</em>).</li>
+        <li>always = <strong>all the time</strong> · (not) normally = <strong>not as a rule</strong> · sometimes = <strong>(every) now and then</strong> · almost never = <strong>hardly ever</strong>.</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- EXERCISE 3 — GAP-FILL -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">3</span>
+      <div class="ex-instr">
+        Complete the sentences by adding <strong>one word</strong> in each gap.
+        <span class="ex-tip">Think habit, frequency, past or present. Tap a gap to type.</span>
+      </div>
+    </div>
+    <ol class="gap-list" id="gapList">
+      <li>I don't <input type="text" class="gap-input" data-gap="g3-1" placeholder="___"> to go to many concerts these days. I'm too busy working.</li>
+      <li>I mostly read stuff for work, but I do read novels every now and <input type="text" class="gap-input" data-gap="g3-2" placeholder="___">.</li>
+      <li>He's basically on TikTok all the <input type="text" class="gap-input" data-gap="g3-3" placeholder="___">. It's taken over his life.</li>
+      <li>We don't go to the cinema as much as we <input type="text" class="gap-input" data-gap="g3-4" placeholder="___"> to before we had kids.</li>
+      <li>I <input type="text" class="gap-input" data-gap="g3-5" placeholder="___"> ever read books, to be honest. I just read stuff online.</li>
+      <li>I used to go out a lot. I <input type="text" class="gap-input" data-gap="g3-6" placeholder="___"> often go clubbing four or five nights a week.</li>
+      <li>As a <input type="text" class="gap-input" data-gap="g3-7" placeholder="___">, I tend not to listen to dance music. It's not my kind of thing.</li>
+      <li><input type="text" class="gap-input" data-gap="g3-8" placeholder="___"> you ever use to go to the Teatro Colón when you lived in Buenos Aires?</li>
+    </ol>
+
+    <div class="reveal-wrap">
+      <button class="reveal-btn" data-target="ansGap" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Reveal answers
+      </button>
+    </div>
+    <div class="answers" id="ansGap">
+      <div class="answers-head">Answers</div>
+      <ol class="answers-list">
+        <li>I don't <strong>tend</strong> to go to many concerts these days.</li>
+        <li>…every now and <strong>then</strong>.</li>
+        <li>…on TikTok all the <strong>time</strong>.</li>
+        <li>…as much as we <strong>used</strong> to before we had kids.</li>
+        <li>I <strong>hardly</strong> ever read books.</li>
+        <li>I <strong>would</strong> often go clubbing (or <strong>'d</strong>).</li>
+        <li>As a <strong>rule</strong>, I tend not to…</li>
+        <li><strong>Did</strong> you ever use to go to the Teatro Colón…?</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- EXERCISE 4 — REFLECTION -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">4</span>
+      <div class="ex-instr">
+        Take notes on <strong>how your habits have changed</strong>. Think about these areas.
+        <span class="ex-tip">Tap a topic to focus on it, then write 1–2 sentences using the structures from the Grammar box. Bring these notes to class.</span>
+      </div>
+    </div>
+
+    <div class="topic-chips" id="topicChips">
+      <button class="topic-chip" data-topic="work" type="button">work</button>
+      <button class="topic-chip" data-topic="study" type="button">study</button>
+      <button class="topic-chip" data-topic="holiday" type="button">holiday</button>
+      <button class="topic-chip" data-topic="eating" type="button">eating</button>
+      <button class="topic-chip" data-topic="family" type="button">family</button>
+    </div>
+    <textarea class="reflect-pad" id="reflectPad" placeholder="Pick a topic above, then write freely.
+E.g. 'I used to work from an office every day, but now I tend to work from home two or three days a week. I'd never have meetings before 10, but these days I often do.'"></textarea>
+
+    <div class="reveal-wrap">
+      <span class="save-note" id="saveNote2"><span class="ok">✓ Saved</span></span>
+      <span style="font-size:12px;color:var(--muted);">Share your ideas with a partner in class — ask them questions to find out more.</span>
+    </div>
+  </article>
+
+  </div><!-- /work-area-right -->
+  </div><!-- /work-area -->
+</main>
+
+<nav class="nav-foot">
+  <a class="btn btn-ghost" href="listening.html">← Listening</a>
+  <div class="section-progress" aria-label="Lesson 1A progress">
+    <span class="step done" title="Listening"></span>
+    <span class="step current" title="Grammar"></span>
+    <span class="step" title="Vocabulary"></span>
+    <span class="step" title="Listening 2"></span>
+    <span class="step" title="Developing Conversations"></span>
+    <span class="step" title="Conversation Practice"></span>
+    <span class="step-label">2 / 6</span>
+  </div>
+  <a class="btn btn-primary" href="vocabulary.html">Continue to Vocabulary →</a>
+</nav>
+
+<script>
+(function(){
+  // LAYOUT SWITCHER
+  const LAYOUT_KEY='outcomes-u1a-layout';
+  const saved=(()=>{try{return localStorage.getItem(LAYOUT_KEY)||'vertical'}catch{return 'vertical'}})();
+  function applyLayout(l){
+    if(window.innerWidth<=1100 && l==='horizontal') l='vertical';
+    document.body.classList.toggle('layout-horizontal', l==='horizontal');
+    document.querySelectorAll('.ls-btn').forEach(b=>{
+      const a=b.dataset.layout===l;
+      b.classList.toggle('active',a);
+      b.setAttribute('aria-checked',a?'true':'false');
+    });
+  }
+  applyLayout(saved);
+  document.querySelectorAll('.ls-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const l=b.dataset.layout;
+      try{localStorage.setItem(LAYOUT_KEY,l)}catch{}
+      applyLayout(l);
+    });
+  });
+  window.addEventListener('resize',()=>{
+    applyLayout(document.body.classList.contains('layout-horizontal')?'horizontal':'vertical');
+  });
+
+  // STATE
+  const KEY='outcomes-u1a-grammar-v1';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}};
+  const save=(d)=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+  const state=load();
+  const saveNote=document.getElementById('saveNote');
+  const saveNote2=document.getElementById('saveNote2');
+  let saveTimer;
+  function flashSaved(){
+    [saveNote,saveNote2].forEach(n=>{if(n) n.classList.add('saved')});
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>{[saveNote,saveNote2].forEach(n=>{if(n) n.classList.remove('saved')})},1500);
+  }
+
+  // Lead-in textareas
+  document.querySelectorAll('.leadin-q').forEach(box=>{
+    const id=box.dataset.id;
+    const ta=box.querySelector('.leadin-q-input');
+    if(state[id]) ta.value=state[id];
+    ta.addEventListener('input',()=>{
+      state[id]=ta.value;
+      clearTimeout(ta._t);
+      ta._t=setTimeout(()=>{save(state);flashSaved()},400);
+    });
+  });
+
+  // Ex 2 FIND items
+  document.querySelectorAll('.find-item').forEach(item=>{
+    const id=item.dataset.id;
+    const input=item.querySelector('.find-item-input');
+    const doneBtn=item.querySelector('.find-item-done');
+    const cur=state[id]||{};
+    if(cur.value){input.value=cur.value}
+    if(cur.done){item.classList.add('done')}
+    input.addEventListener('input',()=>{
+      state[id]=state[id]||{};
+      state[id].value=input.value;
+      clearTimeout(input._t);
+      input._t=setTimeout(()=>{save(state);flashSaved()},400);
+    });
+    doneBtn.addEventListener('click',()=>{
+      const d=item.classList.toggle('done');
+      state[id]=state[id]||{};
+      state[id].done=d;
+      save(state);
+    });
+  });
+
+  // Ex 3 GAP inputs
+  document.querySelectorAll('.gap-input').forEach(inp=>{
+    const id=inp.dataset.gap;
+    if(state[id]){inp.value=state[id];if(state[id].trim())inp.classList.add('filled')}
+    inp.addEventListener('input',()=>{
+      state[id]=inp.value;
+      inp.classList.toggle('filled', !!inp.value.trim());
+      // autosize
+      inp.style.width = Math.max(120, inp.value.length * 9 + 20) + 'px';
+      clearTimeout(inp._t);
+      inp._t=setTimeout(()=>{save(state);flashSaved()},400);
+    });
+    // initial sizing
+    if(inp.value) inp.style.width = Math.max(120, inp.value.length * 9 + 20) + 'px';
+  });
+
+  // Ex 4 TOPIC CHIPS + reflection
+  const pad=document.getElementById('reflectPad');
+  if(state.reflect) pad.value=state.reflect;
+  pad.addEventListener('input',()=>{
+    state.reflect=pad.value;
+    clearTimeout(pad._t);
+    pad._t=setTimeout(()=>{save(state);flashSaved()},400);
+  });
+  document.querySelectorAll('.topic-chip').forEach(chip=>{
+    const t=chip.dataset.topic;
+    if(state.topics?.includes(t)) chip.classList.add('active');
+    chip.addEventListener('click',()=>{
+      chip.classList.toggle('active');
+      state.topics=state.topics||[];
+      if(chip.classList.contains('active')){
+        if(!state.topics.includes(t)) state.topics.push(t);
+      } else {
+        state.topics=state.topics.filter(x=>x!==t);
+      }
+      save(state);
+    });
+  });
+
+  // REVEAL buttons
+  document.querySelectorAll('.reveal-btn').forEach(btn=>{
+    const target=document.getElementById(btn.dataset.target);
+    if(!target) return;
+    btn.addEventListener('click',()=>{
+      const open=target.classList.toggle('visible');
+      btn.innerHTML = open
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg> Hide answers'
+        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Reveal answers';
+      if(open) target.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
