@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 — Entertainment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900;
+  --yellow-dark:#D9A700;
+  --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a;
+  --muted:#6b6b6b;
+  --line:#e8e8e8;
+  --card:#ffffff;
+  --bg:#faf9f6;
+  --focus:#FFE68C;
+  --success:#059669;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ================ HERO (textbook-style cover) ================ */
+.hero{
+  position:relative;
+  min-height:72vh;
+  background:
+    radial-gradient(ellipse at 72% 38%, rgba(240,160,70,0.22), transparent 55%),
+    radial-gradient(ellipse at 25% 85%, rgba(0,0,0,0.45), transparent 55%),
+    linear-gradient(145deg,#2a100a 0%, #4a1c14 35%, #6b2e1e 65%, #8b4a24 100%);
+  overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.04) 0 2px, transparent 2px 60px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0 2px, transparent 2px 80px);
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;
+  max-width:1280px;
+  margin:0 auto;
+  padding:72px 48px 56px;
+  display:grid;
+  grid-template-columns:minmax(320px,440px) 1fr;
+  gap:48px;
+  align-items:start;
+  z-index:2;
+}
+
+/* UNIT CARD — the signature yellow-corner block */
+.unit-card{
+  position:relative;
+  background:var(--card);
+  box-shadow:0 30px 60px rgba(0,0,0,0.28), 0 10px 20px rgba(0,0,0,0.12);
+}
+.unit-tag{
+  position:absolute;
+  top:0;left:0;
+  width:72px;height:72px;
+  background:var(--yellow);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:48px;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1;
+  letter-spacing:-0.02em;
+}
+.unit-tag::after{
+  content:'';
+  position:absolute;
+  top:0;right:-12px;
+  border-left:12px solid var(--yellow);
+  border-bottom:12px solid transparent;
+}
+.unit-content{padding:24px 32px 36px 96px}
+.unit-title{
+  font-size:48px;
+  font-weight:800;
+  letter-spacing:-0.025em;
+  line-height:1;
+  margin-bottom:32px;
+}
+.unit-section-label{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  margin-bottom:12px;
+  padding-bottom:6px;
+  border-bottom:2px solid var(--yellow);
+  display:inline-block;
+}
+.unit-outcomes{list-style:none;margin-top:10px}
+.unit-outcomes li{
+  padding:5px 0 5px 18px;
+  position:relative;
+  font-size:14.5px;
+  color:var(--ink);
+}
+.unit-outcomes li::before{
+  content:'•';
+  position:absolute;left:3px;top:4px;
+  color:var(--yellow-dark);
+  font-weight:800;
+  font-size:16px;
+}
+
+/* HERO PHOTO AREA */
+.hero-photo{
+  position:relative;
+  min-height:440px;
+  border-radius:2px;
+}
+.hero-caption{
+  position:absolute;
+  bottom:24px;left:24px;
+  background:rgba(255,255,255,0.94);
+  padding:14px 18px;
+  max-width:340px;
+  font-size:12.5px;
+  line-height:1.45;
+  color:var(--ink);
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+.hero-caption strong{font-weight:600;display:block;margin-bottom:2px}
+
+/* HERO: swap-image note (dev-only hint) */
+.photo-slot{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);
+}
+
+/* ================ SPEAKING SECTION ================ */
+main{max-width:860px;margin:0 auto;padding:64px 40px 80px}
+.section-header{
+  margin-bottom:36px;
+  padding-bottom:22px;
+  border-bottom:2px solid var(--yellow);
+}
+.section-label{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.18em;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.section-title{
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:-0.015em;
+  line-height:1.1;
+}
+
+.exercise{margin-bottom:32px}
+.ex-header{
+  display:flex;
+  gap:16px;
+  margin-bottom:16px;
+  align-items:baseline;
+}
+.ex-number{
+  color:var(--yellow-dark);
+  font-weight:800;
+  font-size:20px;
+  flex-shrink:0;
+  line-height:1.3;
+  min-width:20px;
+}
+.ex-instruction{
+  font-size:16.5px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.45;
+}
+
+/* QUESTIONS */
+.questions{padding-left:36px}
+.question{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:3px solid var(--yellow);
+  padding:18px 20px;
+  margin-bottom:12px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.question:hover{
+  border-left-color:var(--yellow-dark);
+  box-shadow:0 2px 12px rgba(0,0,0,0.04);
+}
+.q-text{
+  font-size:15px;
+  line-height:1.5;
+  color:var(--ink);
+  margin-bottom:12px;
+  display:flex;
+  gap:10px;
+}
+.q-num{
+  color:var(--muted);
+  font-weight:600;
+  flex-shrink:0;
+  min-width:18px;
+}
+.q-input{
+  width:100%;
+  min-height:76px;
+  padding:11px 13px;
+  border:1px solid var(--line);
+  background:#fafaf7;
+  font-family:inherit;
+  font-size:14.5px;
+  color:var(--ink);
+  resize:vertical;
+  line-height:1.5;
+  transition:all .15s;
+}
+.q-input:focus{
+  outline:none;
+  border-color:var(--yellow);
+  background:white;
+  box-shadow:0 0 0 3px var(--focus);
+}
+.q-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:8px;
+  font-size:12px;
+  color:var(--muted);
+}
+.save-status{
+  opacity:0;
+  transition:opacity .3s;
+  color:var(--success);
+  font-weight:500;
+}
+.save-status.visible{opacity:1}
+
+/* FINAL TASK (highlighted) */
+.final-task{
+  background:var(--yellow-soft);
+  border:1px solid #f0d47a;
+  padding:24px 28px;
+  margin-top:28px;
+  position:relative;
+}
+.final-task::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:var(--yellow-dark);
+}
+.final-task .ex-header{margin-bottom:12px}
+.final-task .ex-number{color:var(--yellow-dark)}
+.final-task-input{
+  width:100%;
+  min-height:110px;
+  padding:13px 15px;
+  border:1px solid #e6c766;
+  background:white;
+  font-family:inherit;
+  font-size:14.5px;
+  color:var(--ink);
+  resize:vertical;
+  line-height:1.5;
+}
+.final-task-input:focus{
+  outline:none;
+  border-color:var(--yellow-dark);
+  box-shadow:0 0 0 3px var(--focus);
+}
+
+/* NAV / FOOTER */
+.nav-foot{
+  max-width:860px;
+  margin:0 auto;
+  padding:0 40px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 20px;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  transition:all .15s;
+}
+.btn-primary{
+  background:var(--ink);
+  color:white;
+}
+.btn-primary:hover{background:#333}
+.btn-ghost{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--line);
+}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+/* RESPONSIVE */
+@media (max-width:860px){
+  .hero-inner{
+    grid-template-columns:1fr;
+    padding:24px 20px 32px;
+    gap:24px;
+  }
+  .hero-photo{min-height:260px;order:-1}
+  .unit-content{padding:20px 24px 28px 90px}
+  .unit-title{font-size:36px;margin-bottom:24px}
+  .unit-tag{width:64px;height:64px;font-size:42px}
+  main{padding:40px 20px 60px}
+  .section-title{font-size:26px}
+  .questions{padding-left:0}
+  .nav-foot{padding:0 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <article class="unit-card">
+      <div class="unit-tag">1</div>
+      <div class="unit-content">
+        <h1 class="unit-title">Entertainment</h1>
+        <div class="unit-section-label">In this unit, you:</div>
+        <ul class="unit-outcomes">
+          <li>discuss how you spend your free time</li>
+          <li>discuss different films and TV series</li>
+          <li>talk about pictures and art</li>
+        </ul>
+      </div>
+    </article>
+    <div class="hero-photo">
+      <span class="photo-slot">photo slot</span>
+      <!-- To use the real textbook photo in Softr, replace .hero-photo background with:
+           style="background:url('YOUR-IMAGE-URL') center/cover no-repeat;" -->
+      <div class="hero-caption">
+        <strong>Gran Teatre del Liceu, Barcelona</strong>
+        Filled its 2,292 seats with plants for a live-streamed performance by the UceLi Quartet.
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <header class="section-header">
+    <div class="section-label">Speaking</div>
+    <h2 class="section-title">Entertainment &amp; you</h2>
+  </header>
+
+  <!-- Exercise 1 -->
+  <div class="exercise">
+    <div class="ex-header">
+      <span class="ex-number">1</span>
+      <div class="ex-instruction">Work in pairs. Look at the photo and discuss the questions.</div>
+    </div>
+    <div class="questions">
+      <div class="question" data-id="u1-q1">
+        <div class="q-text"><span class="q-num">1</span>Why do you think the performance took place in this way? Do you think it's effective?</div>
+        <textarea class="q-input" placeholder="Reflect in English before class…"></textarea>
+        <div class="q-foot"><span>Your notes stay on this device</span><span class="save-status">✓ Saved</span></div>
+      </div>
+      <div class="question" data-id="u1-q2">
+        <div class="q-text"><span class="q-num">2</span>Have you heard of any other unusual performances?</div>
+        <textarea class="q-input" placeholder="Reflect in English before class…"></textarea>
+        <div class="q-foot"><span>Your notes stay on this device</span><span class="save-status">✓ Saved</span></div>
+      </div>
+      <div class="question" data-id="u1-q3">
+        <div class="q-text"><span class="q-num">3</span>Do you go to concerts much? What kind? What was the last one?</div>
+        <textarea class="q-input" placeholder="Reflect in English before class…"></textarea>
+        <div class="q-foot"><span>Your notes stay on this device</span><span class="save-status">✓ Saved</span></div>
+      </div>
+      <div class="question" data-id="u1-q4">
+        <div class="q-text"><span class="q-num">4</span>What's the best concert, play, musical or other performance you've been to?</div>
+        <textarea class="q-input" placeholder="Reflect in English before class…"></textarea>
+        <div class="q-foot"><span>Your notes stay on this device</span><span class="save-status">✓ Saved</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exercise 2: find five things in common -->
+  <div class="final-task" data-id="u1-task2">
+    <div class="ex-header">
+      <span class="ex-number">2</span>
+      <div class="ex-instruction">Tell your partner about your other interests and how you spend your free time. Think about music, books, films, TV and hobbies. Find five things that you have in common.</div>
+    </div>
+    <textarea class="final-task-input" placeholder="1. &#10;2. &#10;3. &#10;4. &#10;5. "></textarea>
+    <div class="q-foot"><span>Bring this list to your lesson</span><span class="save-status">✓ Saved</span></div>
+  </div>
+</main>
+
+<nav class="nav-foot">
+  <button class="btn btn-ghost" type="button">← Unit overview</button>
+  <button class="btn btn-primary" type="button">Continue to 1A →</button>
+</nav>
+
+<script>
+(function(){
+  const KEY='outcomes-u1-opener-v1';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}};
+  const save=(d)=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+  const state=load();
+  document.querySelectorAll('[data-id]').forEach(el=>{
+    const id=el.getAttribute('data-id');
+    const input=el.querySelector('textarea');
+    if(!input) return;
+    if(state[id]) input.value=state[id];
+    let timer;
+    input.addEventListener('input',()=>{
+      state[id]=input.value;
+      clearTimeout(timer);
+      timer=setTimeout(()=>{
+        save(state);
+        const s=el.querySelector('.save-status');
+        if(s){s.classList.add('visible');setTimeout(()=>s.classList.remove('visible'),1500)}
+      },400);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
