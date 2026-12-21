@@ -289,6 +289,68 @@ main{max-width:860px;margin:0 auto;padding:64px 40px 80px}
   box-shadow:0 0 0 3px var(--focus);
 }
 
+/* LESSONS INDEX — cards linking to each section of lesson 1A */
+.lessons-index{
+  margin-top:48px;
+  padding-top:32px;
+  border-top:2px solid var(--yellow);
+}
+.li-head{margin-bottom:20px}
+.li-label{
+  font-size:11px;font-weight:800;letter-spacing:0.16em;
+  text-transform:uppercase;color:var(--yellow-dark);margin-bottom:6px;
+}
+.li-head .li-label{
+  background:var(--yellow);color:var(--ink);
+  padding:6px 12px;display:inline-block;
+  font-size:13px;letter-spacing:0.04em;text-transform:none;
+}
+.li-sub{font-size:13px;color:var(--muted);margin-top:8px}
+.li-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.li-grid{grid-template-columns:1fr}}
+.li-card{
+  display:grid;
+  grid-template-columns:40px 1fr auto;
+  gap:14px;
+  align-items:center;
+  padding:14px 16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  text-decoration:none;
+  color:var(--ink);
+  transition:all .15s;
+}
+.li-card:hover{
+  border-color:var(--yellow-dark);
+  box-shadow:0 4px 16px rgba(0,0,0,0.06);
+  transform:translateY(-1px);
+}
+.li-num{
+  background:var(--yellow);color:var(--ink);
+  width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:16px;
+}
+.li-body .li-kind{
+  font-size:10.5px;font-weight:700;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:2px;
+}
+.li-body .li-title{
+  font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;
+}
+.li-body .li-meta{
+  font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4;
+}
+.li-arrow{
+  font-size:18px;color:var(--yellow-dark);font-weight:700;
+}
+.li-coming{opacity:0.55;cursor:not-allowed}
+.li-coming .li-arrow{
+  font-size:10px;letter-spacing:0.12em;text-transform:uppercase;
+  background:var(--line);color:var(--muted);padding:3px 8px;
+}
+.li-coming:hover{transform:none;border-color:var(--line);box-shadow:none}
+
 /* NAV / FOOTER */
 .nav-foot{
   max-width:860px;
@@ -359,13 +421,10 @@ main{max-width:860px;margin:0 auto;padding:64px 40px 80px}
         </ul>
       </div>
     </article>
-    <div class="hero-photo">
-      <span class="photo-slot">photo slot</span>
-      <!-- To use the real textbook photo in Softr, replace .hero-photo background with:
-           style="background:url('YOUR-IMAGE-URL') center/cover no-repeat;" -->
+    <div class="hero-photo" style="background:url('u1a_collage.jpg') center/cover no-repeat">
       <div class="hero-caption">
-        <strong>Gran Teatre del Liceu, Barcelona</strong>
-        Filled its 2,292 seats with plants for a live-streamed performance by the UceLi Quartet.
+        <strong>Entertainment means different things to different people</strong>
+        — the thing is finding yours.
       </div>
     </div>
   </div>
@@ -416,11 +475,75 @@ main{max-width:860px;margin:0 auto;padding:64px 40px 80px}
     <textarea class="final-task-input" placeholder="1. &#10;2. &#10;3. &#10;4. &#10;5. "></textarea>
     <div class="q-foot"><span>Bring this list to your lesson</span><span class="save-status">✓ Saved</span></div>
   </div>
+
+  <!-- LESSON SECTIONS INDEX -->
+  <section class="lessons-index">
+    <div class="li-head">
+      <div class="li-label">Lesson 1A · What kind of things are you into?</div>
+      <div class="li-sub">6 sections · work through them in order or jump straight in</div>
+    </div>
+    <div class="li-grid">
+      <a class="li-card" href="1a-what-kind-of-things/student/listening.html">
+        <span class="li-num">1</span>
+        <div class="li-body">
+          <div class="li-kind">Listening</div>
+          <div class="li-title">Do you … much?</div>
+          <div class="li-meta">Audio · 8 short answers · reconstruct the question</div>
+        </div>
+        <span class="li-arrow">→</span>
+      </a>
+      <a class="li-card" href="1a-what-kind-of-things/student/grammar.html">
+        <span class="li-num">2</span>
+        <div class="li-body">
+          <div class="li-kind">Grammar</div>
+          <div class="li-title">Habits</div>
+          <div class="li-meta">Present &amp; past habits · tend to · used to · would</div>
+        </div>
+        <span class="li-arrow">→</span>
+      </a>
+      <a class="li-card li-coming" href="#">
+        <span class="li-num">3</span>
+        <div class="li-body">
+          <div class="li-kind">Vocabulary</div>
+          <div class="li-title">Describing films, music and books</div>
+          <div class="li-meta">Adjectives · collocations · talk about what you love</div>
+        </div>
+        <span class="li-arrow">soon</span>
+      </a>
+      <a class="li-card li-coming" href="#">
+        <span class="li-num">4</span>
+        <div class="li-body">
+          <div class="li-kind">Listening 2</div>
+          <div class="li-title">Two people talk about films</div>
+          <div class="li-meta">Fast speech chunks · agreeing and disagreeing</div>
+        </div>
+        <span class="li-arrow">soon</span>
+      </a>
+      <a class="li-card li-coming" href="#">
+        <span class="li-num">5</span>
+        <div class="li-body">
+          <div class="li-kind">Developing Conversations</div>
+          <div class="li-title">Disagreeing politely</div>
+          <div class="li-meta">Softening phrases · I'm not that keen on…</div>
+        </div>
+        <span class="li-arrow">soon</span>
+      </a>
+      <a class="li-card li-coming" href="#">
+        <span class="li-num">6</span>
+        <div class="li-body">
+          <div class="li-kind">Conversation Practice</div>
+          <div class="li-title">Talk about your habits</div>
+          <div class="li-meta">Student A / B roles · put it all together</div>
+        </div>
+        <span class="li-arrow">soon</span>
+      </a>
+    </div>
+  </section>
 </main>
 
 <nav class="nav-foot">
-  <button class="btn btn-ghost" type="button">← Unit overview</button>
-  <button class="btn btn-primary" type="button">Continue to 1A →</button>
+  <a class="btn btn-ghost" href="../../course-book.html">← All units</a>
+  <a class="btn btn-primary" href="1a-what-kind-of-things/student/listening.html">Start Lesson 1A →</a>
 </nav>
 
 <script>
