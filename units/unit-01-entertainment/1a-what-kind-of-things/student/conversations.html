@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1A · Developing Conversations (Student) — Disagreeing politely</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --dc-tint:#f0edf5; --dc-accent:#6b5a8a;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+@media (max-width:1100px){.layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:32px;font-weight:800;letter-spacing:-0.02em;line-height:1.1}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px}
+body.layout-horizontal main,body.layout-horizontal .lesson-head,body.layout-horizontal .crumb,body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+@media (max-width:1100px){body.layout-horizontal .work-area{display:block}body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:20px 24px;margin-bottom:24px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:12px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:6px}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:40px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* DEVELOPING CONVERSATIONS BOX — purple reference box, Outcomes-style */
+.dc-box{
+  background:linear-gradient(180deg, #ede4f3 0%, #e2d5eb 100%);
+  border:1px solid #d3c5de;
+  border-left:4px solid var(--dc-accent);
+  padding:22px 26px;
+  margin-bottom:26px;
+}
+.dc-head{margin-bottom:10px}
+.dc-label{font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--dc-accent)}
+.dc-title{font-size:20px;font-weight:800;color:var(--dc-accent);margin-top:4px;letter-spacing:-0.01em}
+.dc-intro{font-size:13.5px;color:var(--ink);line-height:1.6;margin-bottom:12px}
+.dc-intro em{font-style:italic;color:var(--dc-accent);font-weight:600;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+.dc-examples{background:white;border:1px solid #d3c5de;padding:14px 18px;margin-bottom:14px;display:grid;gap:8px}
+.dc-examples .dc-ex{font-size:14px;line-height:1.55;color:var(--ink)}
+.dc-examples .dc-ex strong{color:var(--dc-accent);font-weight:700}
+.dc-sum{font-size:13px;color:var(--ink);line-height:1.6;background:white;border:1px solid #d3c5de;padding:12px 16px}
+.dc-sum em{font-style:italic;color:var(--dc-accent);font-weight:600}
+
+/* Softeners bank */
+.soften-bank{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.soften-chip{
+  background:white;border:1px solid #d3c5de;color:var(--dc-accent);
+  padding:6px 12px;font-size:12.5px;font-weight:600;border-radius:999px;
+  cursor:pointer;transition:all .15s;user-select:none;
+}
+.soften-chip:hover{background:var(--dc-accent);color:white}
+.soften-chip.used{opacity:0.4}
+
+/* EXERCISE */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:26px 28px;margin-bottom:22px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:26px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+
+/* Ex 11: 3 mini conversations with B response to rewrite */
+.minidialog{
+  background:#fafaf7;
+  border:1px solid var(--line);
+  padding:16px 18px;
+  margin-bottom:12px;
+  border-radius:3px;
+}
+.minidialog-n{
+  font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+}
+.turn{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:14px;line-height:1.55;margin-bottom:8px}
+.turn-who{font-weight:800;color:var(--dc-accent);text-align:center}
+.turn-who.a{color:var(--muted)}
+.turn-text{color:var(--ink)}
+.turn-text em{font-style:italic;color:#555}
+.b-original{
+  background:rgba(107,90,138,0.08);
+  padding:8px 12px;
+  border-left:3px solid var(--dc-accent);
+  font-size:13.5px;
+  color:var(--ink);
+  margin:2px 0 8px;
+  border-radius:2px;
+}
+.b-original::before{content:'B says (too direct): ';font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--dc-accent);display:block;margin-bottom:3px}
+.rewrite{
+  display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;
+}
+.rewrite-label{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--success);text-align:center;padding-top:8px}
+.rewrite-input{
+  width:100%;min-height:50px;padding:10px 12px;
+  border:1px solid var(--line);background:white;
+  font-family:inherit;font-size:14px;color:var(--ink);
+  resize:vertical;line-height:1.5;border-radius:3px;
+}
+.rewrite-input:focus{outline:none;border-color:var(--dc-accent);box-shadow:0 0 0 2px rgba(107,90,138,0.15)}
+.rewrite-input::placeholder{color:#b8b8b8;font-style:italic;font-size:13px}
+.suggest-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.suggest-chip{
+  background:var(--yellow-soft);border:1px solid #f0d47a;color:#876f0a;
+  padding:3px 9px;font-size:11.5px;font-weight:600;border-radius:2px;
+  cursor:pointer;transition:all .15s;
+}
+.suggest-chip:hover{background:var(--yellow);color:var(--ink)}
+
+/* Ex 12: 3 statements to respond to */
+.resp-card{
+  background:#fafaf7;
+  border:1px solid var(--line);
+  padding:16px 18px;
+  margin-bottom:12px;
+}
+.resp-prompt{
+  display:grid;grid-template-columns:30px 1fr;gap:12px;
+  font-size:14.5px;line-height:1.55;margin-bottom:10px;color:var(--ink);
+}
+.resp-prompt-n{font-weight:700;color:var(--muted);text-align:center}
+.resp-input{
+  width:100%;min-height:60px;padding:10px 12px;
+  border:1px solid var(--line);background:white;
+  font-family:inherit;font-size:14px;color:var(--ink);
+  resize:vertical;line-height:1.55;border-radius:3px;
+}
+.resp-input:focus{outline:none;border-color:var(--dc-accent);box-shadow:0 0 0 2px rgba(107,90,138,0.15)}
+.resp-input::placeholder{color:#b8b8b8;font-style:italic;font-size:13px}
+
+.reveal-wrap{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .15s}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+.answers{margin-top:14px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:16px 20px;display:none}
+.answers.visible{display:block}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:6px 0 6px 26px;font-size:14px;line-height:1.55;position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:6px;font-weight:700;color:var(--yellow-dark)}
+.answers-list li strong{color:var(--yellow-dark);font-weight:700}
+
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:24px}
+  main{padding:32px 20px 20px}
+  .exercise-card{padding:20px 18px}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav class="crumb">
+  <div class="crumb-left">
+    <a href="../../../../course-book.html">Unit 1 · Entertainment</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../opener.html">1A</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Developing Conversations</span>
+  </div>
+  <div class="layout-switch" role="radiogroup" aria-label="Page layout">
+    <span class="ls-label">View:</span>
+    <button class="ls-btn active" data-layout="vertical" role="radio" aria-checked="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="1"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
+      Vertical
+    </button>
+    <button class="ls-btn" data-layout="horizontal" role="radio" aria-checked="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="1"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+      Horizontal
+    </button>
+  </div>
+</nav>
+
+<header class="lesson-head">
+  <div>
+    <div class="lesson-tag">
+      <span class="lesson-tag-num">1A</span>
+      <span class="lesson-tag-section">Section 5 · Developing Conversations</span>
+    </div>
+    <h1 class="lesson-title">Disagreeing politely</h1>
+  </div>
+  <aside class="lesson-outcomes">
+    <div class="lesson-outcomes-label">In this lesson, you:</div>
+    <ul>
+      <li>discuss how you spend your free time</li>
+      <li>describe films, books and music</li>
+      <li>practise listening to people talk about films</li>
+      <li class="active">politely disagree with opinions</li>
+    </ul>
+  </aside>
+</header>
+
+<main>
+  <div class="section-head">
+    <span class="section-kind">Developing Conversations</span>
+    <span class="section-sub">Soften your "no" so it doesn't close the conversation</span>
+  </div>
+
+  <div class="work-area">
+  <div class="work-area-left">
+
+  <!-- LEAD-IN -->
+  <div class="leadin">
+    <div class="leadin-head">
+      <span class="leadin-badge">Lead-in</span>
+      <span class="leadin-title">When was the last time you said "I don't like it"?</span>
+      <span class="leadin-meta">1 min</span>
+    </div>
+    <p class="leadin-intro">In English, saying <strong>"I don't like it"</strong> or <strong>"it's weird"</strong> directly can sound a bit harsh — especially about something another person likes. Think of a situation this week when you disagreed with someone about a film, music or book.</p>
+    <div class="leadin-q" data-id="dc-lead">
+      <div class="leadin-q-text">Who said what, and how did I respond?</div>
+      <textarea class="leadin-q-input" placeholder="E.g. My mum loved a new TV show. I said I thought it was slow. She wasn't impressed with my answer…"></textarea>
+    </div>
+  </div>
+
+  <!-- DC BOX -->
+  <div class="dc-box">
+    <div class="dc-head">
+      <div class="dc-label">🟣 Developing conversations</div>
+      <div class="dc-title">Disagreeing politely</div>
+    </div>
+    <p class="dc-intro">You heard the speakers disagree with viewpoints like this:</p>
+    <div class="dc-examples">
+      <div class="dc-ex">Yeah, I guess, but <strong>to be honest, I'm not that keen on</strong> action movies.</div>
+      <div class="dc-ex">It was all <strong>a bit too</strong> weird <strong>for my liking</strong>.</div>
+      <div class="dc-ex">As I say, it's <strong>not really my kind of thing</strong>.</div>
+      <div class="dc-ex"><em>The Suicide Squad</em> was OK / well made / not bad, <strong>I suppose / guess, but</strong>…</div>
+    </div>
+    <div class="dc-sum">
+      When disagreeing with someone's tastes, instead of saying directly <em>I don't like it</em> or <em>it's really weird</em>, we soften our responses using phrases such as <em>I'm not that keen on</em>, <em>I guess</em>, <em>I suppose</em>, <em>to be honest</em>, <em>for my liking</em>, etc. We also use <em>a bit</em> to soften negative adjectives.
+    </div>
+    <div class="soften-bank" id="softenBank">
+      <span class="soften-chip" data-p="I'm not that keen on">I'm not that keen on</span>
+      <span class="soften-chip" data-p="to be honest">to be honest</span>
+      <span class="soften-chip" data-p="I suppose">I suppose</span>
+      <span class="soften-chip" data-p="I guess">I guess</span>
+      <span class="soften-chip" data-p="for my liking">for my liking</span>
+      <span class="soften-chip" data-p="not really my kind of thing">not really my kind of thing</span>
+      <span class="soften-chip" data-p="a bit">a bit</span>
+      <span class="soften-chip" data-p="OK, I suppose, but">OK, I suppose, but</span>
+    </div>
+  </div>
+
+  </div><!-- /work-area-left -->
+  <div class="work-area-right">
+
+  <!-- EX 11 -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">11</span>
+      <div class="ex-instr">
+        Look at the Developing Conversations box. Read three short conversations. <strong>Soften B's responses</strong> using some of the ideas from the box.
+        <span class="ex-tip">Tap a softener chip to insert it into your rewrite.</span>
+      </div>
+    </div>
+
+    <div class="minidialog" data-id="d11-1">
+      <div class="minidialog-n">Conversation 1</div>
+      <div class="turn"><span class="turn-who a">A:</span><span class="turn-text">I'm really into music from the 1990s. Nirvana, Pearl Jam, stuff like that.</span></div>
+      <div class="b-original">Yeah? I don't like it. It's the kind of stuff my dad listens to.</div>
+      <div class="rewrite">
+        <span class="rewrite-label">B →</span>
+        <textarea class="rewrite-input" placeholder="Soften B's response…"></textarea>
+      </div>
+      <div class="suggest-chips">
+        <span class="suggest-chip">not that keen on</span>
+        <span class="suggest-chip">a bit…</span>
+        <span class="suggest-chip">to be honest</span>
+      </div>
+    </div>
+
+    <div class="minidialog" data-id="d11-2">
+      <div class="minidialog-n">Conversation 2</div>
+      <div class="turn"><span class="turn-who a">A:</span><span class="turn-text">Do you like Tarantino? I love his films.</span></div>
+      <div class="b-original">He's all right, but I'm not keen on his stuff. It's very over-the-top.</div>
+      <div class="rewrite">
+        <span class="rewrite-label">B →</span>
+        <textarea class="rewrite-input" placeholder="Soften B's response…"></textarea>
+      </div>
+      <div class="suggest-chips">
+        <span class="suggest-chip">a bit over-the-top</span>
+        <span class="suggest-chip">for my liking</span>
+        <span class="suggest-chip">I suppose</span>
+      </div>
+    </div>
+
+    <div class="minidialog" data-id="d11-3">
+      <div class="minidialog-n">Conversation 3</div>
+      <div class="turn"><span class="turn-who a">A:</span><span class="turn-text">Have you ever read anything by Daniel Alarcón? His books are fantastic.</span></div>
+      <div class="b-original">Yeah. I've read one. It was OK, but it didn't do much for me.</div>
+      <div class="rewrite">
+        <span class="rewrite-label">B →</span>
+        <textarea class="rewrite-input" placeholder="Soften B's response…"></textarea>
+      </div>
+      <div class="suggest-chips">
+        <span class="suggest-chip">OK, I suppose, but</span>
+        <span class="suggest-chip">not really my kind of thing</span>
+        <span class="suggest-chip">to be honest</span>
+      </div>
+    </div>
+
+    <div class="reveal-wrap">
+      <button class="reveal-btn" data-target="ansEx11" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Reveal possible rewrites
+      </button>
+      <span class="save-note" id="saveNote"><span class="ok">✓ Saved</span></span>
+    </div>
+    <div class="answers" id="ansEx11">
+      <div class="answers-head">Possible rewrites</div>
+      <ol class="answers-list">
+        <li><strong>Yeah, I guess, but to be honest, I'm not that keen on it.</strong> It's the kind of stuff my dad listens to.</li>
+        <li><strong>He's all right, I suppose, but I'm not keen on his stuff. It's a bit over-the-top for my liking.</strong></li>
+        <li><strong>Yeah. I've read one. It was OK, I suppose, but it's not really my kind of thing, to be honest.</strong></li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- EX 12 -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">12</span>
+      <div class="ex-instr">
+        Write a <strong>polite disagreement</strong> for each of these sentences.
+        <span class="ex-tip">Then, in class, work in pairs and have conversations using your ideas.</span>
+      </div>
+    </div>
+
+    <div class="resp-card" data-id="r12-1">
+      <div class="resp-prompt">
+        <span class="resp-prompt-n">1</span>
+        <span>"I love crime novels like <em>The Girl With The Dragon Tattoo</em> and stuff like that."</span>
+      </div>
+      <textarea class="resp-input" placeholder="Your polite disagreement…"></textarea>
+    </div>
+
+    <div class="resp-card" data-id="r12-2">
+      <div class="resp-prompt">
+        <span class="resp-prompt-n">2</span>
+        <span>"I'm really into opera. It's fantastic."</span>
+      </div>
+      <textarea class="resp-input" placeholder="Your polite disagreement…"></textarea>
+    </div>
+
+    <div class="resp-card" data-id="r12-3">
+      <div class="resp-prompt">
+        <span class="resp-prompt-n">3</span>
+        <span>"I love pretty much any reality TV show."</span>
+      </div>
+      <textarea class="resp-input" placeholder="Your polite disagreement…"></textarea>
+    </div>
+
+    <div class="reveal-wrap">
+      <button class="reveal-btn" data-target="ansEx12" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Reveal sample answers
+      </button>
+    </div>
+    <div class="answers" id="ansEx12">
+      <div class="answers-head">Sample polite disagreements</div>
+      <ol class="answers-list">
+        <li><strong>Really? They're OK, I guess, but to be honest, they're a bit dark for my liking.</strong></li>
+        <li><strong>Mm, it's all right, I suppose, but it's not really my kind of thing, to be honest.</strong></li>
+        <li><strong>Yeah? I'm not that keen on them, to be honest — they're a bit silly for my liking.</strong></li>
+      </ol>
+    </div>
+  </article>
+
+  </div><!-- /work-area-right -->
+  </div><!-- /work-area -->
+</main>
+
+<nav class="nav-foot">
+  <a class="btn btn-ghost" href="listening-2.html">← Listening 2</a>
+  <div class="section-progress" aria-label="Lesson 1A progress">
+    <span class="step done"></span><span class="step done"></span><span class="step done"></span>
+    <span class="step done"></span><span class="step current"></span><span class="step"></span>
+    <span class="step-label">5 / 6</span>
+  </div>
+  <a class="btn btn-primary" href="practice.html">Continue to Conversation Practice →</a>
+</nav>
+
+<script>
+(function(){
+  const LAYOUT_KEY='outcomes-u1a-layout';
+  const saved=(()=>{try{return localStorage.getItem(LAYOUT_KEY)||'vertical'}catch{return 'vertical'}})();
+  function applyLayout(l){
+    if(window.innerWidth<=1100 && l==='horizontal') l='vertical';
+    document.body.classList.toggle('layout-horizontal', l==='horizontal');
+    document.querySelectorAll('.ls-btn').forEach(b=>{const a=b.dataset.layout===l;b.classList.toggle('active',a);b.setAttribute('aria-checked',a?'true':'false')});
+  }
+  applyLayout(saved);
+  document.querySelectorAll('.ls-btn').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.layout;try{localStorage.setItem(LAYOUT_KEY,l)}catch{}applyLayout(l)}));
+  window.addEventListener('resize',()=>applyLayout(document.body.classList.contains('layout-horizontal')?'horizontal':'vertical'));
+
+  const KEY='outcomes-u1a-conversations-v1';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}};
+  const save=(d)=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+  const state=load();
+  const saveNote=document.getElementById('saveNote');
+  let st;
+  function flashSaved(){if(saveNote){saveNote.classList.add('saved');clearTimeout(st);st=setTimeout(()=>saveNote.classList.remove('saved'),1500)}}
+
+  document.querySelectorAll('.leadin-q').forEach(box=>{
+    const id=box.dataset.id,ta=box.querySelector('.leadin-q-input');
+    if(state[id]) ta.value=state[id];
+    ta.addEventListener('input',()=>{state[id]=ta.value;clearTimeout(ta._t);ta._t=setTimeout(()=>{save(state);flashSaved()},400)});
+  });
+
+  // Ex 11 rewrites
+  document.querySelectorAll('.minidialog').forEach(d=>{
+    const id=d.dataset.id,ta=d.querySelector('.rewrite-input');
+    if(state[id]) ta.value=state[id];
+    ta.addEventListener('input',()=>{state[id]=ta.value;clearTimeout(ta._t);ta._t=setTimeout(()=>{save(state);flashSaved()},400)});
+    // suggest chips insert into textarea
+    d.querySelectorAll('.suggest-chip').forEach(c=>{
+      c.addEventListener('click',()=>{
+        const phrase=c.textContent;
+        const cur=ta.value;
+        ta.value = cur ? cur.trimEnd() + ' ' + phrase + ' ' : phrase + ' ';
+        ta.focus();
+        state[id]=ta.value;save(state);flashSaved();
+      });
+    });
+  });
+
+  // Ex 12 responses
+  document.querySelectorAll('.resp-card').forEach(d=>{
+    const id=d.dataset.id,ta=d.querySelector('.resp-input');
+    if(state[id]) ta.value=state[id];
+    ta.addEventListener('input',()=>{state[id]=ta.value;clearTimeout(ta._t);ta._t=setTimeout(()=>{save(state);flashSaved()},400)});
+  });
+
+  // Soften bank — click to copy phrase into last-focused textarea
+  let lastFocused=null;
+  document.querySelectorAll('textarea').forEach(t=>t.addEventListener('focus',()=>{lastFocused=t}));
+  document.querySelectorAll('.soften-chip').forEach(c=>{
+    c.addEventListener('click',()=>{
+      if(!lastFocused){
+        lastFocused=document.querySelector('.rewrite-input');
+        if(lastFocused) lastFocused.focus();
+      }
+      if(!lastFocused) return;
+      const p=c.dataset.p;
+      const cur=lastFocused.value;
+      lastFocused.value = cur ? cur.trimEnd() + ' ' + p + ' ' : p + ' ';
+      lastFocused.focus();
+      lastFocused.dispatchEvent(new Event('input'));
+    });
+  });
+
+  document.querySelectorAll('.reveal-btn').forEach(btn=>{
+    const target=document.getElementById(btn.dataset.target);
+    if(!target) return;
+    btn.addEventListener('click',()=>{
+      const open=target.classList.toggle('visible');
+      btn.innerHTML = open
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg> Hide'
+        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Reveal';
+      if(open) target.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

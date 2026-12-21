@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1A · Listening 2 (Student) — Two people talk about films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+  --warmup-tint:#f0f7f4; --warmup-accent:#5a8a71;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+  --fs-tint:#fef3e0; --fs-accent:#c49028;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+@media (max-width:1100px){.layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:32px;font-weight:800;letter-spacing:-0.02em;line-height:1.1}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px}
+body.layout-horizontal main,body.layout-horizontal .lesson-head,body.layout-horizontal .crumb,body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+@media (max-width:1100px){body.layout-horizontal .work-area{display:block}body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:20px 24px;margin-bottom:24px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:12px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:6px}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:40px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* FAST SPEECH BOX — yellow info card */
+.fs-box{
+  background:var(--fs-tint);
+  border:1px solid #f0d890;
+  border-left:4px solid var(--fs-accent);
+  padding:20px 24px;
+  margin-bottom:24px;
+}
+.fs-head{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.fs-badge{background:var(--fs-accent);color:white;font-size:10px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.fs-title{font-size:15px;font-weight:700;color:var(--ink)}
+.fs-intro{font-size:13.5px;color:var(--ink);line-height:1.55;margin-bottom:12px}
+.fs-examples{display:grid;gap:6px;background:white;padding:12px 14px;border:1px solid #f0d890;font-size:13.5px;line-height:1.6}
+.fs-examples .ex{color:var(--ink)}
+.fs-examples .ex strong{background:var(--yellow-soft);padding:1px 6px;font-weight:700;color:#876f0a;border-radius:2px}
+.fs-examples .ex em{color:var(--muted);font-style:italic;margin-left:6px;font-size:12.5px}
+
+/* AUDIO PLAYER */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:20px 24px;margin-bottom:24px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.play-btn{width:52px;height:52px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.play-btn svg{width:20px;height:20px}
+.player-info{min-width:0}
+.player-title{font-size:14.5px;font-weight:700}
+.player-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.player-track-no{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:4px}
+.drive-fallback{grid-column:1 / -1;margin-top:8px}
+.drive-fallback iframe{width:100%;height:60px;border:none;background:white}
+.player-note{grid-column:1 / -1;font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px}
+
+/* EXERCISE */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:26px 28px;margin-bottom:22px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:26px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+
+/* Ex 8 chunks: 3 input rows */
+.chunks{display:grid;gap:10px}
+.chunk-row{
+  display:grid;
+  grid-template-columns:34px 1fr auto;
+  gap:12px;align-items:center;
+  padding:10px 14px;
+  background:#fafaf7;
+  border:1px solid transparent;
+  transition:all .15s;
+}
+.chunk-row:hover{background:white;border-color:var(--line)}
+.chunk-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.chunk-num{font-weight:700;color:var(--muted);text-align:center}
+.chunk-input{border:none;background:transparent;font-family:inherit;font-size:14.5px;color:var(--ink);padding:6px 0;width:100%}
+.chunk-input:focus{outline:none}
+.chunk-input::placeholder{color:#b8b8b8;font-style:italic}
+.chunk-check{width:22px;height:22px;color:#c8c8c8}
+.chunk-row.filled .chunk-check{color:var(--success)}
+
+/* Ex 9: radio choice (true statement) */
+.radio-list{display:grid;gap:8px}
+.radio-opt{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;
+  background:#fafaf7;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:all .15s;
+  font-size:14.5px;
+}
+.radio-opt:hover{background:white;border-color:var(--line)}
+.radio-opt input{display:none}
+.radio-circle{
+  width:20px;height:20px;border:2px solid #c8c8c8;border-radius:50%;
+  flex-shrink:0;position:relative;transition:all .15s;
+}
+.radio-opt input:checked + .radio-circle{border-color:var(--yellow-dark)}
+.radio-opt input:checked + .radio-circle::after{
+  content:'';position:absolute;top:3px;left:3px;
+  width:10px;height:10px;background:var(--yellow-dark);border-radius:50%;
+}
+.radio-opt:has(input:checked){background:var(--yellow-soft);border-color:#f0d47a}
+.radio-label{color:var(--ink);line-height:1.5;flex:1}
+.radio-label .n{color:var(--muted);font-weight:600;margin-right:10px}
+
+/* Ex 10: 4 open questions */
+.q-list{display:grid;gap:10px}
+.q-item{
+  padding:14px 16px;
+  background:#fafaf7;
+  border:1px solid transparent;
+  transition:all .15s;
+}
+.q-item:hover{background:white;border-color:var(--line)}
+.q-item:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.q-item-text{font-size:14px;font-weight:500;margin-bottom:8px;color:var(--ink);display:flex;gap:10px}
+.q-item-text .n{color:var(--muted);font-weight:700}
+.q-item-input{
+  width:100%;min-height:50px;padding:8px 10px;
+  border:1px solid var(--line);background:white;
+  font-family:inherit;font-size:14px;color:var(--ink);
+  resize:vertical;line-height:1.5;border-radius:3px;
+}
+.q-item-input:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.q-item-input::placeholder{color:#b8b8b8;font-style:italic;font-size:13px}
+
+.reveal-wrap{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .15s}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+.answers{margin-top:14px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:16px 20px;display:none}
+.answers.visible{display:block}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:4px 0 4px 26px;font-size:14px;line-height:1.55;position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:4px;font-weight:700;color:var(--yellow-dark)}
+.answers-list li strong{color:var(--yellow-dark);font-weight:700}
+
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:24px}
+  main{padding:32px 20px 20px}
+  .exercise-card{padding:20px 18px}
+  .player{grid-template-columns:auto 1fr;gap:12px;padding:14px 16px}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav class="crumb">
+  <div class="crumb-left">
+    <a href="../../../../course-book.html">Unit 1 · Entertainment</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../opener.html">1A</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Listening 2</span>
+  </div>
+  <div class="layout-switch" role="radiogroup" aria-label="Page layout">
+    <span class="ls-label">View:</span>
+    <button class="ls-btn active" data-layout="vertical" role="radio" aria-checked="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="1"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
+      Vertical
+    </button>
+    <button class="ls-btn" data-layout="horizontal" role="radio" aria-checked="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="1"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+      Horizontal
+    </button>
+  </div>
+</nav>
+
+<header class="lesson-head">
+  <div>
+    <div class="lesson-tag">
+      <span class="lesson-tag-num">1A</span>
+      <span class="lesson-tag-section">Section 4 · Listening</span>
+    </div>
+    <h1 class="lesson-title">Two people talk about films — what they agree and disagree on</h1>
+  </div>
+  <aside class="lesson-outcomes">
+    <div class="lesson-outcomes-label">In this lesson, you:</div>
+    <ul>
+      <li>discuss how you spend your free time</li>
+      <li>describe films, books and music</li>
+      <li class="active">practise listening to people talk about films</li>
+      <li>politely disagree with opinions</li>
+    </ul>
+  </aside>
+</header>
+
+<main>
+  <div class="section-head">
+    <span class="section-kind">Listening</span>
+    <span class="section-sub">Fast-speech chunks · opinions and agreement</span>
+  </div>
+
+  <div class="work-area">
+  <div class="work-area-left">
+
+  <!-- LEAD-IN -->
+  <div class="leadin">
+    <div class="leadin-head">
+      <span class="leadin-badge">Lead-in</span>
+      <span class="leadin-title">Have you and a friend ever argued about a film?</span>
+      <span class="leadin-meta">1 min</span>
+    </div>
+    <p class="leadin-intro">Think of a film where you and someone close to you had <strong>completely different reactions</strong>. What happened?</p>
+    <div class="leadin-q" data-id="l2-lead">
+      <div class="leadin-q-text">The film and the disagreement:</div>
+      <textarea class="leadin-q-input" placeholder="E.g. My brother loved 'Oldboy' — I turned it off after 20 minutes…"></textarea>
+    </div>
+  </div>
+
+  <!-- FAST SPEECH BOX -->
+  <div class="fs-box">
+    <div class="fs-head">
+      <span class="fs-badge">FS · Fast speech</span>
+      <span class="fs-title">Three-word chunks blend together when people speak quickly</span>
+    </div>
+    <p class="fs-intro">In fast speech, three-word chunks often have <strong>linking between the words</strong> — sometimes a sound drops, sometimes words join. Here are common ones you'll hear in the audio:</p>
+    <div class="fs-examples">
+      <div class="ex"><strong>kind of thing</strong> <em>→ kinda thing</em></div>
+      <div class="ex"><strong>loads of stuff</strong> <em>→ loadsa stuff</em></div>
+      <div class="ex"><strong>sort of film</strong> <em>→ sorta film</em></div>
+      <div class="ex"><strong>out of this world</strong> <em>→ outta this world</em></div>
+    </div>
+  </div>
+
+  <!-- AUDIO PLAYER -->
+  <div class="player">
+    <button class="play-btn" aria-label="Play audio" onclick="alert('Use the Google Drive player below.')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <div class="player-info">
+      <div class="player-track-no">Track 1A · Ex 7–8</div>
+      <div class="player-title">Two people talk about films</div>
+      <div class="player-sub">A conversation about cinema taste, action movies and Korean films.</div>
+    </div>
+    <div class="drive-fallback">
+      <iframe src="https://drive.google.com/file/d/1rpMf7USfoBjYsnryQdxIaay79Z41vq-D/preview" allow="autoplay" title="1A Listening 2 audio"></iframe>
+    </div>
+    <div class="player-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      Official Outcomes audio — student must be signed into the shared Google account.
+    </div>
+  </div>
+
+  </div><!-- /work-area-left -->
+  <div class="work-area-right">
+
+  <!-- EX 8: FAST SPEECH CHUNKS -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">8</span>
+      <div class="ex-instr">
+        When said fast, three-word chunks often have linking between the words. Listen and write the words you hear.
+        <span class="ex-tip">Write them as full three-word phrases — not how they sound.</span>
+      </div>
+    </div>
+    <div class="chunks">
+      <div class="chunk-row" data-id="c1"><span class="chunk-num">1</span><input type="text" class="chunk-input" placeholder="three-word chunk from the audio"><span class="chunk-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <div class="chunk-row" data-id="c2"><span class="chunk-num">2</span><input type="text" class="chunk-input" placeholder="three-word chunk from the audio"><span class="chunk-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <div class="chunk-row" data-id="c3"><span class="chunk-num">3</span><input type="text" class="chunk-input" placeholder="three-word chunk from the audio"><span class="chunk-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+    </div>
+    <div class="reveal-wrap">
+      <button class="reveal-btn" data-target="ansEx8" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Reveal chunks
+      </button>
+      <span class="save-note" id="saveNote"><span class="ok">✓ Saved</span></span>
+    </div>
+    <div class="answers" id="ansEx8">
+      <div class="answers-head">Possible chunks from the conversation</div>
+      <ol class="answers-list">
+        <li><strong>stuff like that</strong> — "The Avengers films, Batman, <em>stuff like that</em>"</li>
+        <li><strong>my kind of thing</strong> — "I'm not that keen on action movies anyway, <em>not my kind of thing</em>"</li>
+        <li><strong>it depends what's on</strong> — "I mean, <em>it depends what's on</em>, of course"</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- EX 9: TRUE STATEMENT (radio) -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">9</span>
+      <div class="ex-instr">
+        Listen to two people talking about films. <strong>Which statement is true?</strong>
+      </div>
+    </div>
+    <div class="radio-list">
+      <label class="radio-opt"><input type="radio" name="ex9" value="1"><span class="radio-circle"></span><span class="radio-label"><span class="n">1</span>They agree on everything.</span></label>
+      <label class="radio-opt"><input type="radio" name="ex9" value="2"><span class="radio-circle"></span><span class="radio-label"><span class="n">2</span>They agree on most things.</span></label>
+      <label class="radio-opt"><input type="radio" name="ex9" value="3"><span class="radio-circle"></span><span class="radio-label"><span class="n">3</span>They don't agree on very much.</span></label>
+      <label class="radio-opt"><input type="radio" name="ex9" value="4"><span class="radio-circle"></span><span class="radio-label"><span class="n">4</span>They don't agree on anything.</span></label>
+    </div>
+    <div class="reveal-wrap">
+      <button class="reveal-btn" data-target="ansEx9" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Reveal answer
+      </button>
+    </div>
+    <div class="answers" id="ansEx9">
+      <div class="answers-head">Answer</div>
+      <div style="font-size:14.5px;color:var(--ink)"><strong>3 — They don't agree on very much.</strong> They disagree about going to the cinema, about action movies, about <em>Oldboy</em>, about whether watching on a big screen matters. They mostly disagree but stay friendly.</div>
+    </div>
+  </article>
+
+  <!-- EX 10: LISTEN AGAIN - 4 questions -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">10</span>
+      <div class="ex-instr">
+        Listen again and answer the questions.
+        <span class="ex-tip">Short answers in English — bullet points are fine.</span>
+      </div>
+    </div>
+    <div class="q-list">
+      <div class="q-item" data-id="q10-1">
+        <div class="q-item-text"><span class="n">1</span><span>Do the two speakers go to the cinema much?</span></div>
+        <textarea class="q-item-input" placeholder="A: … / B: …"></textarea>
+      </div>
+      <div class="q-item" data-id="q10-2">
+        <div class="q-item-text"><span class="n">2</span><span>What kind of films are they mainly into?</span></div>
+        <textarea class="q-item-input" placeholder="A: … / B: …"></textarea>
+      </div>
+      <div class="q-item" data-id="q10-3">
+        <div class="q-item-text"><span class="n">3</span><span>Have they seen any films recently?</span></div>
+        <textarea class="q-item-input" placeholder="Which ones?"></textarea>
+      </div>
+      <div class="q-item" data-id="q10-4">
+        <div class="q-item-text"><span class="n">4</span><span>What did they think of them?</span></div>
+        <textarea class="q-item-input" placeholder="Reactions in short phrases…"></textarea>
+      </div>
+    </div>
+    <div class="reveal-wrap">
+      <button class="reveal-btn" data-target="ansEx10" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Reveal answers
+      </button>
+    </div>
+    <div class="answers" id="ansEx10">
+      <div class="answers-head">Possible answers</div>
+      <ol class="answers-list">
+        <li><strong>B goes all the time</strong> — at least once a week, often 2–3 times. <strong>A only now and then</strong>, happy to watch at home.</li>
+        <li>B is into <strong>action and superhero films</strong> (Avengers, Batman). A is <strong>not keen on action</strong>, prefers other things like Korean cinema.</li>
+        <li>Yes — they mention <strong>The Suicide Squad</strong> and <strong>Oldboy</strong> (Korean film shown on TV).</li>
+        <li>A thought <em>The Suicide Squad</em> was <strong>OK</strong>, <em>Oldboy</em> was <strong>too over-the-top</strong>. B liked <em>Oldboy</em> ("it was great"). They disagreed about it.</li>
+      </ol>
+    </div>
+  </article>
+
+  </div><!-- /work-area-right -->
+  </div><!-- /work-area -->
+</main>
+
+<nav class="nav-foot">
+  <a class="btn btn-ghost" href="vocabulary.html">← Vocabulary</a>
+  <div class="section-progress" aria-label="Lesson 1A progress">
+    <span class="step done"></span><span class="step done"></span><span class="step done"></span>
+    <span class="step current"></span><span class="step"></span><span class="step"></span>
+    <span class="step-label">4 / 6</span>
+  </div>
+  <a class="btn btn-primary" href="conversations.html">Continue to Developing Conversations →</a>
+</nav>
+
+<script>
+(function(){
+  // LAYOUT
+  const LAYOUT_KEY='outcomes-u1a-layout';
+  const saved=(()=>{try{return localStorage.getItem(LAYOUT_KEY)||'vertical'}catch{return 'vertical'}})();
+  function applyLayout(l){
+    if(window.innerWidth<=1100 && l==='horizontal') l='vertical';
+    document.body.classList.toggle('layout-horizontal', l==='horizontal');
+    document.querySelectorAll('.ls-btn').forEach(b=>{const a=b.dataset.layout===l;b.classList.toggle('active',a);b.setAttribute('aria-checked',a?'true':'false')});
+  }
+  applyLayout(saved);
+  document.querySelectorAll('.ls-btn').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.layout;try{localStorage.setItem(LAYOUT_KEY,l)}catch{}applyLayout(l)}));
+  window.addEventListener('resize',()=>applyLayout(document.body.classList.contains('layout-horizontal')?'horizontal':'vertical'));
+
+  // STATE
+  const KEY='outcomes-u1a-listening-2-v1';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}};
+  const save=(d)=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+  const state=load();
+  const saveNote=document.getElementById('saveNote');
+  let saveTimer;
+  function flashSaved(){if(saveNote){saveNote.classList.add('saved');clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveNote.classList.remove('saved'),1500)}}
+
+  // Lead-in
+  document.querySelectorAll('.leadin-q').forEach(box=>{
+    const id=box.dataset.id,ta=box.querySelector('.leadin-q-input');
+    if(state[id]) ta.value=state[id];
+    ta.addEventListener('input',()=>{state[id]=ta.value;clearTimeout(ta._t);ta._t=setTimeout(()=>{save(state);flashSaved()},400)});
+  });
+
+  // Ex 8 chunks
+  document.querySelectorAll('.chunk-row').forEach(row=>{
+    const id=row.dataset.id,inp=row.querySelector('.chunk-input');
+    if(state[id]){inp.value=state[id];if(state[id].trim())row.classList.add('filled')}
+    inp.addEventListener('input',()=>{state[id]=inp.value;row.classList.toggle('filled',!!inp.value.trim());clearTimeout(inp._t);inp._t=setTimeout(()=>{save(state);flashSaved()},400)});
+  });
+
+  // Ex 9 radio
+  document.querySelectorAll('input[name="ex9"]').forEach(r=>{
+    if(state.ex9===r.value) r.checked=true;
+    r.addEventListener('change',()=>{state.ex9=r.value;save(state);flashSaved()});
+  });
+
+  // Ex 10 questions
+  document.querySelectorAll('.q-item').forEach(q=>{
+    const id=q.dataset.id,ta=q.querySelector('.q-item-input');
+    if(state[id]) ta.value=state[id];
+    ta.addEventListener('input',()=>{state[id]=ta.value;clearTimeout(ta._t);ta._t=setTimeout(()=>{save(state);flashSaved()},400)});
+  });
+
+  // Reveal
+  document.querySelectorAll('.reveal-btn').forEach(btn=>{
+    const target=document.getElementById(btn.dataset.target);
+    if(!target) return;
+    btn.addEventListener('click',()=>{
+      const open=target.classList.toggle('visible');
+      btn.innerHTML = open
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg> Hide'
+        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Reveal';
+      if(open) target.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

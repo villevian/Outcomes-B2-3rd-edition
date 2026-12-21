@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1A · Conversation Practice (Student) — Have conversations about your habits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --role-a:#2b6b7a; --role-a-tint:#e6f1f3;
+  --role-b:#8a5a2b; --role-b-tint:#faf0e6;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+@media (max-width:1100px){.layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:32px;font-weight:800;letter-spacing:-0.02em;line-height:1.1}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:20px 24px;margin-bottom:28px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink)}
+.leadin-intro strong{color:var(--leadin-accent)}
+
+/* CONVERSATION GUIDE — visual flow like the textbook */
+.guide{margin-bottom:32px}
+.guide-head{
+  font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;text-align:center;
+}
+.guide-flow{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  align-items:start;
+}
+@media (max-width:860px){.guide-flow{grid-template-columns:1fr}}
+.role-col{display:grid;gap:12px}
+.role-header{
+  padding:10px 16px;
+  font-weight:800;font-size:14px;letter-spacing:0.04em;
+  color:white;
+  text-align:center;
+}
+.role-a .role-header{background:var(--role-a)}
+.role-b .role-header{background:var(--role-b)}
+.step-card{
+  background:white;
+  border:1px solid var(--line);
+  padding:14px 16px;
+  position:relative;
+  transition:all .15s;
+}
+.role-a .step-card{border-left:4px solid var(--role-a)}
+.role-b .step-card{border-left:4px solid var(--role-b)}
+.step-card:hover{box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.step-card .step-n{
+  position:absolute;top:-10px;left:-10px;
+  width:24px;height:24px;
+  background:var(--yellow);color:var(--ink);
+  font-weight:800;font-size:12px;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-card .step-kind{
+  font-size:10.5px;font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+}
+.step-card .step-text{font-size:14px;line-height:1.55;color:var(--ink)}
+.step-card .step-text em{font-style:italic;color:#555}
+.step-card .step-text strong{font-weight:700}
+
+/* TIMER PANEL */
+.timer-panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:24px 28px;
+  margin-bottom:24px;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:24px;
+  align-items:center;
+}
+.timer-display{
+  font-family:'Inter',sans-serif;
+  font-variant-numeric:tabular-nums;
+  font-size:48px;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:-0.02em;
+  line-height:1;
+}
+.timer-display.warn{color:var(--leadin-accent)}
+.timer-display.done{color:var(--success)}
+.timer-info{min-width:0}
+.timer-label{font-size:11.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.timer-sub{font-size:13px;color:var(--ink);line-height:1.5}
+.timer-controls{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{
+  background:var(--ink);color:white;border:none;
+  padding:10px 16px;font-family:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .15s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.tbtn:hover{background:#333}
+.tbtn-sec{background:white;color:var(--ink);border:1px solid var(--line)}
+.tbtn-sec:hover{border-color:var(--ink)}
+.time-chip{
+  background:var(--yellow-soft);border:1px solid #f0d47a;color:#876f0a;
+  padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;border-radius:3px;
+}
+.time-chip:hover{background:var(--yellow);color:var(--ink)}
+.time-chip.active{background:var(--yellow-dark);color:white;border-color:var(--yellow-dark)}
+
+@media (max-width:700px){
+  .timer-panel{grid-template-columns:1fr;text-align:center}
+  .timer-display{font-size:40px}
+  .timer-controls{justify-content:center}
+}
+
+/* AFTER-PRACTICE REFLECTION */
+.reflect{
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:24px 28px;
+  margin-bottom:24px;
+}
+.reflect-head{display:flex;gap:14px;align-items:baseline;margin-bottom:16px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.reflect-head .n{font-size:24px;font-weight:800;color:var(--yellow-dark)}
+.reflect-head .t{font-size:15.5px;font-weight:600;color:var(--ink)}
+.reflect-head .t span{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.reflect-pad{
+  width:100%;min-height:100px;padding:12px 14px;
+  border:1px solid var(--line);background:#fafaf7;
+  font-family:inherit;font-size:14px;color:var(--ink);
+  resize:vertical;line-height:1.55;border-radius:3px;
+}
+.reflect-pad:focus{outline:none;background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.reflect-pad::placeholder{color:#b8b8b8;font-style:italic;font-size:13px}
+
+/* WRAP-UP CARD */
+.wrap-card{
+  background:linear-gradient(135deg, var(--yellow-soft) 0%, #fff 100%);
+  border:1px solid #f0d47a;
+  padding:24px 28px;
+  margin-bottom:28px;
+  text-align:center;
+}
+.wrap-card h3{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:8px;letter-spacing:-0.015em}
+.wrap-card p{font-size:14px;color:var(--ink);line-height:1.6;max-width:600px;margin:0 auto 14px}
+.wrap-stats{
+  display:flex;gap:24px;justify-content:center;flex-wrap:wrap;
+  margin-top:16px;padding-top:16px;border-top:1px dashed #f0d47a;
+}
+.wrap-stat{text-align:center}
+.wrap-stat-n{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1}
+.wrap-stat-l{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+.save-note{font-size:12px;color:var(--muted);text-align:right;margin-top:8px}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:24px}
+  main{padding:32px 20px 20px}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav class="crumb">
+  <div class="crumb-left">
+    <a href="../../../../course-book.html">Unit 1 · Entertainment</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../opener.html">1A</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Conversation Practice</span>
+  </div>
+  <div class="layout-switch" role="radiogroup" aria-label="Page layout">
+    <span class="ls-label">View:</span>
+    <button class="ls-btn active" data-layout="vertical" role="radio" aria-checked="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="1"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
+      Vertical
+    </button>
+    <button class="ls-btn" data-layout="horizontal" role="radio" aria-checked="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="1"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+      Horizontal
+    </button>
+  </div>
+</nav>
+
+<header class="lesson-head">
+  <div>
+    <div class="lesson-tag">
+      <span class="lesson-tag-num">1A</span>
+      <span class="lesson-tag-section">Section 6 · Conversation Practice</span>
+    </div>
+    <h1 class="lesson-title">Have a conversation about your habits — put it all together</h1>
+  </div>
+  <aside class="lesson-outcomes">
+    <div class="lesson-outcomes-label">In this lesson, you:</div>
+    <ul>
+      <li class="active">discuss how you spend your free time</li>
+      <li class="active">describe films, books and music</li>
+      <li>practise listening to people talk about films</li>
+      <li class="active">politely disagree with opinions</li>
+    </ul>
+  </aside>
+</header>
+
+<main>
+  <div class="section-head">
+    <span class="section-kind">Conversation Practice</span>
+    <span class="section-sub">Exercise 13 · 4–6 minutes · then swap roles</span>
+  </div>
+
+  <!-- LEAD-IN -->
+  <div class="leadin">
+    <div class="leadin-head">
+      <span class="leadin-badge">Lead-in</span>
+      <span class="leadin-title">You've got everything you need — habits + adjectives + softeners</span>
+      <span class="leadin-meta">30 sec</span>
+    </div>
+    <p class="leadin-intro">Now have a <strong>real conversation</strong> with a classmate about what you're into. Use the guide below. When you disagree, soften it like a real English speaker. Swap roles after.</p>
+  </div>
+
+  <!-- CONVERSATION GUIDE -->
+  <div class="guide">
+    <div class="guide-head">Exercise 13 · Conversation guide</div>
+    <div class="guide-flow">
+      <div class="role-col role-a">
+        <div class="role-header">Student A</div>
+        <div class="step-card">
+          <span class="step-n">1</span>
+          <div class="step-kind">Ask questions</div>
+          <div class="step-text"><em>Do you read / listen to music / go to the cinema / watch TV much?</em></div>
+        </div>
+        <div class="step-card">
+          <span class="step-n">3</span>
+          <div class="step-kind">Ask a follow-up</div>
+          <div class="step-text"><em>So what kind of stuff are you into?</em></div>
+        </div>
+        <div class="step-card">
+          <span class="step-n">5</span>
+          <div class="step-kind">Answer. Then ask</div>
+          <div class="step-text"><em>So what other things do you read / watch, etc.?</em></div>
+        </div>
+      </div>
+      <div class="role-col role-b">
+        <div class="role-header">Student B</div>
+        <div class="step-card">
+          <span class="step-n">2</span>
+          <div class="step-kind">Answer, giving as full an answer as possible</div>
+          <div class="step-text">Use habit structures from the Grammar box: <em>tend to, all the time, now and then, hardly ever</em>…</div>
+        </div>
+        <div class="step-card">
+          <span class="step-n">4</span>
+          <div class="step-kind">Answer. Ask</div>
+          <div class="step-text"><em>Have you ever seen / read …?</em> Use adjectives from Vocabulary: <em>gripping, catchy, over-the-top, weird, uplifting</em>…</div>
+        </div>
+        <div class="step-card">
+          <span class="step-n">6</span>
+          <div class="step-kind">React &amp; disagree politely</div>
+          <div class="step-text">If you don't share A's taste: <em>I'm not that keen on…, to be honest…, a bit … for my liking, OK, I suppose, but…</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMER PANEL -->
+  <div class="timer-panel">
+    <div class="timer-display" id="timerDisplay">4:00</div>
+    <div class="timer-info">
+      <div class="timer-label">Speaking timer</div>
+      <div class="timer-sub">Pick a length, then press Start. The timer turns coral at 30 sec left and green when done.</div>
+      <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+        <button class="time-chip active" data-sec="240" type="button">4 min</button>
+        <button class="time-chip" data-sec="300" type="button">5 min</button>
+        <button class="time-chip" data-sec="360" type="button">6 min</button>
+      </div>
+    </div>
+    <div class="timer-controls">
+      <button class="tbtn" id="startBtn" type="button">▶ Start</button>
+      <button class="tbtn tbtn-sec" id="resetBtn" type="button">Reset</button>
+    </div>
+  </div>
+
+  <!-- POST-PRACTICE REFLECTION -->
+  <div class="reflect">
+    <div class="reflect-head">
+      <span class="n">13</span>
+      <div class="t">
+        After the conversation — note down
+        <span>What you learned about your partner · new phrases you used · what was hard to say</span>
+      </div>
+    </div>
+    <textarea class="reflect-pad" id="reflectPad" placeholder="E.g. My partner is really into K-dramas — I didn't know that. I used 'I'm not that keen on' twice. It was hard to say 'over-the-top' naturally. Next time I want to try…"></textarea>
+    <div class="save-note" id="saveNote"><span class="ok">✓ Saved</span></div>
+  </div>
+
+  <!-- WRAP UP -->
+  <div class="wrap-card">
+    <h3>🎉 Lesson 1A complete</h3>
+    <p>You've worked through all six sections. You can now talk about your habits, describe films/music/books with ten useful adjectives, and politely disagree with opinions.</p>
+    <div class="wrap-stats">
+      <div class="wrap-stat"><div class="wrap-stat-n">6/6</div><div class="wrap-stat-l">sections done</div></div>
+      <div class="wrap-stat"><div class="wrap-stat-n">10</div><div class="wrap-stat-l">new adjectives</div></div>
+      <div class="wrap-stat"><div class="wrap-stat-n">3</div><div class="wrap-stat-l">habit structures</div></div>
+      <div class="wrap-stat"><div class="wrap-stat-n">7+</div><div class="wrap-stat-l">softener phrases</div></div>
+    </div>
+  </div>
+</main>
+
+<nav class="nav-foot">
+  <a class="btn btn-ghost" href="conversations.html">← Developing Conversations</a>
+  <div class="section-progress" aria-label="Lesson 1A progress">
+    <span class="step done"></span><span class="step done"></span><span class="step done"></span>
+    <span class="step done"></span><span class="step done"></span><span class="step current"></span>
+    <span class="step-label">6 / 6 — done!</span>
+  </div>
+  <a class="btn btn-primary" href="../../opener.html">Back to Unit 1 ↑</a>
+</nav>
+
+<script>
+(function(){
+  // LAYOUT
+  const LAYOUT_KEY='outcomes-u1a-layout';
+  const saved=(()=>{try{return localStorage.getItem(LAYOUT_KEY)||'vertical'}catch{return 'vertical'}})();
+  function applyLayout(l){
+    if(window.innerWidth<=1100 && l==='horizontal') l='vertical';
+    document.body.classList.toggle('layout-horizontal', l==='horizontal');
+    document.querySelectorAll('.ls-btn').forEach(b=>{const a=b.dataset.layout===l;b.classList.toggle('active',a);b.setAttribute('aria-checked',a?'true':'false')});
+  }
+  applyLayout(saved);
+  document.querySelectorAll('.ls-btn').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.layout;try{localStorage.setItem(LAYOUT_KEY,l)}catch{}applyLayout(l)}));
+  window.addEventListener('resize',()=>applyLayout(document.body.classList.contains('layout-horizontal')?'horizontal':'vertical'));
+
+  // STATE / REFLECTION
+  const KEY='outcomes-u1a-practice-v1';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}};
+  const save=(d)=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+  const state=load();
+  const saveNote=document.getElementById('saveNote');
+  const pad=document.getElementById('reflectPad');
+  if(state.reflect) pad.value=state.reflect;
+  let st;
+  pad.addEventListener('input',()=>{
+    state.reflect=pad.value;
+    clearTimeout(st);
+    st=setTimeout(()=>{save(state);if(saveNote){saveNote.classList.add('saved');setTimeout(()=>saveNote.classList.remove('saved'),1500)}},400);
+  });
+
+  // TIMER
+  const display=document.getElementById('timerDisplay');
+  const startBtn=document.getElementById('startBtn');
+  const resetBtn=document.getElementById('resetBtn');
+  let totalSec=240, remaining=240, running=false, intId=null;
+  function fmt(s){const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0')}
+  function render(){
+    display.textContent=fmt(Math.max(0,remaining));
+    display.classList.remove('warn','done');
+    if(remaining<=0) display.classList.add('done');
+    else if(remaining<=30) display.classList.add('warn');
+  }
+  function tick(){
+    if(!running) return;
+    remaining--;
+    render();
+    if(remaining<=0){
+      running=false;
+      clearInterval(intId);
+      startBtn.textContent='▶ Start';
+      // simple ping — try to beep (may be blocked)
+      try{
+        const ctx=new (window.AudioContext||window.webkitAudioContext)();
+        const o=ctx.createOscillator();o.frequency.value=880;
+        const g=ctx.createGain();g.gain.value=0.15;
+        o.connect(g);g.connect(ctx.destination);
+        o.start();setTimeout(()=>{o.stop();ctx.close()},400);
+      }catch(e){}
+    }
+  }
+  startBtn.addEventListener('click',()=>{
+    if(running){
+      running=false;clearInterval(intId);startBtn.textContent='▶ Resume';
+    } else {
+      if(remaining<=0) remaining=totalSec;
+      running=true;
+      startBtn.textContent='⏸ Pause';
+      intId=setInterval(tick,1000);
+    }
+  });
+  resetBtn.addEventListener('click',()=>{
+    running=false;clearInterval(intId);
+    remaining=totalSec;render();
+    startBtn.textContent='▶ Start';
+  });
+  document.querySelectorAll('.time-chip').forEach(c=>{
+    c.addEventListener('click',()=>{
+      document.querySelectorAll('.time-chip').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      totalSec=parseInt(c.dataset.sec,10);
+      remaining=totalSec;
+      running=false;clearInterval(intId);
+      startBtn.textContent='▶ Start';
+      render();
+    });
+  });
+  render();
+})();
+</script>
+
+</body>
+</html>

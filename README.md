@@ -155,9 +155,17 @@ Units done: **1, 2** (158 words total with UA translations)
 
 | Unit | Opener | 1A | 1B | 1C | 1D | Vocab | Teacher book |
 |---|---|---|---|---|---|---|---|
-| 1 Entertainment | ✅ | 🟡 (listening only) | — | — | — | ✅ | — |
+| 1 Entertainment | ✅ | ✅ (all 6) | — | — | — | ✅ | — |
 | 2 Sightseeing | — | — | — | — | — | ✅ | — |
 | 3 Things you need | — | — | — | — | — | — | — |
 | … | | | | | | | |
 
-**Current focus**: finishing 1A sections (Grammar → Vocabulary → Listening 2 → Conversations → Practice), then mirroring in Teacher view.
+**1A complete** — all 6 sections live:
+1. Listening · Do you … much? (with Google Drive audio)
+2. Grammar · Habits (tend to / used to / would)
+3. Vocabulary · 10 adjectives for films, music, books (drag-and-drop)
+4. Listening 2 · Two people talk about films (fast speech chunks)
+5. Developing Conversations · Disagreeing politely (softener bank, rewrites)
+6. Conversation Practice · Student A/B guide + speaking timer + wrap-up
+
+**Next**: start on 1B (Grammar: adjectives and adverbs; Vocab: plots), then build Teacher view mirror pages for all of 1A.

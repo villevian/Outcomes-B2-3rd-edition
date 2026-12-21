@@ -29,42 +29,48 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 
-/* ================ HERO (textbook-style cover) ================ */
+/* ================ HERO (textbook-style cover, full-width photo) ================ */
 .hero{
   position:relative;
-  min-height:72vh;
-  background:
-    radial-gradient(ellipse at 72% 38%, rgba(240,160,70,0.22), transparent 55%),
-    radial-gradient(ellipse at 25% 85%, rgba(0,0,0,0.45), transparent 55%),
-    linear-gradient(145deg,#2a100a 0%, #4a1c14 35%, #6b2e1e 65%, #8b4a24 100%);
+  height:min(75vh, 620px);
+  min-height:460px;
+  background:#1a0a06 center/cover no-repeat;
   overflow:hidden;
 }
-.hero::after{
+/* Dark gradient from left so overlay text is readable regardless of photo */
+.hero::before{
   content:'';
   position:absolute;inset:0;
-  background:
-    repeating-linear-gradient(90deg, rgba(0,0,0,0.04) 0 2px, transparent 2px 60px),
-    repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0 2px, transparent 2px 80px);
-  mix-blend-mode:multiply;
+  background:linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.2) 55%, rgba(0,0,0,0) 72%);
+  z-index:1;
+  pointer-events:none;
+}
+/* Subtle bottom vignette to blend with content area */
+.hero::after{
+  content:'';
+  position:absolute;left:0;right:0;bottom:0;height:90px;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,0.5));
+  z-index:1;
   pointer-events:none;
 }
 .hero-inner{
   position:relative;
   max-width:1280px;
   margin:0 auto;
-  padding:72px 48px 56px;
-  display:grid;
-  grid-template-columns:minmax(320px,440px) 1fr;
-  gap:48px;
-  align-items:start;
+  padding:56px 48px 56px;
+  height:100%;
+  display:flex;
+  align-items:flex-end;
   z-index:2;
 }
 
-/* UNIT CARD — the signature yellow-corner block */
+/* UNIT CARD — signature yellow-corner block, overlays bottom-left */
 .unit-card{
   position:relative;
   background:var(--card);
-  box-shadow:0 30px 60px rgba(0,0,0,0.28), 0 10px 20px rgba(0,0,0,0.12);
+  box-shadow:0 30px 60px rgba(0,0,0,0.5), 0 10px 20px rgba(0,0,0,0.25);
+  max-width:460px;
+  width:100%;
 }
 .unit-tag{
   position:absolute;
@@ -87,65 +93,56 @@ body{
   border-left:12px solid var(--yellow);
   border-bottom:12px solid transparent;
 }
-.unit-content{padding:24px 32px 36px 96px}
+.unit-content{padding:24px 32px 32px 96px}
 .unit-title{
-  font-size:48px;
+  font-size:44px;
   font-weight:800;
   letter-spacing:-0.025em;
   line-height:1;
-  margin-bottom:32px;
+  margin-bottom:24px;
 }
 .unit-section-label{
   font-size:11px;
   font-weight:700;
   letter-spacing:0.12em;
   text-transform:uppercase;
-  margin-bottom:12px;
+  margin-bottom:10px;
   padding-bottom:6px;
   border-bottom:2px solid var(--yellow);
   display:inline-block;
 }
-.unit-outcomes{list-style:none;margin-top:10px}
+.unit-outcomes{list-style:none;margin-top:8px}
 .unit-outcomes li{
-  padding:5px 0 5px 18px;
+  padding:4px 0 4px 18px;
   position:relative;
-  font-size:14.5px;
+  font-size:14px;
   color:var(--ink);
+  line-height:1.45;
 }
 .unit-outcomes li::before{
   content:'•';
-  position:absolute;left:3px;top:4px;
+  position:absolute;left:3px;top:3px;
   color:var(--yellow-dark);
   font-weight:800;
   font-size:16px;
 }
 
-/* HERO PHOTO AREA */
-.hero-photo{
-  position:relative;
-  min-height:440px;
-  border-radius:2px;
-}
+/* Caption chip pinned to bottom-right of hero */
 .hero-caption{
   position:absolute;
-  bottom:24px;left:24px;
-  background:rgba(255,255,255,0.94);
-  padding:14px 18px;
-  max-width:340px;
-  font-size:12.5px;
+  bottom:28px;right:32px;
+  background:rgba(255,255,255,0.95);
+  padding:10px 16px;
+  max-width:300px;
+  font-size:12px;
+  font-style:italic;
   line-height:1.45;
   color:var(--ink);
-  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  border-left:3px solid var(--yellow);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  z-index:3;
 }
-.hero-caption strong{font-weight:600;display:block;margin-bottom:2px}
-
-/* HERO: swap-image note (dev-only hint) */
-.photo-slot{
-  position:absolute;inset:0;
-  display:flex;align-items:center;justify-content:center;
-  font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
-  color:rgba(255,255,255,0.3);
-}
+.hero-caption strong{font-weight:600;font-style:normal;display:block;margin-bottom:2px}
 
 /* ================ SPEAKING SECTION ================ */
 main{max-width:860px;margin:0 auto;padding:64px 40px 80px}
@@ -393,7 +390,7 @@ main{max-width:860px;margin:0 auto;padding:64px 40px 80px}
     padding:24px 20px 32px;
     gap:24px;
   }
-  .hero-photo{min-height:260px;order:-1}
+  .hero{height:auto;min-height:420px}.hero-inner{padding:32px 24px}
   .unit-content{padding:20px 24px 28px 90px}
   .unit-title{font-size:36px;margin-bottom:24px}
   .unit-tag{width:64px;height:64px;font-size:42px}
@@ -407,7 +404,7 @@ main{max-width:860px;margin:0 auto;padding:64px 40px 80px}
 </head>
 <body>
 
-<section class="hero">
+<section class="hero" style="background-image:url('u1a_collage.jpg')">
   <div class="hero-inner">
     <article class="unit-card">
       <div class="unit-tag">1</div>
@@ -421,12 +418,10 @@ main{max-width:860px;margin:0 auto;padding:64px 40px 80px}
         </ul>
       </div>
     </article>
-    <div class="hero-photo" style="background:url('u1a_collage.jpg') center/cover no-repeat">
-      <div class="hero-caption">
-        <strong>Entertainment means different things to different people</strong>
-        — the thing is finding yours.
-      </div>
-    </div>
+  </div>
+  <div class="hero-caption">
+    <strong>Entertainment means different things to different people</strong>
+    — the thing is finding yours.
   </div>
 </section>
 
@@ -501,41 +496,41 @@ main{max-width:860px;margin:0 auto;padding:64px 40px 80px}
         </div>
         <span class="li-arrow">→</span>
       </a>
-      <a class="li-card li-coming" href="#">
+      <a class="li-card" href="1a-what-kind-of-things/student/vocabulary.html">
         <span class="li-num">3</span>
         <div class="li-body">
           <div class="li-kind">Vocabulary</div>
           <div class="li-title">Describing films, music and books</div>
-          <div class="li-meta">Adjectives · collocations · talk about what you love</div>
+          <div class="li-meta">10 adjectives · drag-and-drop gap-fill · associations</div>
         </div>
-        <span class="li-arrow">soon</span>
+        <span class="li-arrow">→</span>
       </a>
-      <a class="li-card li-coming" href="#">
+      <a class="li-card" href="1a-what-kind-of-things/student/listening-2.html">
         <span class="li-num">4</span>
         <div class="li-body">
           <div class="li-kind">Listening 2</div>
           <div class="li-title">Two people talk about films</div>
-          <div class="li-meta">Fast speech chunks · agreeing and disagreeing</div>
+          <div class="li-meta">Fast speech chunks · opinions · agreeing and disagreeing</div>
         </div>
-        <span class="li-arrow">soon</span>
+        <span class="li-arrow">→</span>
       </a>
-      <a class="li-card li-coming" href="#">
+      <a class="li-card" href="1a-what-kind-of-things/student/conversations.html">
         <span class="li-num">5</span>
         <div class="li-body">
           <div class="li-kind">Developing Conversations</div>
           <div class="li-title">Disagreeing politely</div>
-          <div class="li-meta">Softening phrases · I'm not that keen on…</div>
+          <div class="li-meta">Softening phrases · rewrite mini-dialogues</div>
         </div>
-        <span class="li-arrow">soon</span>
+        <span class="li-arrow">→</span>
       </a>
-      <a class="li-card li-coming" href="#">
+      <a class="li-card" href="1a-what-kind-of-things/student/practice.html">
         <span class="li-num">6</span>
         <div class="li-body">
           <div class="li-kind">Conversation Practice</div>
           <div class="li-title">Talk about your habits</div>
-          <div class="li-meta">Student A / B roles · put it all together</div>
+          <div class="li-meta">Student A / B roles · speaking timer · put it all together</div>
         </div>
-        <span class="li-arrow">soon</span>
+        <span class="li-arrow">→</span>
       </a>
     </div>
   </section>

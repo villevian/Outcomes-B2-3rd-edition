@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1A · Vocabulary (Student) — Describing films, music and books</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --vocab-tint:#efe8f5; --vocab-accent:#7a4a8a;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+@media (max-width:1100px){.layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+body.layout-horizontal main,body.layout-horizontal .lesson-head,body.layout-horizontal .crumb,body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+@media (max-width:1100px){body.layout-horizontal .work-area{display:block}body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:24px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:12px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:6px}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:40px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* WORD BANK — 10 adjectives floating */
+.word-bank{
+  background:linear-gradient(180deg, #ede4f3 0%, #e0d5e9 100%);
+  border:1px solid #d3c5de;
+  border-left:4px solid var(--vocab-accent);
+  padding:20px 24px;
+  margin-bottom:28px;
+}
+.word-bank-head{
+  font-size:11px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--vocab-accent);margin-bottom:12px;
+}
+.word-bank-grid{display:flex;flex-wrap:wrap;gap:8px}
+.word-chip{
+  background:white;
+  border:1px solid #d3c5de;
+  padding:8px 14px;
+  font-size:14px;font-weight:600;
+  color:var(--vocab-accent);
+  cursor:grab;
+  user-select:none;
+  transition:all .15s;
+  border-radius:3px;
+  position:relative;
+}
+.word-chip:hover{background:var(--vocab-accent);color:white;border-color:var(--vocab-accent);transform:translateY(-1px);box-shadow:0 3px 10px rgba(122,74,138,0.25)}
+.word-chip.used{opacity:0.3;cursor:default;background:var(--vocab-accent);color:white;pointer-events:none}
+.word-chip-ipa{font-size:10.5px;font-weight:400;opacity:0.75;margin-left:4px}
+
+/* EXERCISE CARD */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+
+/* Ex 5 GAP-FILL: sentences with slot */
+.sent-list{list-style:none;counter-reset:sl;display:grid;gap:10px}
+.sent-list li{
+  counter-increment:sl;
+  padding:14px 16px 14px 44px;
+  position:relative;
+  background:#fafaf7;
+  border:1px solid transparent;
+  font-size:14.5px;
+  line-height:1.65;
+  color:var(--ink);
+  transition:all .15s;
+  min-height:52px;
+}
+.sent-list li::before{
+  content:counter(sl);
+  position:absolute;left:14px;top:14px;
+  font-weight:700;color:var(--muted);
+}
+.sent-list li:hover{background:white;border-color:var(--line)}
+.sent-list li.filled{background:#f3f9f5;border-color:#c7e4d1}
+.sent-slot{
+  display:inline-flex;
+  align-items:center;
+  min-width:130px;
+  padding:3px 10px;
+  margin:0 4px;
+  border:2px dashed var(--vocab-accent);
+  background:white;
+  font-weight:700;
+  color:var(--vocab-accent);
+  border-radius:3px;
+  cursor:pointer;
+  transition:all .15s;
+  font-size:14px;
+}
+.sent-slot.empty{color:#b8a5c4;font-weight:500;font-style:italic}
+.sent-slot.filled{background:var(--vocab-accent);color:white;border-style:solid;cursor:pointer}
+.sent-slot.filled:hover{background:#5c3869}
+.sent-slot .remove-x{opacity:0;margin-left:6px;font-weight:700}
+.sent-slot.filled:hover .remove-x{opacity:1}
+
+/* Ex 6: pronunciation practice audio player */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:18px 22px;margin:14px 0;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.play-btn{width:48px;height:48px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.play-btn:hover{background:#1e3860}
+.play-btn svg{width:18px;height:18px}
+.player-info{min-width:0}
+.player-title{font-size:14px;font-weight:700;color:var(--ink)}
+.player-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.drive-fallback{grid-column:1 / -1;margin-top:8px}
+.drive-fallback iframe{width:100%;height:60px;border:none;background:white}
+.player-note{grid-column:1 / -1;font-size:11.5px;color:var(--muted);margin-top:4px}
+
+/* Hard-to-say chips (Ex 6 reflection) */
+.hard-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hard-chip{background:#fff;border:1px solid var(--line);padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;border-radius:999px;transition:all .15s}
+.hard-chip:hover{border-color:var(--vocab-accent);color:var(--vocab-accent)}
+.hard-chip.marked{background:#fdf0e5;border-color:#e89d6a;color:#b4531a}
+
+/* Ex 7: adjective → associations grid */
+.assoc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.assoc-row{
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:14px;
+  align-items:center;
+  padding:12px 14px;
+  background:#fafaf7;
+  border:1px solid transparent;
+  transition:all .15s;
+}
+.assoc-row:hover{background:white;border-color:var(--line)}
+.assoc-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.assoc-adj{
+  font-size:15px;font-weight:700;color:var(--vocab-accent);
+  background:white;
+  padding:8px 12px;
+  border:1px solid #d3c5de;
+  text-align:center;
+}
+.assoc-input{
+  width:100%;border:none;background:transparent;
+  font-family:inherit;font-size:14px;color:var(--ink);padding:6px 10px;
+}
+.assoc-input:focus{outline:none;background:white}
+.assoc-input::placeholder{color:#b8b8b8;font-style:italic;font-size:13px}
+.assoc-hint{
+  grid-column:2;font-size:11.5px;color:var(--muted);font-style:italic;margin-top:-2px;
+}
+@media (max-width:860px){.assoc-row{grid-template-columns:1fr}.assoc-adj{justify-self:start}}
+
+/* Reveal */
+.reveal-wrap{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+.answers{margin-top:16px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:16px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:4px 0 4px 26px;font-size:14px;line-height:1.55;position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:4px;font-weight:700;color:var(--yellow-dark)}
+.answers-list li strong{color:var(--yellow-dark);font-weight:700}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  main{padding:32px 20px 20px}
+  .exercise-card{padding:20px 18px}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav class="crumb">
+  <div class="crumb-left">
+    <a href="../../../../course-book.html">Unit 1 · Entertainment</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../opener.html">1A</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Vocabulary</span>
+  </div>
+  <div class="layout-switch" role="radiogroup" aria-label="Page layout">
+    <span class="ls-label">View:</span>
+    <button class="ls-btn active" data-layout="vertical" role="radio" aria-checked="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="1"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
+      Vertical
+    </button>
+    <button class="ls-btn" data-layout="horizontal" role="radio" aria-checked="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="1"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+      Horizontal
+    </button>
+  </div>
+</nav>
+
+<header class="lesson-head">
+  <div>
+    <div class="lesson-tag">
+      <span class="lesson-tag-num">1A</span>
+      <span class="lesson-tag-section">Section 3 · Vocabulary</span>
+    </div>
+    <h1 class="lesson-title">Describing films, music and books</h1>
+  </div>
+  <aside class="lesson-outcomes">
+    <div class="lesson-outcomes-label">In this lesson, you:</div>
+    <ul>
+      <li>discuss how you spend your free time</li>
+      <li class="active">describe films, books and music</li>
+      <li>practise listening to people talk about films</li>
+      <li>politely disagree with opinions</li>
+    </ul>
+  </aside>
+</header>
+
+<main>
+  <div class="section-head">
+    <span class="section-kind">Vocabulary</span>
+    <span class="section-sub">10 adjectives to react to what you watch, read and listen to</span>
+  </div>
+
+  <div class="work-area">
+  <div class="work-area-left">
+
+  <!-- LEAD-IN -->
+  <div class="leadin">
+    <div class="leadin-head">
+      <span class="leadin-badge">Lead-in</span>
+      <span class="leadin-title">Reach for adjectives you already know</span>
+      <span class="leadin-meta">2 min</span>
+    </div>
+    <p class="leadin-intro">Think about the <strong>last film, song, book or TV series</strong> you really liked. Which adjectives would you use to describe it in English?</p>
+    <div class="leadin-q" data-id="v-lead1">
+      <div class="leadin-q-text">The thing I loved:</div>
+      <textarea class="leadin-q-input" placeholder="E.g. The new Dune movie, Taylor Swift's latest album, 'Fleabag'…"></textarea>
+    </div>
+    <div class="leadin-q" data-id="v-lead2">
+      <div class="leadin-q-text">3 adjectives I'd use to describe it:</div>
+      <textarea class="leadin-q-input" placeholder="E.g. intense, beautiful, slow at first…"></textarea>
+    </div>
+  </div>
+
+  <!-- WORD BANK -->
+  <div class="word-bank">
+    <div class="word-bank-head">🟣 Adjectives — drag or click into the gaps below</div>
+    <div class="word-bank-grid" id="wordBank">
+      <span class="word-chip" data-w="astonishing" draggable="true">astonishing<span class="word-chip-ipa">/əˈstɒnɪʃɪŋ/</span></span>
+      <span class="word-chip" data-w="catchy" draggable="true">catchy<span class="word-chip-ipa">/ˈkætʃi/</span></span>
+      <span class="word-chip" data-w="commercial" draggable="true">commercial<span class="word-chip-ipa">/kəˈmɜːʃl/</span></span>
+      <span class="word-chip" data-w="disturbing" draggable="true">disturbing<span class="word-chip-ipa">/dɪˈstɜːbɪŋ/</span></span>
+      <span class="word-chip" data-w="dreadful" draggable="true">dreadful<span class="word-chip-ipa">/ˈdredfl/</span></span>
+      <span class="word-chip" data-w="gripping" draggable="true">gripping<span class="word-chip-ipa">/ˈɡrɪpɪŋ/</span></span>
+      <span class="word-chip" data-w="hilarious" draggable="true">hilarious<span class="word-chip-ipa">/hɪˈleəriəs/</span></span>
+      <span class="word-chip" data-w="over-the-top" draggable="true">over-the-top<span class="word-chip-ipa">/ˌəʊvə ðə ˈtɒp/</span></span>
+      <span class="word-chip" data-w="uplifting" draggable="true">uplifting<span class="word-chip-ipa">/ʌpˈlɪftɪŋ/</span></span>
+      <span class="word-chip" data-w="weird" draggable="true">weird<span class="word-chip-ipa">/wɪəd/</span></span>
+    </div>
+  </div>
+
+  </div><!-- /work-area-left -->
+  <div class="work-area-right">
+
+  <!-- EX 5: GAP-FILL -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">5</span>
+      <div class="ex-instr">
+        Complete the sentences with these words.
+        <span class="ex-tip">Click an empty slot, then click the adjective. Each word is used exactly once. Tap a filled slot to remove it.</span>
+      </div>
+    </div>
+    <ol class="sent-list" id="sentList">
+      <li>It's one of those tunes that's very easy to remember — very <span class="sent-slot empty" data-slot="s1" data-answer="catchy">___________</span>.</li>
+      <li>It's <span class="sent-slot empty" data-slot="s2" data-answer="hilarious">___________</span> — just really, really funny.</li>
+      <li>It didn't do much for me. It's typical big-budget Hollywood — very <span class="sent-slot empty" data-slot="s3" data-answer="commercial">___________</span>.</li>
+      <li>It's not an easy read. It's quite upsetting, quite <span class="sent-slot empty" data-slot="s4" data-answer="disturbing">___________</span>.</li>
+      <li>It's just too much for my liking — really <span class="sent-slot empty" data-slot="s5" data-answer="over-the-top">___________</span>.</li>
+      <li>You can't stop reading it. It's so exciting, so <span class="sent-slot empty" data-slot="s6" data-answer="gripping">___________</span>!</li>
+      <li>It's a really inspiring story, really <span class="sent-slot empty" data-slot="s7" data-answer="uplifting">___________</span>.</li>
+      <li>I can't explain it. It's really strange, really <span class="sent-slot empty" data-slot="s8" data-answer="weird">___________</span>.</li>
+      <li>It's just <span class="sent-slot empty" data-slot="s9" data-answer="astonishing">___________</span> — just a wonderful piece of music.</li>
+      <li>Don't go and see it! It's terrible, absolutely <span class="sent-slot empty" data-slot="s10" data-answer="dreadful">___________</span>.</li>
+    </ol>
+    <div class="reveal-wrap">
+      <button class="reveal-btn" data-target="ansEx5" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Reveal answers
+      </button>
+      <span class="save-note" id="saveNote"><span class="ok">✓ Saved</span></span>
+    </div>
+    <div class="answers" id="ansEx5">
+      <div class="answers-head">Answers</div>
+      <ol class="answers-list">
+        <li><strong>catchy</strong> · 2 <strong>hilarious</strong> · 3 <strong>commercial</strong> · 4 <strong>disturbing</strong> · 5 <strong>over-the-top</strong></li>
+        <li style="padding-left:0;list-style:none;counter-reset:ans 5">6 <strong>gripping</strong> · 7 <strong>uplifting</strong> · 8 <strong>weird</strong> · 9 <strong>astonishing</strong> · 10 <strong>dreadful</strong></li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- EX 6: PRONUNCIATION -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">6</span>
+      <div class="ex-instr">
+        Listen to the words from Exercise 5 said on their own and then with other words. Practise saying them.
+        <span class="ex-tip">Which words or phrases do you find hard to say? Tap them below and practise those again.</span>
+      </div>
+    </div>
+
+    <div class="player">
+      <button class="play-btn" aria-label="Play pronunciation audio" onclick="alert('Use the Google Drive player below. Direct MP3 player activates when DIRECT_MP3_URL is set.')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="player-info">
+        <div class="player-title">Pronunciation · Exercise 6</div>
+        <div class="player-sub">10 adjectives, first alone, then with a collocating noun.</div>
+      </div>
+      <div class="drive-fallback">
+        <iframe src="https://drive.google.com/file/d/1GXVcpQICBIZbBo0aAjAKq3-IeY0QsoXd/preview" allow="autoplay" title="Vocabulary pronunciation audio"></iframe>
+      </div>
+      <div class="player-note">⚠ Audio file placeholder — replace Drive file ID when the real pronunciation track is uploaded.</div>
+    </div>
+
+    <div style="margin-top:14px;font-size:13.5px;color:var(--ink);font-weight:600">Mark the ones you find hard to say:</div>
+    <div class="hard-chips" id="hardChips">
+      <button class="hard-chip" data-w="astonishing" type="button">astonishing</button>
+      <button class="hard-chip" data-w="catchy" type="button">catchy</button>
+      <button class="hard-chip" data-w="commercial" type="button">commercial</button>
+      <button class="hard-chip" data-w="disturbing" type="button">disturbing</button>
+      <button class="hard-chip" data-w="dreadful" type="button">dreadful</button>
+      <button class="hard-chip" data-w="gripping" type="button">gripping</button>
+      <button class="hard-chip" data-w="hilarious" type="button">hilarious</button>
+      <button class="hard-chip" data-w="over-the-top" type="button">over-the-top</button>
+      <button class="hard-chip" data-w="uplifting" type="button">uplifting</button>
+      <button class="hard-chip" data-w="weird" type="button">weird</button>
+    </div>
+  </article>
+
+  <!-- EX 7: ASSOCIATIONS -->
+  <article class="exercise-card">
+    <div class="ex-head">
+      <span class="ex-num">7</span>
+      <div class="ex-instr">
+        Write at least <strong>two words or phrases</strong> that are connected to each adjective in Exercise 5.
+        <span class="ex-tip">Tell a partner the words you thought of. Your partner should guess the adjective. Example — <em>astonishing: just incredible / amazed by it / made me think / watched it ten times</em>.</span>
+      </div>
+    </div>
+
+    <div class="assoc-grid" id="assocGrid">
+      <div class="assoc-row" data-id="a-astonishing"><div class="assoc-adj">astonishing</div><input class="assoc-input" placeholder="just incredible, amazed by it, watched it ten times…"></div>
+      <div class="assoc-row" data-id="a-catchy"><div class="assoc-adj">catchy</div><input class="assoc-input" placeholder="stuck in my head, can't stop humming it, earworm…"></div>
+      <div class="assoc-row" data-id="a-commercial"><div class="assoc-adj">commercial</div><input class="assoc-input" placeholder="sold loads of tickets, cheesy, just for the money…"></div>
+      <div class="assoc-row" data-id="a-disturbing"><div class="assoc-adj">disturbing</div><input class="assoc-input" placeholder="kept me up at night, hard to watch, violence…"></div>
+      <div class="assoc-row" data-id="a-dreadful"><div class="assoc-adj">dreadful</div><input class="assoc-input" placeholder="waste of time, walked out, bored to tears…"></div>
+      <div class="assoc-row" data-id="a-gripping"><div class="assoc-adj">gripping</div><input class="assoc-input" placeholder="couldn't put it down, on the edge of my seat, 3am and still reading…"></div>
+      <div class="assoc-row" data-id="a-hilarious"><div class="assoc-adj">hilarious</div><input class="assoc-input" placeholder="laugh-out-loud, crying with laughter, the funny scene with…"></div>
+      <div class="assoc-row" data-id="a-over-the-top"><div class="assoc-adj">over-the-top</div><input class="assoc-input" placeholder="too much, ridiculous CGI, not subtle at all…"></div>
+      <div class="assoc-row" data-id="a-uplifting"><div class="assoc-adj">uplifting</div><input class="assoc-input" placeholder="felt good after, inspiring, bright ending…"></div>
+      <div class="assoc-row" data-id="a-weird"><div class="assoc-adj">weird</div><input class="assoc-input" placeholder="didn't get it, dreamlike, strange ending, surreal…"></div>
+    </div>
+  </article>
+
+  </div><!-- /work-area-right -->
+  </div><!-- /work-area -->
+</main>
+
+<nav class="nav-foot">
+  <a class="btn btn-ghost" href="grammar.html">← Grammar</a>
+  <div class="section-progress" aria-label="Lesson 1A progress">
+    <span class="step done" title="Listening"></span>
+    <span class="step done" title="Grammar"></span>
+    <span class="step current" title="Vocabulary"></span>
+    <span class="step" title="Listening 2"></span>
+    <span class="step" title="Developing Conversations"></span>
+    <span class="step" title="Conversation Practice"></span>
+    <span class="step-label">3 / 6</span>
+  </div>
+  <a class="btn btn-primary" href="listening-2.html">Continue to Listening 2 →</a>
+</nav>
+
+<script>
+(function(){
+  // LAYOUT
+  const LAYOUT_KEY='outcomes-u1a-layout';
+  const saved=(()=>{try{return localStorage.getItem(LAYOUT_KEY)||'vertical'}catch{return 'vertical'}})();
+  function applyLayout(l){
+    if(window.innerWidth<=1100 && l==='horizontal') l='vertical';
+    document.body.classList.toggle('layout-horizontal', l==='horizontal');
+    document.querySelectorAll('.ls-btn').forEach(b=>{
+      const a=b.dataset.layout===l;
+      b.classList.toggle('active',a);b.setAttribute('aria-checked',a?'true':'false');
+    });
+  }
+  applyLayout(saved);
+  document.querySelectorAll('.ls-btn').forEach(b=>{
+    b.addEventListener('click',()=>{const l=b.dataset.layout;try{localStorage.setItem(LAYOUT_KEY,l)}catch{}applyLayout(l)});
+  });
+  window.addEventListener('resize',()=>{applyLayout(document.body.classList.contains('layout-horizontal')?'horizontal':'vertical')});
+
+  // STATE
+  const KEY='outcomes-u1a-vocab-v1';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}};
+  const save=(d)=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+  const state=load();
+  const saveNote=document.getElementById('saveNote');
+  let saveTimer;
+  function flashSaved(){if(saveNote){saveNote.classList.add('saved');clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveNote.classList.remove('saved'),1500)}}
+
+  // Lead-in
+  document.querySelectorAll('.leadin-q').forEach(box=>{
+    const id=box.dataset.id,ta=box.querySelector('.leadin-q-input');
+    if(state[id]) ta.value=state[id];
+    ta.addEventListener('input',()=>{state[id]=ta.value;clearTimeout(ta._t);ta._t=setTimeout(()=>{save(state);flashSaved()},400)});
+  });
+
+  // WORD BANK + SENTENCE SLOT interaction
+  const bank=document.getElementById('wordBank');
+  const slots=document.querySelectorAll('.sent-slot');
+  let selectedSlot=null;
+
+  function render(){
+    // apply saved state
+    state.slots=state.slots||{};
+    document.querySelectorAll('.word-chip').forEach(c=>c.classList.remove('used'));
+    slots.forEach(s=>{
+      const slotId=s.dataset.slot;
+      const word=state.slots[slotId];
+      if(word){
+        s.textContent='';
+        s.classList.remove('empty');s.classList.add('filled');
+        s.innerHTML = word + '<span class="remove-x">×</span>';
+        const chip=bank.querySelector('[data-w="'+word+'"]');
+        if(chip) chip.classList.add('used');
+        s.parentElement.classList.add('filled');
+      } else {
+        s.textContent='___________';
+        s.classList.add('empty');s.classList.remove('filled');
+        s.parentElement.classList.remove('filled');
+      }
+    });
+  }
+  render();
+
+  function selectSlot(s){
+    selectedSlot=s;
+    slots.forEach(x=>x.style.outline='');
+    s.style.outline='3px solid var(--yellow)';
+    s.style.outlineOffset='2px';
+  }
+  function placeWord(word){
+    if(!selectedSlot) return;
+    const slotId=selectedSlot.dataset.slot;
+    state.slots=state.slots||{};
+    state.slots[slotId]=word;
+    save(state);flashSaved();
+    selectedSlot.style.outline='';selectedSlot=null;
+    render();
+  }
+
+  slots.forEach(s=>{
+    s.addEventListener('click',()=>{
+      if(s.classList.contains('filled')){
+        // remove
+        const slotId=s.dataset.slot;
+        delete state.slots[slotId];
+        save(state);flashSaved();
+        render();
+      } else {
+        selectSlot(s);
+      }
+    });
+  });
+
+  document.querySelectorAll('.word-chip').forEach(c=>{
+    c.addEventListener('click',()=>{
+      if(c.classList.contains('used')) return;
+      if(!selectedSlot){
+        // auto-pick first empty slot
+        const first=document.querySelector('.sent-slot.empty');
+        if(first) selectSlot(first);
+      }
+      if(selectedSlot) placeWord(c.dataset.w);
+    });
+    // Drag-and-drop
+    c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',c.dataset.w);e.dataTransfer.effectAllowed='move'});
+  });
+  slots.forEach(s=>{
+    s.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';s.style.background='var(--yellow-soft)'});
+    s.addEventListener('dragleave',()=>{s.style.background=''});
+    s.addEventListener('drop',e=>{
+      e.preventDefault();s.style.background='';
+      const w=e.dataTransfer.getData('text/plain');
+      if(w){
+        // if slot already filled, release previous word
+        selectedSlot=s;
+        placeWord(w);
+      }
+    });
+  });
+
+  // Ex 6 HARD CHIPS
+  document.querySelectorAll('.hard-chip').forEach(chip=>{
+    const w=chip.dataset.w;
+    if(state.hard?.includes(w)) chip.classList.add('marked');
+    chip.addEventListener('click',()=>{
+      chip.classList.toggle('marked');
+      state.hard=state.hard||[];
+      if(chip.classList.contains('marked')){if(!state.hard.includes(w)) state.hard.push(w)}
+      else{state.hard=state.hard.filter(x=>x!==w)}
+      save(state);
+    });
+  });
+
+  // Ex 7 ASSOCIATIONS
+  document.querySelectorAll('.assoc-row').forEach(row=>{
+    const id=row.dataset.id,inp=row.querySelector('.assoc-input');
+    if(state[id]) inp.value=state[id];
+    inp.addEventListener('input',()=>{state[id]=inp.value;clearTimeout(inp._t);inp._t=setTimeout(()=>{save(state);flashSaved()},400)});
+  });
+
+  // REVEAL
+  document.querySelectorAll('.reveal-btn').forEach(btn=>{
+    const target=document.getElementById(btn.dataset.target);
+    if(!target) return;
+    btn.addEventListener('click',()=>{
+      const open=target.classList.toggle('visible');
+      btn.innerHTML = open
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg> Hide answers'
+        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Reveal answers';
+      if(open) target.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
