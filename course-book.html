@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Book — Contents · Outcomes B2 Upper-Intermediate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900;
+  --yellow-dark:#D9A700;
+  --yellow-soft:#FFF4CC;
+  --yellow-strip:#f8e18a;   /* writing/review strips */
+  --cream:#faf1c7;          /* speaking column background */
+  --cream-soft:#fdf8e4;     /* alt rows */
+  --ink:#1a1a1a;
+  --muted:#6b6b6b;
+  --line:#e8e8e8;
+  --line-dark:#c8c8c8;
+  --bg:#faf9f6;
+  --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ TOP HEADER ============ */
+.page-head{
+  max-width:1400px;
+  margin:0 auto;
+  padding:36px 40px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  flex-wrap:wrap;
+  border-bottom:3px solid var(--ink);
+}
+.page-head-left h1{
+  font-size:40px;
+  font-weight:800;
+  letter-spacing:-0.025em;
+  line-height:1;
+}
+.page-head-left .subtitle{
+  font-size:15px;
+  color:var(--muted);
+  margin-top:8px;
+  font-weight:500;
+}
+.page-head-right{
+  text-align:right;
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:700;
+}
+.page-head-right .bookmark{
+  display:inline-block;
+  background:var(--yellow);
+  color:var(--ink);
+  padding:6px 14px;
+  font-size:11px;
+  letter-spacing:0.12em;
+}
+
+/* ============ LEGEND (column headers) ============ */
+.legend{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 40px;
+}
+.legend-bar{
+  display:grid;
+  grid-template-columns: 90px 240px 1fr 1.2fr 1.2fr 1fr 1fr;
+  gap:0;
+  background:var(--ink);
+  color:white;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+}
+.legend-bar > span{padding:12px 14px}
+.legend-bar > span:first-child{background:var(--ink)}
+.legend-speaking{background:var(--ink)}
+.legend-cell{border-left:1px solid rgba(255,255,255,0.15)}
+
+/* ============ UNIT ROWS ============ */
+.units{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 40px;
+}
+.unit-row{
+  display:grid;
+  grid-template-columns: 90px 240px 1fr 1.2fr 1.2fr 1fr 1fr;
+  background:var(--cream);
+  border-bottom:1px solid #e8d670;
+  transition:background .15s;
+  text-decoration:none;
+  color:var(--ink);
+  min-height:180px;
+}
+.unit-row:nth-child(even){background:var(--cream-soft)}
+.unit-row:hover{background:#fef3b7;cursor:pointer}
+.unit-row:focus{outline:none;box-shadow:inset 0 0 0 3px var(--ink)}
+
+.cell{padding:16px 16px;border-left:1px solid #ead670}
+.cell:first-child{border-left:none}
+
+/* Column 1: Number + thumbnail */
+.cell-n{display:flex;flex-direction:column;align-items:center;padding:0;background:white}
+.unit-n{
+  background:var(--yellow);
+  color:var(--ink);
+  font-size:30px;
+  font-weight:800;
+  width:100%;
+  text-align:center;
+  padding:12px 0;
+  letter-spacing:-0.02em;
+  line-height:1;
+}
+.unit-thumb{
+  flex:1;
+  width:100%;
+  background-size:cover;
+  background-position:center;
+  background-color:#333;
+  min-height:120px;
+}
+
+/* Column 2: Title + page */
+.cell-title{
+  background:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:18px 20px;
+  position:relative;
+}
+.cell-title .unit-title{
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:-0.015em;
+  line-height:1.1;
+  color:var(--ink);
+}
+.cell-title .unit-page{
+  font-size:11.5px;
+  text-align:right;
+  color:var(--muted);
+  font-weight:600;
+  letter-spacing:0.04em;
+}
+.cell-title .open-arrow{
+  position:absolute;
+  bottom:16px;
+  left:20px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--yellow-dark);
+  opacity:0;
+  transition:opacity .15s;
+}
+.unit-row:hover .open-arrow{opacity:1}
+
+/* Content cells (speaking/grammar/vocab/reading/listening) */
+.cell ul{list-style:none;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.cell ul li{
+  padding:3px 0 3px 12px;
+  position:relative;
+}
+.cell ul li::before{
+  content:'•';
+  position:absolute;left:0;top:2px;
+  color:var(--ink);
+  font-weight:700;
+}
+.cell-speaking{background:var(--cream)}
+.unit-row:nth-child(even) .cell-speaking{background:var(--cream-soft)}
+
+.dev-conv{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed #d4bd5a;
+  font-size:12px;
+  color:var(--ink);
+  line-height:1.5;
+}
+.dev-conv strong{font-weight:700}
+
+.cell em,.cell i{font-style:italic;color:#4a4a4a}
+.cell span.in-text{font-style:italic}
+
+/* ============ WRITING / REVIEW STRIP ============ */
+.strip{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 40px;
+}
+.strip-inner{
+  background:var(--yellow);
+  color:var(--ink);
+  padding:12px 20px;
+  display:flex;
+  gap:32px;
+  align-items:center;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:0.02em;
+  border-bottom:1px solid #d4a800;
+}
+.strip-inner a{
+  color:var(--ink);
+  text-decoration:none;
+  transition:opacity .15s;
+}
+.strip-inner a:hover{opacity:0.7}
+.strip-inner .divider{color:rgba(0,0,0,0.3)}
+.strip-inner .label{color:var(--ink);font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:0.14em;margin-right:4px}
+.strip-inner .page-ref{font-weight:500;color:#5a4a00;margin-left:6px}
+
+/* ============ FOOTER ============ */
+.foot{
+  max-width:1400px;
+  margin:40px auto 0;
+  padding:32px 40px 60px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.foot .meta{
+  font-size:12px;
+  color:var(--muted);
+}
+.foot .btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 20px;
+  font-family:inherit;
+  font-size:13.5px;
+  font-weight:600;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  transition:all .15s;
+  background:var(--ink);
+  color:white;
+}
+.foot .btn:hover{background:#333}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1200px){
+  .legend-bar,.unit-row{
+    grid-template-columns: 80px 200px 1fr 1fr 1fr 1fr 1fr;
+    font-size:11px;
+  }
+  .cell-title .unit-title{font-size:22px}
+}
+@media (max-width:900px){
+  .legend{display:none}
+  .unit-row{
+    grid-template-columns:70px 1fr;
+    grid-template-areas:
+      "n title"
+      "n content";
+    min-height:auto;
+  }
+  .cell-n{grid-area:n;min-height:100%}
+  .cell-title{grid-area:title;padding:14px 16px}
+  .cell-speaking{grid-area:content;padding:14px 16px;background:var(--cream)!important;border-top:1px dashed #d4bd5a}
+  .cell-grammar,.cell-vocab,.cell-reading,.cell-listening{display:none}
+  .unit-thumb{min-height:70px}
+  .unit-n{font-size:22px;padding:10px 0}
+  .cell-title .unit-title{font-size:20px}
+  .page-head{padding:24px 20px 16px}
+  .page-head-left h1{font-size:28px}
+  .strip{padding:0 20px}
+  .strip-inner{flex-wrap:wrap;gap:12px;font-size:11.5px}
+  .foot{padding:24px 20px 40px;flex-direction:column}
+}
+@media (max-width:500px){
+  .cell ul{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="page-head">
+  <div class="page-head-left">
+    <h1>Course Book — Contents</h1>
+    <div class="subtitle">Outcomes 3rd Edition · Upper-Intermediate (B2) · 16 units</div>
+  </div>
+  <div class="page-head-right">
+    <div class="bookmark">Student</div>
+    <div style="margin-top:10px;font-size:11px;letter-spacing:0.14em">Tap a unit to open</div>
+  </div>
+</header>
+
+<!-- COLUMN LEGEND -->
+<div class="legend">
+  <div class="legend-bar">
+    <span>&nbsp;</span>
+    <span>&nbsp;</span>
+    <span class="legend-cell legend-speaking">Speaking</span>
+    <span class="legend-cell">Grammar</span>
+    <span class="legend-cell">Vocabulary</span>
+    <span class="legend-cell">Reading</span>
+    <span class="legend-cell">Listening</span>
+  </div>
+</div>
+
+<!-- UNITS -->
+<div class="units">
+
+  <!-- UNIT 1 -->
+  <a class="unit-row" href="units/unit-01-entertainment/opener.html" aria-label="Open Unit 1 Entertainment">
+    <div class="cell cell-n">
+      <div class="unit-n">1</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-01.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Entertainment</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 6</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Discuss how you spend your free time</li>
+        <li>Discuss different films and TV series</li>
+        <li>Talk about pictures and art</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Disagreeing politely</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Habits</li>
+        <li>Adjectives and adverbs</li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Describing films, music and books</li>
+        <li>Plots</li>
+        <li>Talking about pictures</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>An article about the boom in non-English-language programming</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Two people talk about films</li>
+        <li>A guide talks about paintings in an art gallery</li>
+      </ul>
+    </div>
+  </a>
+
+  <!-- UNIT 2 -->
+  <a class="unit-row" href="units/unit-02-sightseeing/opener.html" aria-label="Open Unit 2 Sightseeing">
+    <div class="cell cell-n">
+      <div class="unit-n">2</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-02.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Sightseeing</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 14</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Practise showing people round a town or city</li>
+        <li>Discuss different festivals and carnivals</li>
+        <li>Share your feelings about future developments where you live</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Agreeing using synonyms</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Relative clauses</li>
+        <li>Talking about the future</li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Buildings and areas</li>
+        <li>Festivals and carnivals</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>Three texts about carnival around the world</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Two friends visit the sights in Belgrade</li>
+        <li>Five people talk about issues around tourism</li>
+      </ul>
+    </div>
+  </a>
+</div>
+
+<!-- WRITING 1 + REVIEW 1 STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span><span class="label">Writing 1:</span>Giving advice<span class="page-ref">page 22</span></span>
+    <span class="divider">|</span>
+    <span><span class="label">Review 1</span><span class="page-ref">page 24</span></span>
+  </div>
+</div>
+
+<div class="units">
+
+  <!-- UNIT 3 -->
+  <a class="unit-row" href="units/unit-03-things-you-need/opener.html" aria-label="Open Unit 3 Things you need">
+    <div class="cell cell-n">
+      <div class="unit-n">3</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-03.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Things you need</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 26</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Discuss solutions to practical problems</li>
+        <li>Talk about tidiness and collecting things</li>
+        <li>Describe problems with things</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Explaining and checking</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Explaining purpose</li>
+        <li><em>Should</em> and <em>should have</em></li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Useful things</li>
+        <li>Collecting things</li>
+        <li>How things go wrong</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>A blog post about collecting and hoarding</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>A man talks about something he needs</li>
+        <li>A radio show about consumer rights</li>
+      </ul>
+    </div>
+  </a>
+
+  <!-- UNIT 4 -->
+  <a class="unit-row" href="units/unit-04-society/opener.html" aria-label="Open Unit 4 Society">
+    <div class="cell cell-n">
+      <div class="unit-n">4</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-04.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Society</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 34</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Talk about the state of a country and the economy</li>
+        <li>Discuss global issues and solutions</li>
+        <li>Discuss news stories about social issues</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Showing understanding</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li><em>So</em> and <em>such</em></li>
+        <li>Comparatives with <em>the …, the …</em></li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>The government, economics and society</li>
+        <li>Development goals</li>
+        <li>Campaigns</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>An article about reducing inequality</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Two people talk about the situation in their country</li>
+        <li>Five short news stories about social issues</li>
+      </ul>
+    </div>
+  </a>
+</div>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span><span class="label">Writing 2:</span>Letters of complaint<span class="page-ref">page 42</span></span>
+    <span class="divider">|</span>
+    <span><span class="label">Review 2</span><span class="page-ref">page 44</span></span>
+  </div>
+</div>
+
+<div class="units">
+
+  <!-- UNIT 5 -->
+  <a class="unit-row" href="units/unit-05-sports-and-interests/opener.html" aria-label="Open Unit 5 Sports and interests">
+    <div class="cell cell-n">
+      <div class="unit-n">5</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-05.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Sports and interests</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 46</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Roleplay conversations about future arrangements</li>
+        <li>Talk about past mistakes and regrets</li>
+        <li>Discuss past and present interests</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Checking what you heard</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Past modals</li>
+        <li>The present perfect simple and continuous</li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Health and fitness</li>
+        <li>Sport</li>
+        <li>Injuries and accidents</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>An article about the benefits of sport</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Three conversations about free-time activities</li>
+        <li>Three people talk about someone who loves extreme activities</li>
+      </ul>
+    </div>
+  </a>
+
+  <!-- UNIT 6 -->
+  <a class="unit-row" href="units/unit-06-accommodation/opener.html" aria-label="Open Unit 6 Accommodation">
+    <div class="cell cell-n">
+      <div class="unit-n">6</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-06.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Accommodation</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 54</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Talk about places you have stayed in</li>
+        <li>Discuss culture shock and your experiences of it</li>
+        <li>Practise ways of resolving problems</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Negative questions</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Modifiers</li>
+        <li><em>Have / Get something done</em></li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Where you stayed</li>
+        <li>Common idioms</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>Four emails from someone who has moved abroad</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Two conversations where people talk about places they have stayed</li>
+        <li>An extract from a radio programme about culture shock</li>
+        <li>Four conversations about accommodation problems</li>
+      </ul>
+    </div>
+  </a>
+</div>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span><span class="label">Writing 3:</span>A leaflet or poster<span class="page-ref">page 62</span></span>
+    <span class="divider">|</span>
+    <span><span class="label">Review 3</span><span class="page-ref">page 64</span></span>
+  </div>
+</div>
+
+<div class="units">
+
+  <!-- UNIT 7 -->
+  <a class="unit-row" href="units/unit-07-nature/opener.html" aria-label="Open Unit 7 Nature">
+    <div class="cell cell-n">
+      <div class="unit-n">7</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-07.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Nature</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 66</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Discuss different types of weather</li>
+        <li>Practise relating news stories about pets and wildlife</li>
+        <li>Discuss attitudes to nature through different quotes</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Making stories more dramatic</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Narrative forms</li>
+        <li>Participle clauses</li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Weather the storm</li>
+        <li>Plants and metaphor</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>Four news stories about animals in the headlines</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Two people share experiences of extreme weather</li>
+        <li>Five conversations connected to plants</li>
+      </ul>
+    </div>
+  </a>
+
+  <!-- UNIT 8 -->
+  <a class="unit-row" href="units/unit-08-crime-and-punishment/opener.html" aria-label="Open Unit 8 Crime and punishment">
+    <div class="cell cell-n">
+      <div class="unit-n">8</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-08.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Crime and punishment</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 74</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Have conversations about crimes</li>
+        <li>Relate and discuss recent trends including their causes and results</li>
+        <li>Debate different statements about crime and society</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Comments and questions</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Showing degrees of certainty with modal verbs</li>
+        <li>Nouns with prepositions</li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Crimes</li>
+        <li>Trends and statistics</li>
+        <li>Crime and punishment</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>An article about crime trends in Riga and around the world</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Three conversations about crimes</li>
+        <li>A radio programme about different attitudes to punishment and rehabilitation</li>
+      </ul>
+    </div>
+  </a>
+</div>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span><span class="label">Writing 4:</span>Formal emails<span class="page-ref">page 82</span></span>
+    <span class="divider">|</span>
+    <span><span class="label">Review 4</span><span class="page-ref">page 84</span></span>
+  </div>
+</div>
+
+<div class="units">
+
+  <!-- UNIT 9 -->
+  <a class="unit-row" href="units/unit-09-careers-and-studying/opener.html" aria-label="Open Unit 9 Careers and studying">
+    <div class="cell cell-n">
+      <div class="unit-n">9</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-09.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Careers and studying</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 86</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Roleplay conversations about how your job is going</li>
+        <li>Talk about people and events that have had a big impact on you</li>
+        <li>Give a short presentation</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Feelings about the future</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Conditionals with present forms</li>
+        <li>Conditionals with past forms</li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Working life</li>
+        <li>Introducing a presentation</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>Four texts about first jobs</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>A conversation between two friends about their jobs</li>
+        <li>An extract from a podcast about young people and the job market</li>
+        <li>A presentation about the PISA study</li>
+      </ul>
+    </div>
+  </a>
+
+  <!-- UNIT 10 -->
+  <a class="unit-row" href="units/unit-10-socializing/opener.html" aria-label="Open Unit 10 Socializing">
+    <div class="cell cell-n">
+      <div class="unit-n">10</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-10.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Socializing</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 94</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Plan a celebration with friends</li>
+        <li>Talk about embarrassing social mistakes</li>
+        <li>Discuss attitudes towards small talk</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Arranging to meet</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>The future perfect</li>
+        <li>Question tags</li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Celebrating</li>
+        <li>Parties</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>An article about people making embarrassing mistakes</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>A conversation between three friends planning a celebration</li>
+        <li>Five conversations about social situations</li>
+      </ul>
+    </div>
+  </a>
+</div>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span><span class="label">Writing 5:</span>Personal statements<span class="page-ref">page 102</span></span>
+    <span class="divider">|</span>
+    <span><span class="label">Review 5</span><span class="page-ref">page 104</span></span>
+  </div>
+</div>
+
+<div class="units">
+
+  <!-- UNIT 11 -->
+  <a class="unit-row" href="units/unit-11-travel-and-transport/opener.html" aria-label="Open Unit 11 Travel and transport">
+    <div class="cell cell-n">
+      <div class="unit-n">11</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-11.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Travel and transport</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 106</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Roleplay a conversation to rent a car</li>
+        <li>Share and rate recommendations of travel media</li>
+        <li>Discuss your feelings about driving and transport</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Expressing surprise or shock</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Compound adjectives</li>
+        <li>Emphatic structures</li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Problems when renting</li>
+        <li>Driving</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>A blog recommending films, books and podcasts about travel</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>A conversation in a car rental office</li>
+        <li>Five people talk about problems related to driving</li>
+      </ul>
+    </div>
+  </a>
+
+  <!-- UNIT 12 -->
+  <a class="unit-row" href="units/unit-12-health-and-medicine/opener.html" aria-label="Open Unit 12 Health and medicine">
+    <div class="cell cell-n">
+      <div class="unit-n">12</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-12.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Health and medicine</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 114</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Explain a health problem and sympathize</li>
+        <li>Discuss the connections between humour and health</li>
+        <li>Share opinions on medical tourism</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Passing on messages</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Positive expectations and changed plans</li>
+        <li><em>Not only / Not just …</em></li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Health problems</li>
+        <li>Parts of the body and operations</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>An article about the role of humour in healthcare</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Two telephone conversations about health problems and cancelling arrangements</li>
+        <li>A radio programme about medical tourism</li>
+      </ul>
+    </div>
+  </a>
+</div>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span><span class="label">Writing 6:</span>Reports<span class="page-ref">page 122</span></span>
+    <span class="divider">|</span>
+    <span><span class="label">Review 6</span><span class="page-ref">page 124</span></span>
+  </div>
+</div>
+
+<div class="units">
+
+  <!-- UNIT 13 -->
+  <a class="unit-row" href="units/unit-13-life-changing-events/opener.html" aria-label="Open Unit 13 Life-changing events">
+    <div class="cell cell-n">
+      <div class="unit-n">13</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-13.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Life-changing events</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 126</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Share news about people</li>
+        <li>Share good and bad advice</li>
+        <li>Discuss values and ideas that are important to you</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Showing uncertainty</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>The past perfect simple and continuous</li>
+        <li><em>Be always / constantly -ing</em>, <em>wish</em> and <em>would</em></li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Major life events</li>
+        <li>Values and concepts</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>An article about self-care</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Two conversations where people give news about old friends</li>
+        <li>Four people talk about ceremonies or rites they have experienced</li>
+      </ul>
+    </div>
+  </a>
+
+  <!-- UNIT 14 -->
+  <a class="unit-row" href="units/unit-14-banks-and-money/opener.html" aria-label="Open Unit 14 Banks and money">
+    <div class="cell cell-n">
+      <div class="unit-n">14</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-14.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Banks and money</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 134</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Roleplay conversations about money problems</li>
+        <li>Talk about wishes and regrets</li>
+        <li>Take part in a debate about money</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Apologizing and offering explanations</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Passives</li>
+        <li><em>Wish</em></li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Money problems</li>
+        <li>Metaphors connected to money</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>A Chinese folk tale about attitudes to work and wealth</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Two conversations involving problems with banks and money</li>
+        <li>Two speakers take part in a debate about banning lotteries</li>
+      </ul>
+    </div>
+  </a>
+</div>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span><span class="label">Writing 7:</span>Arguing your case<span class="page-ref">page 142</span></span>
+    <span class="divider">|</span>
+    <span><span class="label">Review 7</span><span class="page-ref">page 144</span></span>
+  </div>
+</div>
+
+<div class="units">
+
+  <!-- UNIT 15 -->
+  <a class="unit-row" href="units/unit-15-food/opener.html" aria-label="Open Unit 15 Food">
+    <div class="cell cell-n">
+      <div class="unit-n">15</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-15.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Food</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 146</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Have conversations about how to make dishes</li>
+        <li>Discuss food, meals and cookery</li>
+        <li>Explain and discuss food-related news stories</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Vague language</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>Linking words</li>
+        <li>Patterns after reporting verbs</li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Food and cooking</li>
+        <li>Prefixes</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>A blog post about food on TV and in films</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Two people talk about cooking a dish</li>
+        <li>Four news stories about food</li>
+      </ul>
+    </div>
+  </a>
+
+  <!-- UNIT 16 -->
+  <a class="unit-row" href="units/unit-16-business/opener.html" aria-label="Open Unit 16 Business">
+    <div class="cell cell-n">
+      <div class="unit-n">16</div>
+      <div class="unit-thumb" style="background-image:url('thumbs/unit-16.jpg')"></div>
+    </div>
+    <div class="cell cell-title">
+      <div class="unit-title">Business</div>
+      <div class="open-arrow">Open →</div>
+      <div class="unit-page">page 154</div>
+    </div>
+    <div class="cell cell-speaking">
+      <ul>
+        <li>Call about a business issue and arrange a meeting</li>
+        <li>Discuss the qualities of successful people</li>
+        <li>Present and discuss ideas for a business investment</li>
+      </ul>
+      <div class="dev-conv"><strong>Developing conversations:</strong> Using <em>would</em> to show formality</div>
+    </div>
+    <div class="cell cell-grammar">
+      <ul>
+        <li>The future continuous</li>
+        <li>Expressing obligation and ability</li>
+      </ul>
+    </div>
+    <div class="cell cell-vocab">
+      <ul>
+        <li>Business meetings and communication</li>
+        <li>How's the business doing?</li>
+      </ul>
+    </div>
+    <div class="cell cell-reading">
+      <ul>
+        <li>The profile of a new African entrepreneur</li>
+      </ul>
+    </div>
+    <div class="cell cell-listening">
+      <ul>
+        <li>Two business-related phone calls</li>
+        <li>A radio discussion about a reality TV programme</li>
+      </ul>
+    </div>
+  </a>
+</div>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span><span class="label">Writing 8:</span>Stories<span class="page-ref">page 162</span></span>
+    <span class="divider">|</span>
+    <span><span class="label">Review 8</span><span class="page-ref">page 164</span></span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="meta">Outcomes 3rd Edition · Upper-Intermediate · National Geographic Learning</div>
+  <a class="btn" href="#top">↑ Back to top</a>
+</footer>
+
+</body>
+</html>
