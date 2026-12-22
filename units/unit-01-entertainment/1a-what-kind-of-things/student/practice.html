@@ -220,9 +220,57 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 20px}
   .nav-foot .btn{width:100%;justify-content:center}
   .section-progress{order:-1;justify-content:center;width:100%}
 }
+
+/* VOCABULARY TOGGLE — shared across sections */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--yellow);
+  padding:14px 18px;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#fffbe8}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{
+  background:#fffbe8;
+  border:1px solid #f0d47a;
+  border-top:none;
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  animation:fadeIn .25s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.vt-group-head{
+  font-size:10.5px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--yellow-dark);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f0d47a;
+}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vocab-toggle-wrap{padding:16px 20px 0}.vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}}
+
 </style>
 </head>
-<body>
+<body class="layout-horizontal">
 
 <nav class="crumb">
   <div class="crumb-left">
@@ -231,17 +279,6 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 20px}
     <a href="../../opener.html">1A</a>
     <span class="crumb-sep">›</span>
     <span class="crumb-current">Conversation Practice</span>
-  </div>
-  <div class="layout-switch" role="radiogroup" aria-label="Page layout">
-    <span class="ls-label">View:</span>
-    <button class="ls-btn active" data-layout="vertical" role="radio" aria-checked="true">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="1"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
-      Vertical
-    </button>
-    <button class="ls-btn" data-layout="horizontal" role="radio" aria-checked="false">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="1"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
-      Horizontal
-    </button>
   </div>
 </nav>
 
@@ -263,6 +300,57 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 20px}
     </ul>
   </aside>
 </header>
+
+<!-- VOCABULARY TOGGLE -->
+<section class="vocab-toggle-wrap">
+  <button class="vocab-toggle-btn" id="vocabToggleBtn" type="button" aria-expanded="false">
+    <span class="vt-icon">📖</span>
+    <span class="vt-label">Key vocabulary for this lesson</span>
+    <span class="vt-count">10 adjectives + habit phrases + softeners</span>
+    <span class="vt-arrow">▾</span>
+  </button>
+  <div class="vocab-toggle-panel" id="vocabTogglePanel" hidden>
+    <div class="vt-group">
+      <div class="vt-group-head">Adjectives for films, music &amp; books</div>
+      <div class="vt-list">
+        <div class="vt-item"><span class="vt-word">catchy</span> <span class="vt-ipa">/ˈkætʃi/</span> <span class="vt-gloss">sticks in your head (song, slogan)</span></div>
+        <div class="vt-item"><span class="vt-word">hilarious</span> <span class="vt-ipa">/hɪˈleəriəs/</span> <span class="vt-gloss">extremely funny</span></div>
+        <div class="vt-item"><span class="vt-word">commercial</span> <span class="vt-ipa">/kəˈmɜːʃl/</span> <span class="vt-gloss">made for money, often poor quality</span></div>
+        <div class="vt-item"><span class="vt-word">disturbing</span> <span class="vt-ipa">/dɪˈstɜːbɪŋ/</span> <span class="vt-gloss">makes you worried or uncomfortable</span></div>
+        <div class="vt-item"><span class="vt-word">over-the-top</span> <span class="vt-ipa">/ˌəʊvə ðə ˈtɒp/</span> <span class="vt-gloss">too extreme, often silly (OTT)</span></div>
+        <div class="vt-item"><span class="vt-word">gripping</span> <span class="vt-ipa">/ˈɡrɪpɪŋ/</span> <span class="vt-gloss">extremely exciting, hard to stop</span></div>
+        <div class="vt-item"><span class="vt-word">uplifting</span> <span class="vt-ipa">/ʌpˈlɪftɪŋ/</span> <span class="vt-gloss">makes you feel happy and hopeful</span></div>
+        <div class="vt-item"><span class="vt-word">weird</span> <span class="vt-ipa">/wɪəd/</span> <span class="vt-gloss">strange, unusual</span></div>
+        <div class="vt-item"><span class="vt-word">astonishing</span> <span class="vt-ipa">/əˈstɒnɪʃɪŋ/</span> <span class="vt-gloss">extremely surprising (positive)</span></div>
+        <div class="vt-item"><span class="vt-word">dreadful</span> <span class="vt-ipa">/ˈdredfl/</span> <span class="vt-gloss">extremely bad, awful</span></div>
+      </div>
+    </div>
+    <div class="vt-group">
+      <div class="vt-group-head">Habit phrases</div>
+      <div class="vt-list">
+        <div class="vt-item"><span class="vt-word">all the time</span> <span class="vt-gloss">= always, very often</span></div>
+        <div class="vt-item"><span class="vt-word">not as a rule</span> <span class="vt-gloss">= not normally</span></div>
+        <div class="vt-item"><span class="vt-word">(every) now and then</span> <span class="vt-gloss">= sometimes</span></div>
+        <div class="vt-item"><span class="vt-word">hardly ever</span> <span class="vt-gloss">= almost never</span></div>
+        <div class="vt-item"><span class="vt-word">tend to / tend not to</span> <span class="vt-gloss">= (don't) usually do</span></div>
+        <div class="vt-item"><span class="vt-word">used to</span> <span class="vt-gloss">= past habit that stopped</span></div>
+        <div class="vt-item"><span class="vt-word">would ('d)</span> <span class="vt-gloss">= repeated past action</span></div>
+      </div>
+    </div>
+    <div class="vt-group">
+      <div class="vt-group-head">Softeners for polite disagreement</div>
+      <div class="vt-list">
+        <div class="vt-item"><span class="vt-word">I'm not that keen on…</span></div>
+        <div class="vt-item"><span class="vt-word">to be honest…</span></div>
+        <div class="vt-item"><span class="vt-word">I guess / I suppose</span></div>
+        <div class="vt-item"><span class="vt-word">for my liking</span></div>
+        <div class="vt-item"><span class="vt-word">not really my kind of thing</span></div>
+        <div class="vt-item"><span class="vt-word">a bit + adjective</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <main>
   <div class="section-head">
@@ -379,17 +467,7 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 20px}
 
 <script>
 (function(){
-  // LAYOUT
-  const LAYOUT_KEY='outcomes-u1a-layout';
-  const saved=(()=>{try{return localStorage.getItem(LAYOUT_KEY)||'vertical'}catch{return 'vertical'}})();
-  function applyLayout(l){
-    if(window.innerWidth<=1100 && l==='horizontal') l='vertical';
-    document.body.classList.toggle('layout-horizontal', l==='horizontal');
-    document.querySelectorAll('.ls-btn').forEach(b=>{const a=b.dataset.layout===l;b.classList.toggle('active',a);b.setAttribute('aria-checked',a?'true':'false')});
-  }
-  applyLayout(saved);
-  document.querySelectorAll('.ls-btn').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.layout;try{localStorage.setItem(LAYOUT_KEY,l)}catch{}applyLayout(l)}));
-  window.addEventListener('resize',()=>applyLayout(document.body.classList.contains('layout-horizontal')?'horizontal':'vertical'));
+  
 
   // STATE / REFLECTION
   const KEY='outcomes-u1a-practice-v1';
@@ -465,6 +543,21 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 20px}
   render();
 })();
 </script>
+<script>
+  // VOCAB TOGGLE
+  (function(){
+    const btn=document.getElementById('vocabToggleBtn');
+    const panel=document.getElementById('vocabTogglePanel');
+    if(!btn||!panel) return;
+    const KEY='outcomes-u1a-vocab-toggle';
+    const saved=(()=>{try{return localStorage.getItem(KEY)==='1'}catch{return false}})();
+    function open(){panel.hidden=false;btn.setAttribute('aria-expanded','true');try{localStorage.setItem(KEY,'1')}catch{}}
+    function close(){panel.hidden=true;btn.setAttribute('aria-expanded','false');try{localStorage.setItem(KEY,'0')}catch{}}
+    if(saved) open();
+    btn.addEventListener('click',()=>{panel.hidden?open():close()});
+  })();
+</script>
+
 
 </body>
 </html>
