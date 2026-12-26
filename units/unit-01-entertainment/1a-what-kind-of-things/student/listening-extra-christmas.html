@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Listening · Christmas habits · Jessica and Mike</title>
+<meta name="claude:search" content="B2 English listening practice in the Outcomes B2 course style: Christmas habits: then and now. Audio player with timeline and pause, exercises with checking, transcript and speaking tasks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+  --warmup-tint:#f0f7f4; --warmup-accent:#5a8a71;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+
+/* LAYOUT SWITCH */
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+.ls-btn svg{opacity:0.9}
+@media (max-width:1100px){
+  .layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}
+  .layout-switch::after{content:'desktop only';font-size:9px;color:var(--muted);margin-left:6px;letter-spacing:0.05em;text-transform:uppercase}
+}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+.photo-band{max-width:1100px;margin:0 auto;padding:0 40px}
+.photo-band-inner{position:relative;height:420px;overflow:hidden;background:#111}
+.photo-band-inner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.photo-caption{position:absolute;bottom:16px;left:20px;background:rgba(255,255,255,0.94);padding:10px 16px;font-size:12.5px;font-style:italic;color:var(--ink);max-width:340px;line-height:1.4;border-left:3px solid var(--yellow)}
+body.layout-horizontal .photo-band-inner{height:480px}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+
+/* HORIZONTAL LAYOUT (desktop only) */
+body.layout-horizontal main{max-width:1400px}
+body.layout-horizontal .lesson-head,
+body.layout-horizontal .photo-band,
+body.layout-horizontal .crumb,
+body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar{width:6px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+body.layout-horizontal .warmup{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .warmup-grid{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+body.layout-horizontal .strategy{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .player{margin-bottom:16px;padding:16px 18px}
+body.layout-horizontal .player-sub{font-size:11.5px}
+body.layout-horizontal .exercise-card{margin-bottom:0}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN (speaking before you listen) */
+.leadin{
+  background:var(--leadin-tint);
+  border:1px solid var(--leadin-border);
+  padding:24px 28px;
+  margin-bottom:28px;
+  position:relative;
+}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:17px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14.5px;line-height:1.55;color:var(--ink);margin-bottom:16px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.leadin-qs{grid-template-columns:1fr}}
+.leadin-q{
+  background:white;
+  border:1px solid var(--leadin-border);
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.leadin-q:focus-within{border-color:var(--leadin-accent);box-shadow:0 0 0 3px rgba(201,112,75,0.15)}
+.leadin-q-text{font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
+.leadin-q-text .q-mark{color:var(--leadin-accent);font-weight:700;margin-right:6px}
+.leadin-q-input{
+  border:none;
+  background:#fbf7f3;
+  padding:9px 11px;
+  font-family:inherit;
+  font-size:13.5px;
+  color:var(--ink);
+  resize:vertical;
+  min-height:50px;
+  line-height:1.5;
+  width:100%;
+  border-radius:3px;
+}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+body.layout-horizontal .leadin{padding:18px 20px;margin-bottom:20px}
+body.layout-horizontal .leadin-qs{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .leadin-q{padding:12px 14px}
+body.layout-horizontal .leadin-q-input{min-height:40px}
+
+/* WARM-UP */
+.warmup{background:var(--warmup-tint);border:1px solid #cde0d4;padding:24px 28px;margin-bottom:32px}
+.warmup-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.warmup-badge{background:var(--warmup-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.warmup-title{font-size:17px;font-weight:700;color:var(--ink)}
+.warmup-intro{font-size:14.5px;line-height:1.6;color:var(--ink);margin-bottom:18px}
+.warmup-intro code{background:white;padding:2px 8px;border:1px solid #cde0d4;font-family:'Inter',monospace;font-size:13.5px;font-weight:600;color:var(--warmup-accent)}
+.warmup-intro em{font-style:italic;color:var(--muted)}
+.warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+.warmup-col{background:white;padding:16px 18px;border:1px solid #cde0d4}
+.warmup-col h4{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--warmup-accent);margin-bottom:10px}
+.warmup-col ul{list-style:none;font-size:13.5px;line-height:1.7}
+.warmup-col li{padding:2px 0;color:var(--ink)}
+.warmup-col li strong{color:var(--warmup-accent);font-weight:600}
+.verb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.verb-chip{background:#eaf2ed;color:var(--warmup-accent);padding:5px 11px;font-size:13px;font-weight:600;border:1px solid #cde0d4;cursor:default;transition:all .15s}
+.verb-chip.used{background:var(--warmup-accent);color:white;opacity:0.4}
+.strategy{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.strat-card{background:white;padding:14px 16px;border:1px solid #cde0d4;display:flex;gap:12px;align-items:flex-start}
+.strat-num{background:var(--warmup-accent);color:white;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.strat-text{font-size:12.5px;line-height:1.5;color:var(--ink)}
+
+/* AUDIO PLAYER */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:22px 26px;margin-bottom:28px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.play-btn{width:56px;height:56px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.play-btn:hover{background:#1e3860;transform:scale(1.05)}
+.play-btn svg{width:22px;height:22px}
+.play-btn.playing .icon-play{display:none}
+.play-btn:not(.playing) .icon-pause{display:none}
+.player-info{min-width:0}
+.player-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.player-track-no{font-size:11.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:6px}
+.player-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.player-time{font-family:'Inter',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;color:var(--ink);padding:6px 12px;background:white;border:1px solid #d9e2ef;min-width:72px;text-align:center}
+.player-progress{grid-column:1 / -1;height:4px;background:#d9e2ef;cursor:pointer;margin-top:4px;overflow:hidden}
+.player-progress-bar{height:100%;width:0%;background:var(--accent-blue);transition:width .1s linear}
+.player-controls{grid-column:1 / -1;display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.player-btn-sm{background:white;border:1px solid #d9e2ef;color:var(--accent-blue);padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.player-btn-sm:hover{background:var(--accent-blue);color:white}
+.player-btn-sm svg{width:12px;height:12px}
+.player-note{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px}
+.drive-fallback{grid-column:1 / -1;margin-top:8px;width:100%}
+.drive-fallback iframe{width:100%;height:170px;border:none;background:white;display:block}
+
+/* EXERCISE */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+.q-grid{display:grid;gap:10px}
+.q-row{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;background:#fafaf7;border:1px solid transparent;transition:all .15s}
+.q-row:hover{background:white;border-color:var(--line)}
+.q-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.q-row-num{font-weight:700;color:var(--muted);font-size:14px;text-align:center}
+.q-row-input{border:none;background:transparent;font-family:inherit;font-size:14.5px;color:var(--ink);padding:6px 0;width:100%}
+.q-row-input:focus{outline:none}
+.q-row-input::placeholder{color:#b8b8b8;font-style:italic}
+.hint-btn{background:transparent;border:1px solid transparent;color:#c8c8c8;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;border-radius:4px}
+.hint-btn:hover{color:var(--yellow-dark);background:var(--yellow-soft)}
+.hint-btn.used{color:var(--yellow-dark)}
+.q-row-check{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#c8c8c8;transition:color .2s}
+.q-row.filled .q-row-check{color:var(--success)}
+.hint-text{grid-column:2 / -1;font-size:12.5px;color:var(--warmup-accent);padding:4px 0 0 2px;font-style:italic;display:none}
+.q-row.hinted .hint-text{display:block}
+
+.reveal-wrap{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+
+.answers{margin-top:20px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:18px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:5px 0 5px 28px;font-size:14px;line-height:1.5;color:var(--ink);position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:5px;font-weight:700;color:var(--yellow-dark);min-width:22px}
+.answers-list li em{color:var(--muted);font-style:normal;font-size:13px;margin-left:4px;display:block;margin-top:2px}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  .photo-band{padding:0 20px}
+  .photo-band-inner{height:260px}
+  main{padding:32px 20px 20px}
+  .exercise-card,.warmup{padding:20px 18px}
+  .warmup-grid{grid-template-columns:1fr}
+  .strategy{grid-template-columns:1fr}
+  .player{grid-template-columns:auto 1fr;gap:14px;padding:16px 18px}
+  .player-time{grid-column:2;justify-self:end}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+
+/* VOCABULARY TOGGLE — shared across sections */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--yellow);
+  padding:14px 18px;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#fffbe8}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{
+  background:#fffbe8;
+  border:1px solid #f0d47a;
+  border-top:none;
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  animation:fadeIn .25s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.vt-group-head{
+  font-size:10.5px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--yellow-dark);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f0d47a;
+}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vocab-toggle-wrap{padding:16px 20px 0}.vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}}
+
+
+.row{padding:10px 12px;background:#fafaf7;border:1px solid transparent;margin-bottom:8px;font-size:14.5px;line-height:1.7;transition:all .15s}
+.row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.row .n{font-weight:700;color:var(--muted);margin-right:6px}
+.row input,.row select{font-family:inherit;font-size:14.5px;color:var(--ink);padding:5px 9px;border:1px solid var(--line);background:white;margin:2px 4px;max-width:100%}
+.row input{width:150px}.row select{display:block;width:100%;max-width:600px;margin:8px 0 0}
+.row select.sm{display:inline-block;width:auto;max-width:240px;margin:2px 4px}
+.row input:focus,.row select:focus{outline:none;border-color:var(--yellow-dark)}
+.ok{border-color:var(--success)!important;background:#ecfdf5!important}.no{border-color:#c2453a!important;background:#fff4f3!important}
+.fb{font-weight:700;font-size:13px;color:var(--muted)}.fb.g{color:var(--success)}
+.chk{background:var(--ink);color:white;border:none;padding:10px 20px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chk:hover{background:#333}.score{font-size:13px;font-weight:700;margin-left:10px}
+.sub-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-blue);margin:22px 0 10px}
+details.tr,details.rule{margin-top:20px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:0 20px}
+details.rule{background:var(--listen-tint);border-color:#d9e2ef;border-left-color:var(--accent-blue);margin:0 0 16px}
+details.tr summary,details.rule summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-dark);padding:14px 0}
+details.rule summary{color:var(--accent-blue)}
+details[open]{padding-bottom:16px}.tr p,.rule div{font-size:14px;line-height:1.7}
+.talk{list-style:none;counter-reset:t;display:grid;gap:10px}
+.talk li{counter-increment:t;background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:12px 16px 12px 44px;position:relative;font-size:14.5px}
+.talk li::before{content:counter(t);position:absolute;left:16px;top:12px;font-weight:800;color:var(--leadin-accent)}
+.notes{width:100%;min-height:90px;margin-top:14px;border:1px solid var(--line);background:#fbf7f3;padding:10px 12px;font-family:inherit;font-size:14px}
+.native{width:100%;display:block;margin-top:10px}
+.foot-credit{max-width:1400px;margin:0 auto;padding:0 40px 40px;font-size:12px;color:var(--muted);text-align:center}
+</style></head><body class="layout-horizontal">
+<nav class="crumb"><div class="crumb-left"><span>Unit 1 · Entertainment</span><span class="crumb-sep">›</span><span>1A</span><span class="crumb-sep">›</span><span class="crumb-current">Listening · Christmas habits</span></div></nav>
+<header class="lesson-head"><div><div class="lesson-tag"><span class="lesson-tag-num">1A</span><span class="lesson-tag-section">Listening · Christmas habits</span></div><h1 class="lesson-title">Christmas habits: then and now</h1></div>
+<aside class="lesson-outcomes"><div class="lesson-outcomes-label">In this listening, you:</div><ul><li class="active">understand two friends talking about Christmas habits</li><li class="">notice used to, would, tend to, hardly ever</li><li class="">describe films, music and food with 1A adjectives</li><li class="">compare your Christmas now and then</li></ul></aside></header>
+<section class="vocab-toggle-wrap"><button class="vocab-toggle-btn" id="vocabToggleBtn" type="button" aria-expanded="false"><span class="vt-icon">📖</span><span class="vt-label">Key vocabulary for this listening</span><span class="vt-count">habit phrases + 10 adjectives</span><span class="vt-arrow">▾</span></button><div class="vocab-toggle-panel" id="vocabTogglePanel" hidden><div class="vt-group"><div class="vt-group-head">Habits: then and now</div><div class="vt-list"><div class="vt-item"><span class="vt-word">used to / would</span> <span class="vt-gloss">past habits</span></div><div class="vt-item"><span class="vt-word">tend to / don’t tend to</span> <span class="vt-gloss">usually / usually not</span></div><div class="vt-item"><span class="vt-word">hardly ever</span> <span class="vt-gloss">almost never</span></div><div class="vt-item"><span class="vt-word">as a rule</span> <span class="vt-gloss">usually, normally</span></div><div class="vt-item"><span class="vt-word">now and then</span> <span class="vt-gloss">sometimes</span></div><div class="vt-item"><span class="vt-word">all the time</span> <span class="vt-gloss">very often</span></div></div></div><div class="vt-group"><div class="vt-group-head">Adjectives</div><div class="vt-list"><div class="vt-item"><span class="vt-word">hilarious</span> <span class="vt-gloss">extremely funny</span></div><div class="vt-item"><span class="vt-word">gripping</span> <span class="vt-gloss">very exciting, hard to stop</span></div><div class="vt-item"><span class="vt-word">catchy</span> <span class="vt-gloss">sticks in your head</span></div><div class="vt-item"><span class="vt-word">commercial</span> <span class="vt-gloss">made for money</span></div><div class="vt-item"><span class="vt-word">over-the-top</span> <span class="vt-gloss">too much, too extreme</span></div><div class="vt-item"><span class="vt-word">uplifting</span> <span class="vt-gloss">makes you feel happy</span></div></div></div><div class="vt-group"><div class="vt-group-head">More adjectives</div><div class="vt-list"><div class="vt-item"><span class="vt-word">weird</span> <span class="vt-gloss">strange</span></div><div class="vt-item"><span class="vt-word">disturbing</span> <span class="vt-gloss">makes you uncomfortable</span></div><div class="vt-item"><span class="vt-word">dreadful</span> <span class="vt-gloss">very bad</span></div><div class="vt-item"><span class="vt-word">for my liking</span> <span class="vt-gloss">for my taste</span></div></div></div></div></section>
+<main><div class="section-head"><span class="section-kind">Listening</span><span class="section-sub">Jessica and Mike · about 2 minutes</span></div>
+<div class="work-area"><div class="work-area-left"><div class="leadin"><div class="leadin-head"><span class="leadin-badge">Lead-in</span><span class="leadin-title">Christmas then and now</span><span class="leadin-meta">2–3 min · speaking</span></div>
+<p class="leadin-intro">Before you listen, <strong>answer out loud</strong> or jot a few words.</p><div class="leadin-qs">
+<div class="leadin-q"><div class="leadin-q-text"><span class="q-mark">1</span>What did your family <strong>use to do</strong> at Christmas when you were a child?</div><textarea class="leadin-q-input" data-id="lead1" placeholder="We used to… · Every year we would…"></textarea></div>
+<div class="leadin-q"><div class="leadin-q-text"><span class="q-mark">2</span>What do you <strong>tend to do</strong> now?</div><textarea class="leadin-q-input" data-id="lead2" placeholder="These days I tend to… · I hardly ever…"></textarea></div></div></div>
+<div class="warmup"><div class="warmup-head"><span class="warmup-badge">Before you listen</span><span class="warmup-title">Words you will hear</span></div>
+<p class="warmup-intro">Jessica and Mike talk about how their Christmas has changed. Same words as 1A, a new conversation. About 2 minutes.</p>
+<div class="warmup-col"><h4>Listen for these</h4><div class="verb-chips"><span class="verb-chip">used to</span><span class="verb-chip">would</span><span class="verb-chip">tend to / don’t tend to</span><span class="verb-chip">hardly ever</span><span class="verb-chip">as a rule</span><span class="verb-chip">now and then</span><span class="verb-chip">all the time</span><span class="verb-chip">hilarious</span><span class="verb-chip">gripping</span><span class="verb-chip">catchy</span><span class="verb-chip">commercial</span><span class="verb-chip">over-the-top</span><span class="verb-chip">uplifting</span><span class="verb-chip">weird</span><span class="verb-chip">disturbing</span><span class="verb-chip">dreadful</span></div></div></div></div><div class="work-area-right"><div class="player" data-pl>
+<button class="play-btn" type="button" aria-label="Play or pause"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+<div class="player-info"><div class="player-track-no">Unit 1A · Listening · Christmas habits</div><div class="player-title">Jessica and Mike: Christmas then and now</div><div class="player-sub">Two friends compare their Christmas now with when they were kids.</div></div>
+<div class="player-time">0:00 / 0:00</div>
+<div class="player-progress"><div class="player-progress-bar"></div></div>
+<div class="player-controls"><button class="player-btn-sm" type="button" data-sk="-5">⏪ Back 5s</button><button class="player-btn-sm" type="button" data-sk="5">Forward 5s ⏩</button><button class="player-btn-sm" type="button" data-sp>Speed <span>1×</span></button></div>
+<div class="drive-fallback"><audio class="native" controls preload="auto"><source type="audio/mpeg" src="../audio/1a_extra_christmas_habits.mp3"></audio></div>
+<div class="player-note">Voiced with Google AI Studio · the people are invented.</div></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">1</span><div class="ex-instr">Listen and choose the best answer.<span class="ex-tip">Some answers are not said directly: think about what the speakers mean.</span></div></div><div class="row"><span class="n">1</span><b>What did Mike’s family use to do every Christmas Eve?</b><select class="" data-g="q" data-a="They would watch the same film together."><option value="">—</option><option>They would go for a long walk.</option><option>They would sing in a choir.</option><option>They would watch the same film together.</option></select><span class="fb"></span></div><div class="row"><span class="n">2</span><b>Why does Mike say Home Alone was hilarious only “the first ten times”?</b><select class="" data-g="q" data-a="He means it became less funny because they watched it every year."><option value="">—</option><option>He means he only saw it ten times.</option><option>He means it became less funny because they watched it every year.</option><option>He means the film is too long.</option></select><span class="fb"></span></div><div class="row"><span class="n">3</span><b>How are Jessica’s and Mike’s habits different now?</b><select class="" data-g="q" data-a="Mike reads a lot; Jessica hardly reads but listens to music all the time."><option value="">—</option><option>Both hardly ever read.</option><option>Jessica reads crime novels; Mike listens to music.</option><option>Mike reads a lot; Jessica hardly reads but listens to music all the time.</option></select><span class="fb"></span></div><div class="row"><span class="n">4</span><b>Why does Jessica love the old choir song, even though she likes commercial songs too?</b><select class="" data-g="q" data-a="It reminds her of her grandmother, so it’s a memory, not just music."><option value="">—</option><option>It reminds her of her grandmother, so it’s a memory, not just music.</option><option>It’s the catchiest song on the radio.</option><option>Mike told her to listen to it.</option></select><span class="fb"></span></div><div class="row"><span class="n">5</span><b>How does Mike disagree with Jessica about Christmas songs?</b><select class="" data-g="q" data-a="Politely: “I’m not that keen on… a bit over-the-top for my liking.”"><option value="">—</option><option>He doesn’t disagree.</option><option>Politely: “I’m not that keen on… a bit over-the-top for my liking.”</option><option>Rudely: “Christmas songs are stupid.”</option></select><span class="fb"></span></div><div class="row"><span class="n">6</span><b>Why is Mike “not allowed in the kitchen” at Christmas?</b><select class="" data-g="q" data-a="Last year his potatoes were a disaster."><option value="">—</option><option>He cooks every day and needs a rest.</option><option>His mum cooks twelve dishes.</option><option>Last year his potatoes were a disaster.</option></select><span class="fb"></span></div><div class="reveal-wrap"><div><button class="chk" type="button" data-k="q">Check answers</button><span class="score" id="s-q"></span></div><span class="save-note">Answers stay on this device</span></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">2</span><div class="ex-instr">Listen again and complete the sentences.<span class="ex-tip">No word list. Write what you hear.</span></div></div><div class="row"><span class="n">1</span>When I was a kid, we <input data-g="f" data-a="would" autocomplete="off"><span class="fb"></span> watch the same movie every Christmas Eve.</div><div class="row"><span class="n">2</span>Now I <input data-g="f" data-a="hardly" autocomplete="off"><span class="fb"></span> ever watch TV at Christmas.</div><div class="row"><span class="n">3</span>As a <input data-g="f" data-a="rule" autocomplete="off"><span class="fb"></span>, I tend to go for a long walk after lunch.</div><div class="row"><span class="n">4</span>It’s really <input data-g="f" data-a="gripping" autocomplete="off"><span class="fb"></span>. I finished it in two days.</div><div class="row"><span class="n">5</span>I don’t <input data-g="f" data-a="tend" autocomplete="off"><span class="fb"></span> to read much these days.</div><div class="row"><span class="n">6</span>Some of those songs are so <input data-g="f" data-a="catchy" autocomplete="off"><span class="fb"></span>.</div><div class="row"><span class="n">7</span>They’re a bit over-the-top for my <input data-g="f" data-a="liking" autocomplete="off"><span class="fb"></span>.</div><div class="row"><span class="n">8</span>My grandma <input data-g="f" data-a="used" autocomplete="off"><span class="fb"></span> to sing it while she was baking.</div><div class="row"><span class="n">9</span>The kids found it a bit <input data-g="f" data-a="disturbing" autocomplete="off"><span class="fb"></span>, to be honest.</div><div class="row"><span class="n">10</span>The result was <input data-g="f" data-a="dreadful" autocomplete="off"><span class="fb"></span>.</div><div class="reveal-wrap"><div><button class="chk" type="button" data-k="f">Check answers</button><span class="score" id="s-f"></span></div><span class="save-note">Answers stay on this device</span></div><details class="tr"><summary>📜 Transcript (open after you finish)</summary><p><b>Jessica:</b> So, Mike, what did you do on Christmas Day? Did you watch a film like you used to?<br><b>Mike:</b> Not this year. When I was a kid, we would watch the same movie every Christmas Eve. The whole family, on the sofa, every single year.<br><b>Jessica:</b> Which one?<br><b>Mike:</b> Home Alone. My dad knew every line. It was hilarious the first ten times. After that… not so much.<br><b>Jessica:</b> Ha! And now?<br><b>Mike:</b> Now I hardly ever watch TV at Christmas. As a rule, I tend to go for a long walk after lunch, and then I read. I got a new crime novel this year. It’s really gripping. I finished it in two days.<br><b>Jessica:</b> See, I’m the opposite. I don’t tend to read much these days. I just don’t have time. But I listen to music all the time.<br><b>Mike:</b> Christmas music?<br><b>Jessica:</b> Oh, yes. Every December. I know it’s commercial, but some of those songs are so catchy. I sing them in the car.<br><b>Mike:</b> Honestly? I’m not that keen on Christmas songs. They’re a bit over-the-top for my liking. The same five songs in every shop from November.<br><b>Jessica:</b> Okay, I guess that’s fair. But there’s one I really love, an old choir song. It’s really uplifting. My grandma used to sing it while she was baking.<br><b>Mike:</b> That’s different. That’s a memory, not a playlist.<br><b>Jessica:</b> Exactly. Did your family use to have any weird traditions?<br><b>Mike:</b> Weird? My uncle would always dress up as Santa, but he was really tall and very thin. The kids found it a bit disturbing, to be honest.<br><b>Jessica:</b> Ha! Poor uncle. My mum’s cooking was the tradition. She used to make twelve dishes. These days we tend to order food. It’s easier, but it’s not the same.<br><b>Mike:</b> Do you cook much yourself?<br><b>Jessica:</b> Now and then. Not as much as I’d like. What about you?<br><b>Mike:</b> Every day, actually. But at Christmas I’m not allowed in the kitchen. Last year I burned the potatoes. The result was dreadful.<br><b>Jessica:</b> So this year you watched, you read, you walked… and you didn’t cook.<br><b>Mike:</b> Exactly. Best Christmas ever.</p></details></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">3</span><div class="ex-instr">Think and talk.<span class="ex-tip">Answer out loud, then make a few notes if you like.</span></div></div><ol class="talk"><li>Mike says a song from his grandma is “a memory, not a playlist”. Is there a song, film or dish like that in your family? Tell the story.</li><li>Jessica’s family used to cook twelve dishes, and now they tend to order food. Is that a loss, or just life? Give two reasons.</li><li>Compare your Christmas now with Christmas ten years ago: three things you used to / would do, and three things you tend to do now.</li><li>Disagree politely with Jessica: “Christmas songs are the best part of December.” Use <i>I’m not that keen on…, a bit … for my liking, I suppose</i>.</li></ol><textarea class="notes" data-id="talk" placeholder="Notes for speaking (optional)"></textarea></article></div></div></main>
+<p class="foot-credit">Valentyna Hordiienko · Middle Learning Architect</p>
+<script>
+(function(){
+const KEY='outcomes-u1a-extra-listen-xmas-v2';const st=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}})();const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const n=x=>(x||'').toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+document.querySelectorAll('[data-a]').forEach((e,i)=>{const id='f'+i;if(st[id]!=null)e.value=st[id];e.addEventListener('input',()=>{st[id]=e.value;sv()});e.addEventListener('change',()=>{st[id]=e.value;sv()})});
+document.querySelectorAll('textarea[data-id]').forEach(t=>{const id=t.dataset.id;if(st[id])t.value=st[id];t.addEventListener('input',()=>{st[id]=t.value;sv()})});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const g=b.dataset.k;let ok=0,t=0;document.querySelectorAll('[data-g="'+g+'"]').forEach(e=>{t++;const a=e.dataset.a.split('|');const r=a.some(x=>n(x)===n(e.value));if(r)ok++;e.classList.remove('ok','no');e.classList.add(r?'ok':'no');const f=e.nextElementSibling;f.textContent=r?' ✓':' → '+a[0];f.classList.toggle('g',r)});document.getElementById('s-'+g).textContent=ok+' / '+t});
+const vb=document.getElementById('vocabToggleBtn'),vp=document.getElementById('vocabTogglePanel');if(vb)vb.onclick=()=>{const o=vb.getAttribute('aria-expanded')==='true';vb.setAttribute('aria-expanded',!o);vp.hidden=o};
+const fm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';const SP=[1,0.9,0.75,1.25];
+document.querySelectorAll('[data-pl]').forEach(p=>{const a=p.querySelector('audio'),btn=p.querySelector('.play-btn'),bar=p.querySelector('.player-progress-bar'),trk=p.querySelector('.player-progress'),tm=p.querySelector('.player-time');let si=0;
+btn.onclick=()=>{if(a.paused){document.querySelectorAll('audio').forEach(x=>{if(x!==a)x.pause()});a.play().catch(()=>{})}else a.pause()};
+a.addEventListener('play',()=>btn.classList.add('playing'));a.addEventListener('pause',()=>btn.classList.remove('playing'));a.addEventListener('ended',()=>btn.classList.remove('playing'));
+const up=()=>{if(a.duration){bar.style.width=(a.currentTime/a.duration*100)+'%';tm.textContent=fm(a.currentTime)+' / '+fm(a.duration)}};a.addEventListener('timeupdate',up);a.addEventListener('loadedmetadata',up);
+trk.onclick=e=>{const r=trk.getBoundingClientRect();if(a.duration)a.currentTime=(e.clientX-r.left)/r.width*a.duration};
+p.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{a.currentTime=Math.max(0,Math.min(a.duration||0,a.currentTime+ +b.dataset.sk))});
+const sp=p.querySelector('[data-sp]');sp.onclick=()=>{si=(si+1)%SP.length;a.playbackRate=SP[si];sp.querySelector('span').textContent=SP[si]+'×'}});
+const D={};let V=[],i=0,on=false,cur=[];const ld=()=>{try{V=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang))}catch(e){}};try{ld();speechSynthesis.onvoiceschanged=ld}catch(e){}
+function nx(){if(!on||i>=cur.length){on=false;i=0;return}const u=new SpeechSynthesisUtterance(cur[i][1]);const v=V[i%2?Math.min(1,V.length-1):0];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=0.95;u.onend=()=>{i++;setTimeout(nx,350)};speechSynthesis.speak(u)}
+document.querySelectorAll('[data-tts]').forEach(b=>b.onclick=()=>{if(!('speechSynthesis' in window))return;ld();speechSynthesis.cancel();cur=D[b.dataset.tts]||[];i=0;on=true;nx()});
+document.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>{on=false;speechSynthesis.cancel();i=0});
+})();
+</script></body></html>
