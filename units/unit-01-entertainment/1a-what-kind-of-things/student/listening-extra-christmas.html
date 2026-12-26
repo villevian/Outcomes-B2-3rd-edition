@@ -350,9 +350,5 @@ const up=()=>{if(a.duration){bar.style.width=(a.currentTime/a.duration*100)+'%';
 trk.onclick=e=>{const r=trk.getBoundingClientRect();if(a.duration)a.currentTime=(e.clientX-r.left)/r.width*a.duration};
 p.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{a.currentTime=Math.max(0,Math.min(a.duration||0,a.currentTime+ +b.dataset.sk))});
 const sp=p.querySelector('[data-sp]');sp.onclick=()=>{si=(si+1)%SP.length;a.playbackRate=SP[si];sp.querySelector('span').textContent=SP[si]+'×'}});
-const D={};let V=[],i=0,on=false,cur=[];const ld=()=>{try{V=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang))}catch(e){}};try{ld();speechSynthesis.onvoiceschanged=ld}catch(e){}
-function nx(){if(!on||i>=cur.length){on=false;i=0;return}const u=new SpeechSynthesisUtterance(cur[i][1]);const v=V[i%2?Math.min(1,V.length-1):0];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=0.95;u.onend=()=>{i++;setTimeout(nx,350)};speechSynthesis.speak(u)}
-document.querySelectorAll('[data-tts]').forEach(b=>b.onclick=()=>{if(!('speechSynthesis' in window))return;ld();speechSynthesis.cancel();cur=D[b.dataset.tts]||[];i=0;on=true;nx()});
-document.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>{on=false;speechSynthesis.cancel();i=0});
 })();
 </script></body></html>
