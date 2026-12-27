@@ -454,23 +454,21 @@ body.layout-horizontal .leadin-q-input{min-height:40px}
           <li><strong>not as much as I'd like</strong> — a little, want more</li>
           <li><strong>all the time</strong> — very often</li>
           <li><strong>tend not to</strong> — usually don't</li>
-          <li><strong>hardly ever</strong> — almost never</li>
+          <li><strong>not as a rule</strong> — not normally</li>
         </ul>
       </div>
     </div>
     <div class="warmup-col" style="margin-bottom:18px">
       <h4>Verbs you might hear — tick them off as they come up</h4>
       <div class="verb-chips">
-        <span class="verb-chip" data-v="read">read</span>
-        <span class="verb-chip" data-v="watch">watch</span>
-        <span class="verb-chip" data-v="go">go out</span>
-        <span class="verb-chip" data-v="cook">cook</span>
-        <span class="verb-chip" data-v="travel">travel</span>
-        <span class="verb-chip" data-v="listen">listen</span>
-        <span class="verb-chip" data-v="play">play</span>
-        <span class="verb-chip" data-v="cinema">go to the cinema</span>
-        <span class="verb-chip" data-v="sport">play sport</span>
+        <span class="verb-chip" data-v="listen">listen to music</span>
+        <span class="verb-chip" data-v="theatre">go to the theatre</span>
+        <span class="verb-chip" data-v="swim">go swimming</span>
         <span class="verb-chip" data-v="tv">watch TV</span>
+        <span class="verb-chip" data-v="exercise">exercise</span>
+        <span class="verb-chip" data-v="cinema">go to the cinema</span>
+        <span class="verb-chip" data-v="go">go out</span>
+        <span class="verb-chip" data-v="play">play computer games</span>
       </div>
     </div>
     <div class="strategy">
@@ -486,25 +484,13 @@ body.layout-horizontal .leadin-q-input{min-height:40px}
 
   <!-- AUDIO PLAYER -->
   <div class="player">
-    <button class="play-btn" id="playBtn" aria-label="Play audio">
-      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-    </button>
+    
     <div class="player-info">
       <div class="player-track-no">Track 1.1 · Unit 1A · Exercise 1</div>
       <div class="player-title">Do you … much?</div>
       <div class="player-sub">Eight short answers. Your task: write the question each person was asked.</div>
     </div>
-    <div class="player-time" id="playerTime">0:00</div>
-    <div class="player-progress" id="progressTrack">
-      <div class="player-progress-bar" id="progressBar"></div>
-    </div>
-    <div class="player-controls">
-      <button class="player-btn-sm" id="back5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg> Back 5s</button>
-      <button class="player-btn-sm" id="fwd5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg> Forward 5s</button>
-      <button class="player-btn-sm" id="speedBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Speed <span id="speedLabel">1×</span></button>
-    </div>
-    <!-- Fallback Google Drive embed (works out of the box; replace with hosted mp3 for custom player) -->
+    <!-- Native audio player: seek line + pause -->
     <div class="drive-fallback">
       <audio controls preload="metadata" style="width:100%" src="../audio/1a_ex01_listening.mp3">Your browser doesn't support audio. <a href="../audio/1a_ex01_listening.mp3">Download MP3</a></audio>
     </div>
@@ -536,14 +522,14 @@ body.layout-horizontal .leadin-q-input{min-height:40px}
     <div class="answers" id="answersPanel">
       <div class="answers-head">Possible questions — compare with yours</div>
       <ol class="answers-list">
-        <li><strong>Do you go to the cinema much?</strong> <em>key answer phrase: "a few times a month"</em></li>
-        <li><strong>Do you watch TV much?</strong> <em>key answer phrase: "mostly on weekends"</em></li>
-        <li><strong>Do you read much?</strong> <em>key answer phrase: "not as much as I'd like"</em></li>
-        <li><strong>Do you listen to music much?</strong> <em>key answer phrase: "all the time, when I'm working"</em></li>
-        <li><strong>Do you go out much?</strong> <em>key answer phrase: "tend not to during the week"</em></li>
-        <li><strong>Do you play sport much?</strong> <em>key answer phrase: "not really, just at the weekend"</em></li>
-        <li><strong>Do you travel much?</strong> <em>key answer phrase: "used to, but hardly ever now"</em></li>
-        <li><strong>Do you cook much?</strong> <em>key answer phrase: "every day, actually"</em></li>
+        <li><strong>Do you listen to music much?</strong> <em>key phrase: "Yeah, all the time. My headphones are glued to my ears!"</em></li>
+        <li><strong>Do you go to the theatre much?</strong> <em>key phrase: "Not as much as I'd like to … especially musicals … the seats are expensive"</em></li>
+        <li><strong>Do you go swimming much?</strong> <em>key phrase: "Very rarely, to be honest. Maybe in summer if it's hot"</em></li>
+        <li><strong>Do you watch TV much?</strong> <em>key phrase: "It's often on in the background, but most of it's rubbish"</em></li>
+        <li><strong>Do you exercise much?</strong> <em>key phrase: "I usually play football on Wednesdays and go running now and then"</em></li>
+        <li><strong>Do you go to the cinema much?</strong> <em>key phrase: "No, not as a rule. I tend to watch films on demand"</em></li>
+        <li><strong>Do you go out much?</strong> <em>key phrase: "Yeah, at weekends. I don't tend to during the week"</em></li>
+        <li><strong>Do you play computer games much?</strong> <em>(or play games online / go online) key phrase: "Not as much as I used to. Was addicted to an online game for a while"</em></li>
       </ol>
     </div>
 
@@ -579,7 +565,7 @@ body.layout-horizontal .leadin-q-input{min-height:40px}
   const DIRECT_MP3_URL = ''; // e.g. 'https://your-cdn.com/u1a_ex1.mp3'
 
   // ======= BUILD QUESTION ROWS =======
-  const hints = ['ci...', 'wa...', 're...', 'li...', 'go...', 'pl...', 'tr...', 'co...'];
+  const hints = ['li...', 'go to the th...', 'go sw...', 'wa...', 'ex...', 'go to the ci...', 'go o...', 'pl... comp...'];
   const grid = document.getElementById('qGrid');
   for(let i=1; i<=8; i++){
     const row = document.createElement('div');
@@ -672,56 +658,7 @@ body.layout-horizontal .leadin-q-input{min-height:40px}
     if(open) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
 
-  // AUDIO PLAYER
-  const playBtn=document.getElementById('playBtn');
-  const bar=document.getElementById('progressBar');
-  const time=document.getElementById('playerTime');
-  const track=document.getElementById('progressTrack');
-  const back5=document.getElementById('back5');
-  const fwd5=document.getElementById('fwd5');
-  const speedBtn=document.getElementById('speedBtn');
-  const speedLabel=document.getElementById('speedLabel');
-  const driveFallback=document.querySelector('.drive-fallback');
-  const speeds=[1, 0.75, 1.25];
-  let speedIdx=0;
-  let audio=null, playing=false, dur=0;
-  function fmt(s){if(!isFinite(s))return '0:00';const m=Math.floor(s/60), r=Math.floor(s%60); return m+':'+String(r).padStart(2,'0')}
-
-  if(DIRECT_MP3_URL){
-    // Hide Google Drive iframe, use native audio
-    if(driveFallback) driveFallback.style.display='none';
-    audio=new Audio(DIRECT_MP3_URL);
-    audio.preload='metadata';
-    audio.addEventListener('loadedmetadata',()=>{dur=audio.duration;time.textContent='0:00'});
-    audio.addEventListener('timeupdate',()=>{
-      if(!dur) return;
-      bar.style.width=(audio.currentTime/dur*100)+'%';
-      time.textContent=fmt(audio.currentTime);
-    });
-    audio.addEventListener('ended',()=>{playing=false;playBtn.classList.remove('playing')});
-    playBtn.addEventListener('click',()=>{
-      playing=!playing;
-      playBtn.classList.toggle('playing',playing);
-      if(playing) audio.play(); else audio.pause();
-    });
-    track.addEventListener('click',e=>{
-      if(!dur) return;
-      const r=track.getBoundingClientRect();
-      audio.currentTime=(e.clientX-r.left)/r.width*dur;
-    });
-    back5.addEventListener('click',()=>{if(audio) audio.currentTime=Math.max(0,audio.currentTime-5)});
-    fwd5.addEventListener('click',()=>{if(audio) audio.currentTime=Math.min(dur||0,audio.currentTime+5)});
-    speedBtn.addEventListener('click',()=>{
-      speedIdx=(speedIdx+1)%speeds.length;
-      speedLabel.textContent=speeds[speedIdx]+'×';
-      if(audio) audio.playbackRate=speeds[speedIdx];
-    });
-  } else {
-    // No direct URL — custom player is decorative; students use Google Drive iframe
-    playBtn.addEventListener('click',()=>{
-      alert('Use the Google Drive player below for official audio. To enable this custom player, host the mp3 directly and set DIRECT_MP3_URL in the script.');
-    });
-  }
+  // Audio: native <audio controls> in the page (seek line + pause)
 })();
 </script>
 <script>

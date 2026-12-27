@@ -464,19 +464,14 @@ body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(
       </div>
     </div>
 
-    <div class="player">
-      <button class="play-btn" aria-label="Play pronunciation audio" onclick="alert('Use the Google Drive player below. Direct MP3 player activates when DIRECT_MP3_URL is set.')">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <div class="player-info">
-        <div class="player-title">Pronunciation · Exercise 6</div>
-        <div class="player-sub">10 adjectives, first alone, then with a collocating noun.</div>
-      </div>
-      <div class="drive-fallback">
-        <iframe src="https://drive.google.com/file/d/1GXVcpQICBIZbBo0aAjAKq3-IeY0QsoXd/preview" allow="autoplay" title="Vocabulary pronunciation audio"></iframe>
-      </div>
-      <div class="player-note">⚠ Audio file placeholder — replace Drive file ID when the real pronunciation track is uploaded.</div>
+    <div class="player-plain" style="background:#f7f9fd;border:1px solid #e3e8f4;border-radius:12px;padding:12px 14px">
+      <div style="font-weight:700">Pronunciation · Exercise 6</div>
+      <div style="font-size:13.5px;color:#5b6b8c;margin-bottom:8px">10 adjectives, first alone, then in a short phrase.</div>
+      <audio id="pronAudio" controls preload="metadata" style="width:100%;display:none" src="../audio/1a_ex06_pronunciation.mp3"></audio>
+      <div id="pronNote" style="display:none;font-size:14px">🎧 The recording is being made in Google AI Studio. Until it is here, your teacher says each word in class and you repeat.</div>
     </div>
+    <script>(function(){var a=document.getElementById('pronAudio'),n=document.getElementById('pronNote');fetch(a.getAttribute('src'),{method:'HEAD'}).then(function(r){if(r.ok)a.style.display='block';else n.style.display='block'}).catch(function(){n.style.display='block'})})();</script>
+
 
     <div style="margin-top:14px;font-size:13.5px;color:var(--ink);font-weight:600">Mark the ones you find hard to say:</div>
     <div class="hard-chips" id="hardChips">
