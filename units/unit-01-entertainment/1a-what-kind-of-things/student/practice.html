@@ -368,6 +368,29 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 20px}
     <p class="leadin-intro">Now have a <strong>real conversation</strong> with a classmate about what you're into. Use the guide below. When you disagree, soften it like a real English speaker. Swap roles after.</p>
   </div>
 
+  <!-- USE TODAY: tick-off -->
+  <div id="useToday" style="background:#fff1f6;border:2px solid #d6336c;border-radius:14px;padding:14px 18px;margin:0 0 18px">
+    <div style="font-weight:700;color:#a61e4d;font-size:17px">🎯 Use today · tick a phrase the moment you say it</div>
+    <div style="font-size:14px;color:#7a1f44;margin:2px 0 8px">Goal: at least <b>6 of 10</b> in your conversation. Can’t find the phrase? Your teacher will ask: “Can you say that with a phrase from the box?”</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px">
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" data-ut="0" style="margin-top:4px;width:18px;height:18px"> <span>tend to / tend not to</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" data-ut="1" style="margin-top:4px;width:18px;height:18px"> <span>used to</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" data-ut="2" style="margin-top:4px;width:18px;height:18px"> <span>would / ’d (repeated past actions)</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" data-ut="3" style="margin-top:4px;width:18px;height:18px"> <span>all the time</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" data-ut="4" style="margin-top:4px;width:18px;height:18px"> <span>(every) now and then</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" data-ut="5" style="margin-top:4px;width:18px;height:18px"> <span>hardly ever</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" data-ut="6" style="margin-top:4px;width:18px;height:18px"> <span>not as a rule</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" data-ut="7" style="margin-top:4px;width:18px;height:18px"> <span>I’m not that keen on…</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" data-ut="8" style="margin-top:4px;width:18px;height:18px"> <span>a bit … for my liking / not really my kind of thing</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer"><input type="checkbox" data-ut="9" style="margin-top:4px;width:18px;height:18px"> <span>an extreme adjective: gripping · catchy · hilarious · over-the-top · dreadful</span></label>
+    </div>
+    <div style="margin-top:10px;font-weight:700;color:#a61e4d">Used: <span id="utCount">0</span> / 10 <button type="button" id="utReset" style="margin-left:10px;font-size:13px;border:1px solid #d6336c;background:#fff;color:#a61e4d;border-radius:8px;padding:2px 10px;cursor:pointer">Clear ticks</button></div>
+  </div>
+  <script>(function(){var K='outcomes-u1a-use-today',b=document.querySelectorAll('[data-ut]'),c=document.getElementById('utCount'),s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function upd(){var n=0;b.forEach(function(x){if(x.checked)n++});c.textContent=n;c.style.color=n>=6?'#2e9b5a':'#a61e4d'}
+  b.forEach(function(x){x.checked=!!s[x.dataset.ut];x.addEventListener('change',function(){s[x.dataset.ut]=x.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}upd()})});
+  document.getElementById('utReset').onclick=function(){s={};b.forEach(function(x){x.checked=false});try{localStorage.removeItem(K)}catch(e){}upd()};upd()})();</script>
+
   <!-- CONVERSATION GUIDE -->
   <div class="guide">
     <div class="guide-head">Exercise 13 · Conversation guide</div>
