@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2A · Grammar (Student) — Relative clauses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* CRUMB */
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+
+/* LESSON HEAD */
+.lesson-head{max-width:1400px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+/* MAIN */
+main{max-width:1400px;margin:0 auto;padding:48px 40px 20px}
+.work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+.work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+@media (max-width:1100px){
+  .work-area{display:block}
+  .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+/* SECTION HEAD */
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:28px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:14px}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{display:block;font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:8px}
+.leadin-q-text strong{color:var(--leadin-accent)}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:45px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* GRAMMAR BOX */
+.grammar-box{background:linear-gradient(180deg,#e6f0ea 0%,#daeae0 100%);border:1px solid #c1d8c8;padding:18px 20px;margin-bottom:20px;position:relative}
+.grammar-box::before{content:'';position:absolute;top:0;left:0;bottom:0;width:4px;background:#5a8a71}
+.grammar-label{font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#2e5a40;margin-bottom:6px}
+.grammar-title{font-size:22px;font-weight:800;color:#2e5a40;letter-spacing:-0.015em;margin-bottom:12px}
+.grammar-intro{font-size:14px;line-height:1.6;color:var(--ink);margin-bottom:14px}
+.grammar-intro em{font-style:italic;color:#2e5a40;font-weight:600}
+.grammar-examples{list-style:none;counter-reset:ge}
+.grammar-examples li{counter-increment:ge;padding:8px 0 8px 32px;position:relative;font-size:14px;line-height:1.55;color:var(--ink);border-bottom:1px dashed rgba(90,138,113,0.3)}
+.grammar-examples li:last-child{border-bottom:none}
+.grammar-examples li::before{content:counter(ge,lower-alpha);position:absolute;left:4px;top:8px;font-weight:700;color:#5a8a71;font-size:13px}
+.grammar-examples li strong{font-weight:700;color:#2e5a40;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+
+/* EXERCISE CARD */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:16px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+
+/* FIND LIST */
+.find-list{list-style:none;display:grid;gap:10px}
+.find-item{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:#fafaf7;border:1px solid transparent;transition:all .15s}
+.find-item:hover{background:white;border-color:var(--line)}
+.find-item-num{font-weight:700;color:var(--muted);font-size:14px;text-align:center}
+.find-item-text{font-size:14px;line-height:1.5;color:var(--ink)}
+.find-item-input{border:1px solid var(--line);background:white;font-family:inherit;font-size:13.5px;color:var(--ink);padding:6px 10px;width:100%;margin-top:6px;border-radius:2px}
+.find-item-input:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.find-item-done{width:26px;height:26px;border:2px solid var(--line);border-radius:50%;cursor:pointer;background:white;display:flex;align-items:center;justify-content:center;color:transparent;transition:all .15s}
+.find-item-done:hover{border-color:var(--yellow-dark)}
+.find-item.done .find-item-done{background:var(--success);border-color:var(--success);color:white}
+
+/* GAP-FILL */
+.gap-list{list-style:none;counter-reset:gl;display:grid;gap:8px}
+.gap-list li{counter-increment:gl;padding:12px 14px 12px 42px;position:relative;background:#fafaf7;border:1px solid transparent;font-size:14.5px;line-height:1.6;color:var(--ink);transition:all .15s}
+.gap-list li::before{content:counter(gl);position:absolute;left:14px;top:12px;font-weight:700;color:var(--muted)}
+.gap-list li:hover{background:white;border-color:var(--line)}
+.gap-list li:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.gap-input{display:inline-block;border:none;border-bottom:2px solid var(--yellow-dark);background:transparent;font-family:inherit;font-size:14.5px;color:var(--ink);padding:0 6px 1px;width:120px;max-width:100%;text-align:center;font-weight:600}
+.gap-input:focus{outline:none;background:var(--yellow-soft)}
+.gap-input.filled{background:#eef9f0;border-bottom-color:var(--success)}
+
+/* REFLECTION */
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.topic-chip{background:white;border:1px solid var(--line);padding:6px 14px;font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);border-radius:999px;cursor:pointer;transition:all .15s}
+.topic-chip:hover{border-color:var(--ink);color:var(--ink)}
+.topic-chip.active{background:var(--ink);color:white;border-color:var(--ink)}
+.reflect-pad{width:100%;min-height:110px;padding:14px 16px;border:1px solid var(--line);background:#fafaf7;font-family:inherit;font-size:14.5px;color:var(--ink);resize:vertical;line-height:1.6}
+.reflect-pad:focus{outline:none;background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.reflect-pad::placeholder{color:#b8b8b8;font-style:italic;font-size:13.5px}
+
+/* REVEAL */
+.reveal-wrap{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+.answers{margin-top:16px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:16px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:4px 0 4px 26px;font-size:14px;line-height:1.55;color:var(--ink);position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:4px;font-weight:700;color:var(--yellow-dark);min-width:20px}
+.answers-list li strong{color:var(--yellow-dark);font-weight:700}
+
+/* NAV FOOT */
+.nav-foot{max-width:1400px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+.btn-soon,.btn-soon:hover{cursor:default;color:var(--muted);border:1px dashed #cfcfcf}
+
+/* VOCABULARY TOGGLE */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{width:100%;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:14px 18px;font-family:inherit;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .15s;text-align:left}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#fffbe8}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{background:#fffbe8;border:1px solid #f0d47a;border-top:none;padding:20px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.vocab-toggle-panel[hidden]{display:none}
+.vt-group-head{font-size:10.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f0d47a}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  main{padding:32px 20px 20px}
+  .exercise-card{padding:20px 18px}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+@media (max-width:700px){
+  .vocab-toggle-wrap{padding:16px 20px 0}
+  .vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}
+  .vt-label{flex-shrink:1}.vt-count{display:none}.vt-arrow{margin-left:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="crumb" aria-label="Breadcrumb">
+  <div class="crumb-left">
+    <a href="../../../../course-book.html">Unit 2 · Sightseeing</a>
+    <span class="crumb-sep">›</span>
+    <span>2A</span>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Grammar</span>
+  </div>
+</nav>
+
+<header class="lesson-head">
+  <div>
+    <div class="lesson-tag">
+      <span class="lesson-tag-num">2A</span>
+      <span class="lesson-tag-section">Section 3 · Grammar</span>
+    </div>
+    <h1 class="lesson-title">Relative clauses — how we add details about people and places</h1>
+  </div>
+  <aside class="lesson-outcomes">
+    <div class="lesson-outcomes-label">In this lesson, you:</div>
+    <ul>
+      <li>describe buildings and areas</li>
+      <li>understand a tour of a city</li>
+      <li class="active">add details with relative clauses</li>
+      <li>agree without repeating the same word</li>
+    </ul>
+  </aside>
+</header>
+
+<section class="vocab-toggle-wrap">
+  <button class="vocab-toggle-btn" id="vocabToggleBtn" type="button" aria-expanded="false" aria-controls="vocabTogglePanel">
+    <span class="vt-icon">📖</span>
+    <span class="vt-label">Key vocabulary for this lesson</span>
+    <span class="vt-count">9 words for places + 6 verbs + synonyms</span>
+    <span class="vt-arrow">▾</span>
+  </button>
+  <div class="vocab-toggle-panel" id="vocabTogglePanel" hidden>
+    <div>
+      <div class="vt-group-head">Buildings &amp; areas</div>
+      <div class="vt-list">
+        <div class="vt-item"><span class="vt-word">residential</span> <span class="vt-ipa">/ˌrezɪˈdenʃl/</span> <span class="vt-gloss">full of family homes</span></div>
+        <div class="vt-item"><span class="vt-word">hideous</span> <span class="vt-ipa">/ˈhɪdiəs/</span> <span class="vt-gloss">extremely ugly</span></div>
+        <div class="vt-item"><span class="vt-word">high-rise</span> <span class="vt-ipa">/ˈhaɪ raɪz/</span> <span class="vt-gloss">very tall, with many floors</span></div>
+        <div class="vt-item"><span class="vt-word">wealthy</span> <span class="vt-ipa">/ˈwelθi/</span> <span class="vt-gloss">rich</span></div>
+        <div class="vt-item"><span class="vt-word">historic</span> <span class="vt-ipa">/hɪˈstɒrɪk/</span> <span class="vt-gloss">important in history</span></div>
+        <div class="vt-item"><span class="vt-word">rough</span> <span class="vt-ipa">/rʌf/</span> <span class="vt-gloss">poor and possibly unsafe</span></div>
+        <div class="vt-item"><span class="vt-word">stunning</span> <span class="vt-ipa">/ˈstʌnɪŋ/</span> <span class="vt-gloss">extremely beautiful</span></div>
+        <div class="vt-item"><span class="vt-word">trendy</span> <span class="vt-ipa">/ˈtrendi/</span> <span class="vt-gloss">fashionable and popular</span></div>
+        <div class="vt-item"><span class="vt-word">monument</span> <span class="vt-ipa">/ˈmɒnjumənt/</span> <span class="vt-gloss">built to remember a person or event</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="vt-group-head">Changing places</div>
+      <div class="vt-list">
+        <div class="vt-item"><span class="vt-word">base</span> <span class="vt-gloss">have your main office somewhere</span></div>
+        <div class="vt-item"><span class="vt-word">date back to</span> <span class="vt-gloss">exist since</span></div>
+        <div class="vt-item"><span class="vt-word">do up</span> <span class="vt-gloss">repair and improve</span></div>
+        <div class="vt-item"><span class="vt-word">keep an eye on</span> <span class="vt-gloss">watch carefully</span></div>
+        <div class="vt-item"><span class="vt-word">knock down</span> <span class="vt-gloss">destroy a building</span></div>
+        <div class="vt-item"><span class="vt-word">open up</span> <span class="vt-gloss">start business (shops, cafés)</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="vt-group-head">Synonyms for agreeing</div>
+      <div class="vt-list">
+        <div class="vt-item"><span class="vt-word">lovely → gorgeous</span></div>
+        <div class="vt-item"><span class="vt-word">ugly → hideous</span></div>
+        <div class="vt-item"><span class="vt-word">rich → wealthy</span></div>
+        <div class="vt-item"><span class="vt-word">amazing → stunning</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="section-head">
+    <span class="section-kind">Grammar</span>
+    <span class="section-sub">Relative clauses · who, which, where, whose</span>
+  </div>
+
+  <div class="work-area">
+  <div class="work-area-left">
+
+    <div class="leadin">
+      <div class="leadin-head">
+        <span class="leadin-badge">Lead-in</span>
+        <span class="leadin-title">Before we look at the rules</span>
+        <span class="leadin-meta">2 min</span>
+      </div>
+      <p class="leadin-intro">Imagine you're walking through your town with a visitor. Finish the sentences.</p>
+      <div class="leadin-q">
+        <label class="leadin-q-text" for="lead1">This is the place <strong>where</strong>…</label>
+        <textarea class="leadin-q-input" id="lead1" data-save placeholder="I had my first job…"></textarea>
+      </div>
+      <div class="leadin-q">
+        <label class="leadin-q-text" for="lead2">I know someone <strong>who</strong>…</label>
+        <textarea class="leadin-q-input" id="lead2" data-save placeholder="lives in that tall building…"></textarea>
+      </div>
+    </div>
+
+    <div class="grammar-box">
+      <div class="grammar-label">🟢 Grammar box</div>
+      <div class="grammar-title">Relative clauses</div>
+      <p class="grammar-intro">A relative clause gives information about a person, place or thing. Sometimes we <em>need</em> it to know which one the speaker means. Sometimes it's just an <em>extra detail</em>.</p>
+      <ol class="grammar-examples">
+        <li>The Old Market, <strong>which dates back to the 1890s</strong>, is by the river.</li>
+        <li>That's Clara Whitcomb, <strong>who designed the city's first park</strong>.</li>
+        <li>We're coming to the street <strong>where I grew up</strong>.</li>
+        <li>The café <strong>I told you about</strong> is on the left.</li>
+        <li>That's the man <strong>whose family built this bridge</strong>.</li>
+      </ol>
+    </div>
+
+  </div>
+  <div class="work-area-right">
+
+    <article class="exercise-card" id="s1">
+      <div class="ex-head">
+        <span class="ex-num">1</span>
+        <div class="ex-instr">Look at the examples in the Grammar box. Find:
+          <span class="ex-tip">Write your answer, then mark the row done.</span>
+        </div>
+      </div>
+      <ul class="find-list">
+        <li class="find-item"><span class="find-item-num">1</span><div><label class="find-item-text" for="f1">two sentences where the clause is only an <strong>extra detail</strong>. What punctuation do they have?</label><input type="text" class="find-item-input" id="f1" data-save placeholder="sentences…"></div></li>
+        <li class="find-item"><span class="find-item-num">2</span><div><label class="find-item-text" for="f2">three sentences where the clause tells us <strong>which</strong> person, place or thing</label><input type="text" class="find-item-input" id="f2" data-save placeholder="sentences…"></div></li>
+        <li class="find-item"><span class="find-item-num">3</span><div><label class="find-item-text" for="f3">a sentence with <strong>no relative pronoun</strong>. Which words could you add?</label><input type="text" class="find-item-input" id="f3" data-save placeholder="sentence… I could add…"></div></li>
+        <li class="find-item"><span class="find-item-num">4</span><div><label class="find-item-text" for="f4">the words we use for a <strong>place</strong> and for <strong>possession</strong></label><input type="text" class="find-item-input" id="f4" data-save placeholder="place = … · possession = …"></div></li>
+      </ul>
+      <div class="reveal-wrap">
+        <button class="reveal-btn" data-target="ans1" type="button"></button>
+        <span class="save-note"><span class="ok">✓ Saved</span></span>
+      </div>
+      <div class="answers" id="ans1">
+        <div class="answers-head">Answers</div>
+        <ol class="answers-list">
+          <li>Sentences <strong>a</strong> and <strong>b</strong>. They use <strong>commas</strong>. We can't use <em>that</em> in these clauses.</li>
+          <li>Sentences <strong>c</strong>, <strong>d</strong> and <strong>e</strong>. They have no commas.</li>
+          <li>Sentence <strong>d</strong>. You could add <strong>which</strong> or <strong>that</strong>: the café (which / that) I told you about.</li>
+          <li>place = <strong>where</strong> · possession = <strong>whose</strong></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="exercise-card" id="s2">
+      <div class="ex-head">
+        <span class="ex-num">2</span>
+        <div class="ex-instr">Complete the sentences with <strong>who, which, where</strong> or <strong>whose</strong>.
+          <span class="ex-tip">You will need some words more than once. Tap a gap to type.</span>
+        </div>
+      </div>
+      <ol class="gap-list">
+        <li>This is Park Street, <input type="text" class="gap-input" id="g1" data-save aria-label="Gap 1" placeholder="___"> my grandparents met.</li>
+        <li>The woman <input type="text" class="gap-input" id="g2" data-save aria-label="Gap 2" placeholder="___"> runs this café used to be a lawyer.</li>
+        <li>The theatre, <input type="text" class="gap-input" id="g3" data-save aria-label="Gap 3" placeholder="___"> was built in 1902, is being done up.</li>
+        <li>That's the sculptor <input type="text" class="gap-input" id="g4" data-save aria-label="Gap 4" placeholder="___"> work is all over the city.</li>
+        <li>The office tower, <input type="text" class="gap-input" id="g5" data-save aria-label="Gap 5" placeholder="___"> nobody likes, is coming down next year.</li>
+        <li>Is there anywhere near here <input type="text" class="gap-input" id="g6" data-save aria-label="Gap 6" placeholder="___"> we can sit in the shade?</li>
+      </ol>
+      <div class="reveal-wrap">
+        <button class="reveal-btn" data-target="ans2" type="button"></button>
+        <span class="save-note"><span class="ok">✓ Saved</span></span>
+      </div>
+      <div class="answers" id="ans2">
+        <div class="answers-head">Answers</div>
+        <ol class="answers-list">
+          <li>…Park Street, <strong>where</strong> my grandparents met.</li>
+          <li>The woman <strong>who</strong> runs this café… (<em>that</em> is also correct)</li>
+          <li>The theatre, <strong>which</strong> was built in 1902…</li>
+          <li>…the sculptor <strong>whose</strong> work is all over the city.</li>
+          <li>The office tower, <strong>which</strong> nobody likes…</li>
+          <li>…anywhere near here <strong>where</strong> we can sit…</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="exercise-card" id="s3">
+      <div class="ex-head">
+        <span class="ex-num">3</span>
+        <div class="ex-instr">Join each pair of sentences with a <strong>relative clause</strong>.
+          <span class="ex-tip">Think about commas. Do we need the information, or is it extra?</span>
+        </div>
+      </div>
+      <ul class="find-list">
+        <li class="find-item"><span class="find-item-num">1</span><div><label class="find-item-text" for="j1">We're passing City Hall. My sister got married there.</label><input type="text" class="find-item-input" id="j1" data-save placeholder="We're passing…"></div></li>
+        <li class="find-item"><span class="find-item-num">2</span><div><label class="find-item-text" for="j2">On the right is the Grand Hotel. It was once a hospital.</label><input type="text" class="find-item-input" id="j2" data-save placeholder="On the right…"></div></li>
+        <li class="find-item"><span class="find-item-num">3</span><div><label class="find-item-text" for="j3">That's Mr. Daniels. His family owns half the street.</label><input type="text" class="find-item-input" id="j3" data-save placeholder="That's…"></div></li>
+        <li class="find-item"><span class="find-item-num">4</span><div><label class="find-item-text" for="j4">This is the bakery. I told you about it.</label><input type="text" class="find-item-input" id="j4" data-save placeholder="This is…"></div></li>
+      </ul>
+      <div class="reveal-wrap">
+        <button class="reveal-btn" data-target="ans3" type="button"></button>
+        <span class="save-note"><span class="ok">✓ Saved</span></span>
+      </div>
+      <div class="answers" id="ans3">
+        <div class="answers-head">Answers</div>
+        <ol class="answers-list">
+          <li>We're passing City Hall, <strong>where my sister got married</strong>.</li>
+          <li>On the right is the Grand Hotel, <strong>which was once a hospital</strong>.</li>
+          <li>That's Mr. Daniels, <strong>whose family owns half the street</strong>.</li>
+          <li>This is the bakery <strong>(which / that) I told you about</strong>.</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="exercise-card" id="s4">
+      <div class="ex-head">
+        <span class="ex-num">4</span>
+        <div class="ex-instr">Write about <strong>places in your town</strong>. Use a relative clause in every sentence.
+          <span class="ex-tip">Choose three topics and write one or two sentences about each. Bring them to your lesson.</span>
+        </div>
+      </div>
+      <div class="topic-chips">
+        <button class="topic-chip" data-topic="building" type="button">an old building</button>
+        <button class="topic-chip" data-topic="cafe" type="button">a favourite café</button>
+        <button class="topic-chip" data-topic="person" type="button">a local person</button>
+        <button class="topic-chip" data-topic="street" type="button">a street</button>
+        <button class="topic-chip" data-topic="avoid" type="button">a place to avoid</button>
+      </div>
+      <textarea class="reflect-pad" id="reflect" data-save aria-label="My sentences" placeholder="Choose a topic above, then write freely."></textarea>
+      <div class="reveal-wrap">
+        <span class="save-note"><span class="ok">✓ Saved</span></span>
+        <span style="font-size:12px;color:var(--muted)">Your teacher will ask you for more details about each place.</span>
+      </div>
+    </article>
+
+  </div>
+  </div>
+</main>
+
+<nav class="nav-foot" aria-label="Lesson sections">
+  <span class="btn btn-ghost btn-soon" aria-disabled="true">← Listening · coming soon</span>
+  <div class="section-progress" aria-label="Lesson 2A progress">
+    <span class="step done" title="Vocabulary"></span>
+    <span class="step done" title="Listening"></span>
+    <span class="step current" title="Grammar"></span>
+    <span class="step" title="Developing Conversations"></span>
+    <span class="step" title="Conversation Practice"></span>
+    <span class="step-label">3 / 5</span>
+  </div>
+  <span class="btn btn-ghost btn-soon" aria-disabled="true">Developing Conversations · coming soon →</span>
+</nav>
+
+<script>
+(function(){
+  const KEY='outcomes-u2a-grammar-v1';
+  const all=s=>[...document.querySelectorAll(s)];
+  let state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{return false}};
+  function flash(el){
+    const n=el.closest('.exercise-card')?.querySelector('.save-note');
+    if(!n) return;
+    n.classList.add('saved');
+    clearTimeout(n._t);
+    n._t=setTimeout(()=>n.classList.remove('saved'),1500);
+  }
+
+  // Text fields
+  all('[data-save]').forEach(el=>{
+    if(state[el.id]) el.value=state[el.id];
+    const look=()=>{if(el.classList.contains('gap-input')) el.classList.toggle('filled',!!el.value.trim())};
+    look();
+    el.addEventListener('input',()=>{
+      state[el.id]=el.value;look();
+      clearTimeout(el._t);
+      el._t=setTimeout(()=>{if(save()) flash(el)},400);
+    });
+  });
+
+  // Done buttons
+  all('.find-item').forEach(item=>{
+    const id=item.querySelector('input').id+'-done';
+    const b=document.createElement('button');
+    b.type='button';b.className='find-item-done';b.setAttribute('aria-label','Mark done');
+    b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>';
+    const show=()=>{item.classList.toggle('done',!!state[id]);b.setAttribute('aria-pressed',String(!!state[id]))};
+    show();
+    b.addEventListener('click',()=>{state[id]=!state[id];show();save()});
+    item.append(b);
+  });
+
+  // Topic chips
+  state.topics=state.topics||[];
+  all('.topic-chip').forEach(chip=>{
+    const t=chip.dataset.topic;
+    chip.classList.toggle('active',state.topics.includes(t));
+    chip.addEventListener('click',()=>{
+      const on=chip.classList.toggle('active');
+      state.topics=state.topics.filter(x=>x!==t);
+      if(on) state.topics.push(t);
+      save();
+    });
+  });
+
+  // Reveal
+  const eye='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Reveal answers';
+  const cross='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg> Hide answers';
+  all('.reveal-btn').forEach(btn=>{
+    const target=document.getElementById(btn.dataset.target);
+    btn.innerHTML=eye;
+    btn.addEventListener('click',()=>{
+      const open=target.classList.toggle('visible');
+      btn.innerHTML=open?cross:eye;
+      if(open) target.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+
+  // Vocabulary panel
+  const vb=document.getElementById('vocabToggleBtn'),vp=document.getElementById('vocabTogglePanel');
+  const VK='outcomes-u2a-vocab-toggle';
+  const setPanel=open=>{vp.hidden=!open;vb.setAttribute('aria-expanded',String(open))};
+  try{setPanel(localStorage.getItem(VK)==='1')}catch{}
+  vb.addEventListener('click',()=>{
+    const open=vp.hidden;setPanel(open);
+    try{localStorage.setItem(VK,open?'1':'0')}catch{}
+  });
+})();
+</script>
+</body>
+</html>
