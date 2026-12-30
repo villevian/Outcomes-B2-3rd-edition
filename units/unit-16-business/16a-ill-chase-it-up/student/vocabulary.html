@@ -586,6 +586,6 @@ const vb=document.getElementById("vocabToggleBtn"),vp=document.getElementById("v
 vb.onclick=()=>{vp.hidden=!vp.hidden;vb.setAttribute("aria-expanded",String(!vp.hidden))};
 </script>
 <script id="ptjs">(()=>{const t=document.querySelector(".pt"),g=t.querySelector("[data-go]");if(!g)return;const s=t.querySelector("[role=status]");
-if(t.dataset.k==="zoom"){const im=t.querySelector(".im img"),z=[6,3.5,2,1];let i=0;g.onclick=()=>{i=(i+1)%4;im.style.transform="scale("+z[i]+")";g.textContent=i===3?"Start again":"Show more";s.textContent=i===3?"This is the whole picture.":"Step "+(i+1)+" of 4"}}
+if(t.dataset.k==="zoom"){const im=t.querySelector(".im img"),z=[4,2.6,1.7,1];let i=0;g.onclick=()=>{i=(i+1)%4;im.style.transform="scale("+z[i]+")";g.textContent=i===3?"Start again":"Show more";s.textContent=i===3?"This is the whole picture.":"Step "+(i+1)+" of 4"}}
 else{let h;g.onclick=()=>{clearInterval(h);let n=15;t.classList.remove("gone");s.textContent=n+" seconds";h=setInterval(()=>{n--;s.textContent=n+" seconds";if(n<1){clearInterval(h);t.classList.add("gone");s.textContent="Now tell me what you saw.";g.textContent="Show again"}},1000)}}})()</script></body>
 </html>

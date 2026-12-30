@@ -15,13 +15,13 @@ CSS='''/*pt*/.pt{background:#fff;border:1px solid var(--line,#e8e8e8);border-top
 @media(max-width:860px){.pt{padding:18px 16px}.pt-g.n2,.pt-g.n3,.pt-g.n4,.pt-g.n6{grid-template-columns:1fr 1fr}.pt-3{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.pt .im img{transition:none}}/*endpt*/
 '''
 JS='''<script id="ptjs">(()=>{const t=document.querySelector(".pt"),g=t.querySelector("[data-go]");if(!g)return;const s=t.querySelector("[role=status]");
-if(t.dataset.k==="zoom"){const im=t.querySelector(".im img"),z=[6,3.5,2,1];let i=0;g.onclick=()=>{i=(i+1)%4;im.style.transform="scale("+z[i]+")";g.textContent=i===3?"Start again":"Show more";s.textContent=i===3?"This is the whole picture.":"Step "+(i+1)+" of 4"}}
+if(t.dataset.k==="zoom"){const im=t.querySelector(".im img"),z=[4,2.6,1.7,1];let i=0;g.onclick=()=>{i=(i+1)%4;im.style.transform="scale("+z[i]+")";g.textContent=i===3?"Start again":"Show more";s.textContent=i===3?"This is the whole picture.":"Step "+(i+1)+" of 4"}}
 else{let h;g.onclick=()=>{clearInterval(h);let n=15;t.classList.remove("gone");s.textContent=n+" seconds";h=setInterval(()=>{n--;s.textContent=n+" seconds";if(n<1){clearInterval(h);t.classList.add("gone");s.textContent="Now tell me what you saw.";g.textContent="Show again"}},1000)}}})()</script>'''
 def page(c,img,name):
     k,ph,i,q,_=D[c];n=len(ph);t,lang=K[k];L='ABCDEF';f=''
     for j,p in enumerate(ph):
         lab='' if n==1 else f'<b>{L[j]}</b>';im=img(p,960 if n<3 else 500)
-        if k=='zoom': im=im.replace('<img ','<img style="transform:scale(6)" ',1);im=__import__('re').sub(r' alt="[^"]*"',' alt="A detail of a picture. What is it?"',im,count=1)
+        if k=='zoom': im=im.replace('<img ','<img style="transform:scale(4)" ',1);im=__import__('re').sub(r' alt="[^"]*"',' alt="A detail of a picture. What is it?"',im,count=1)
         x=''
         if k=='rank': x=f'<select id="p{j}" data-save aria-label="Place for picture {L[j]}"><option value="">Place…</option>'+''.join(f'<option>{v}</option>' for v in(1,2,3,4))+'</select>'
         if k=='odd': x=f'<input id="p{j}" data-save aria-label="Why picture {L[j]} is the odd one out" placeholder="It’s the only one that…">'

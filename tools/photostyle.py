@@ -139,3 +139,7 @@ print(n,'lessons')
 # contact sheet with the pictures for this layout
 ks=[k for k in P if k in {l.split('|')[0] for l in NEW.splitlines()+open(HERE+'newpics.txt').read().split('\n')}]
 open(ROOT+'tools/pictures-2.html','w').write('<!doctype html><html lang="en"><meta charset="utf-8"><title>Pictures 2</title><style>body{font:11px sans-serif;margin:8px;display:grid;grid-template-columns:repeat(14,1fr);gap:5px}figure{margin:0}img{width:100%;height:72px;object-fit:cover;background:#eee}</style>'+''.join(f'<figure><img src="{url(k,500)}" alt="" onerror="this.onerror=null;this.style.outline=\'2px solid red\';this.src=\'https://commons.wikimedia.org/wiki/Special:FilePath/{P[k]["file"]}?width=500\'"><figcaption>{k}: {html.escape(P[k]["name"])}</figcaption></figure>' for k in ks))
+
+# zoom check: what the student sees first in the "guess from a detail" tasks
+z=''.join(f'<div style="grid-column:span 2;aspect-ratio:16/9;overflow:hidden"><img style="height:100%;transform:scale(4)" src="{url(v[1][0],960)}" alt=""></div>' for c,v in PTK.D.items() if v[0]=='zoom')
+f=ROOT+'tools/pictures-2.html';t=open(f).read();open(f,'w').write(t.replace('</style>','</style>'+z,1))
