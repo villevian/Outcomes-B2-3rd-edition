@@ -113,7 +113,7 @@ def lesson(code,d):
         for w,k in CARDS.get(code,{}).items():
             m=re.search(r'<div class="vt-item"[^>]*><span class="vt-word">'+re.escape(w)+r'</span>(.*?)</div>',s,re.S)
             assert m,(code,f,w);s=s.replace(m[0],m[0].replace('class="vt-item"','class="vt-item" hidden') if 'hidden' not in m[0] else m[0],1)
-            cs+=f'<div class="pc"><div class="ph">{img(k,500)}</div><div class="tx"><b>{w}</b>{m[1]}</div></div>'
+            cs+=f'<div class="pc"><div class="ph">{img(k,500).replace("<img ",'<img style="object-position:top" ') if k in("blus","lifg","eave") else img(k,500)}</div><div class="tx"><b>{w}</b>{m[1]}</div></div>'
         if cs: s=re.sub(r'(<div class="vocab-toggle-panel" id="vocabTogglePanel" hidden>)',lambda m:m[1]+f'<div class="pcs">{cs}</div><!--/pcs-->',s,count=1)
         cr='<details class="cred"><summary>Photo credits (Wikimedia Commons)</summary><ul>'+''.join(f'<li><a href="https://commons.wikimedia.org/wiki/File:{P[k]["file"]}" target="_blank" rel="noopener">{P[k]["name"]}</a>: {P[k]["author"]}, {P[k]["lic"]}, cropped</li>' for k in USED)+'</ul></details>\n'
         if USED: s=re.sub(r'<nav class="nav-foot"',lambda m:cr+'<nav class="nav-foot"',s,count=1)
