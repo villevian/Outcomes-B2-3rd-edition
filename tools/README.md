@@ -18,3 +18,11 @@
 Status: Units 1–16 are complete, with pictures and Teacher's Books. Next: official recordings from Google Drive, homework bank, our own tests.
 Recordings: Vale gives them from Google Drive (decision of 31.12.2026).
 All texts here are our own. Publisher texts, tests and keys do not go into this repository.
+
+## Photo layout
+
+`photostyle.py` gives every lesson the photo look: photo header, picture steps, photo bands and picture vocabulary. Run it **last** (after `gen.py` or `images.py`). It can be run again safely.
+
+- `newpics.txt`: extra pictures with author and licence
+- `cards.txt`: which phrase gets which picture in Key vocabulary
+- `pictures-2.html`: contact sheet with the extra pictures

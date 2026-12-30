@@ -28,7 +28,9 @@ hall|Hallstatt_-_Zentrum_.JPG|C.Stadler/Bwag|CC BY-SA 4.0|A village by a lake un
 brug|Brügge_Blick_vom_Belfried_4.jpg|Zairon|CC BY-SA 4.0|Red roofs of an old city from above|Bruges, Belgium
 cube|GraphyArchy_-_Wikipedia_00096.jpg|GraphyArchy|CC BY-SA 4.0|Unusual modern houses shaped like cubes|Cube houses, Rotterdam
 albe|Alberobello_con_il_drone.jpg|ParisTaras|CC BY-SA 4.0|White houses with round stone roofs|Alberobello, Italy'''
-for l in NEW.splitlines():
+HERE=os.path.dirname(os.path.abspath(__file__))+'/'
+for l in NEW.splitlines()+open(HERE+'newpics.txt').read().split('\n'):
+    if not l: continue
     k,f,a,li,alt,n=l.split('|');m=hashlib.md5(f.encode()).hexdigest();q=quote(f,safe="()!*,'~");P[k]=dict(file=q,author=a,lic=li,alt=alt,name=n,base=f'{pics.T}{m[0]}/{m[:2]}/{q}')
 P['coll']=dict(local='u1a_collage.jpg',alt='A collage: a singer, friends at the cinema, a reader',name='',author='',lic='')
 USED=[]
@@ -82,6 +84,8 @@ L={'1A':('coll','50% 35%',['aud','mic','pop','talk','lift','back']),'1B':('aud',
 '15A':('bors','50% 50%',['bors','veg','wok','varen']),'15B':('ramen','50% 50%',['ramen','varen','wok','pop']),'15C':('veg','50% 50%',['waste','street','veg','mic']),
 '16A':('phone','50% 50%',['phone','cowork','clock','talk']),'16B':('stall','50% 45%',['stall','bees','proto','mic']),'16C':('bulb','50% 40%',['bulb','proto','phone','mic'])}
 CARDS={'2A':{'residential':'pain','hideous':'bost','high-rise':'viln','wealthy':'mans','historic':'roth','rough':'graf','stunning':'schl','trendy':'shor','base':'cowork','date back to':'dorn','do up':'capr','keep an eye on':'pick','knock down':'demo','open up':'flor'}}
+for l in open(HERE+'cards.txt'):
+    c,v=l.strip().split('|');CARDS[c]=dict(x.split('=') for x in v.split(';'))
 BANDS={('2A','vocabulary'):['pain','viln','roth'],('2A','listening'):['bri','boa','roth'],('2A','grammar'):['hall','cast'],('2A','conversations'):['schl','bost','albe'],('2A','practice'):['guid','brug','cube','posi']}
 DROP={('2A','listening'),('2A','conversations'),('2A','grammar'),('2A','practice'),('2A','vocabulary')}
 def sub1(rx,rep,s): return re.sub(rx,lambda m:rep,s,count=1,flags=re.S)
@@ -118,3 +122,7 @@ n=0
 for code in L:
     d=glob.glob(R+f'unit-{int(re.match(r"[0-9]+",code)[0]):02}-*/{code.lower()}-*');assert len(d)==1,(code,d);lesson(code,d[0]);n+=1
 print(n,'lessons')
+
+# contact sheet with the pictures for this layout
+ks=[k for k in P if k in {l.split('|')[0] for l in NEW.splitlines()+open(HERE+'newpics.txt').read().split('\n')}]
+open(ROOT+'tools/pictures-2.html','w').write('<!doctype html><html lang="en"><meta charset="utf-8"><title>Pictures 2</title><style>body{font:11px sans-serif;margin:8px;display:grid;grid-template-columns:repeat(14,1fr);gap:5px}figure{margin:0}img{width:100%;height:72px;object-fit:cover;background:#eee}</style>'+''.join(f'<figure><img src="{url(k,250)}" alt=""><figcaption>{k}: {html.escape(P[k]["name"])}</figcaption></figure>' for k in ks))
