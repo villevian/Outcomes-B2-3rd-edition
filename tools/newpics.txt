@@ -1,7 +1,6 @@
 buck|Gotland-Bottarve_Museumshof_07.jpg|Wolfgang Sauber|CC BY-SA 3.0|An old bucket|A bucket
 plas|Sparadrap_2.jpg|Rama|CeCILL|A plaster|A plaster
 tape|Adhesive_tapes_clear.JPG|BarberJP|public domain|Rolls of clear sticky tape|Sticky tape
-need|A_depiction_of_needle.JPG|Thamizhpparithi Maari|CC BY-SA 3.0|A needle and thread|A needle
 dust|Stofferenblik.jpg|M. Minderhoud|CC BY-SA 3.0|A dustpan and a brush|A dustpan and brush
 soup|Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone,_02-1931_-_NARA_-_541927.jpg|unknown author, NARA|public domain|Men without work wait in a long line for free food|Chicago, 1931
 cons|Construction_site_in_Cologne,_Germany_(2017).jpg|Whiteghost.ink|CC BY-SA 4.0|A big building site|A building site, Cologne
@@ -70,7 +69,6 @@ gard|Community_garden_in_Ottawa.jpg|Tobi McIntyre|CC BY-SA 3.0|People grow veget
 cand|Candy_in_Damascus.jpg|Elisa Azzali|CC BY 2.0|A lot of sweets|Sweets
 expi|Expiration.jpg|Edward Betts|public domain|A date on a food pack|A date on a pack
 truc|Falafel_truck_in_NYC_blizzard.jpg|Sashimi-b|CC BY-SA 4.0|A food truck in the snow|A food truck, New York
-cond|Leonard_Bernstein_-_1950s.JPG|unknown photographer|public domain|A conductor leads an orchestra|Leonard Bernstein, 1950s
 clos|2009-02-26_Circuit_City_store_closing_everything_must_go.jpg|Ildar Sagdejev|CC BY-SA 4.0|A shop that is closing down|A closing shop
 nyse|New_York_Stock_Exchange_-_panoramio_(2).jpg|TomasEE|CC BY 3.0|The New York Stock Exchange|New York Stock Exchange
 jet|An_F-A-18C_Hornet_launches_from_the_flight_deck_of_the_conventionally_powered_aircraft_carrier.jpg|US Navy, Jonathan Chandler|public domain|A plane takes off|A plane takes off

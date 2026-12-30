@@ -1,4 +1,4 @@
-3A|a torch=torch;a bucket=buck;a plaster=plas;sticky tape=tape;a needle and thread=need;a dustpan and brush=dust
+3A|a torch=torch;a bucket=buck;a plaster=plas;sticky tape=tape;a dustpan and brush=dust
 3B|clutter=hoard;get rid of=waste;sort through=pegs;sentimental value=clock
 4A|unemployment=soup;boom=cons;the cost of living=shop;crime rate=burg
 4B|raise money=fund;have access to=water;cut waste=waste;make a difference=volun
@@ -34,5 +34,5 @@
 15B|undercooked=stea;mouth-watering=chcl;reheat=micr;overeat=buff;crave=ramen
 15C|leftovers=left;grow your own=gard;be past its sell-by date=expi;cut down on=cand;go off=waste
 16A|get hold of=phone;be tied up=cowork;put back=clock
-16B|set up a business=truc;be a born leader=cond;have a vision=bulb
+16B|set up a business=truc;have a vision=bulb
 16C|go under=clos;invest in=nyse;take off=jet

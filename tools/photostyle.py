@@ -39,7 +39,7 @@ def url(k,w):
     if 'local' in p: return p['local']
     if k not in USED: USED.append(k)
     return f"{p['base']}/{w}px-{p['file']}"
-def img(k,w,a=None): return f'<img src="{url(k,w)}" alt="{html.escape(P[k]["alt"] if a is None else a)}" loading="lazy" decoding="async"'+('' if 'local' in P[k] else f' onerror="this.onerror=null;this.src=\'{url(k,500)}\'"')+'>'
+def img(k,w,a=None): return f'<img src="{url(k,w)}" alt="{html.escape(P[k]["alt"] if a is None else a)}" loading="lazy" decoding="async"'+('' if 'local' in P[k] else f' onerror="this.onerror=null;this.src=\'https://commons.wikimedia.org/wiki/Special:FilePath/{P[k]["file"]}?width=500\'"')+'>'
 CSS='''/*ps*/
 .crumb,main,.vocab-toggle-wrap,nav.steps,.nav-foot,.cred,.hero-in,.photo-band,body.layout-horizontal main,body.layout-horizontal .crumb,body.layout-horizontal .nav-foot,body.layout-horizontal .vocab-toggle-wrap,body.layout-horizontal .photo-band{max-width:min(94vw,1900px)!important;width:100%;box-sizing:border-box;padding-left:0!important;padding-right:0!important;margin-left:auto!important;margin-right:auto!important}
 .crumb{padding-bottom:14px}
@@ -125,4 +125,4 @@ print(n,'lessons')
 
 # contact sheet with the pictures for this layout
 ks=[k for k in P if k in {l.split('|')[0] for l in NEW.splitlines()+open(HERE+'newpics.txt').read().split('\n')}]
-open(ROOT+'tools/pictures-2.html','w').write('<!doctype html><html lang="en"><meta charset="utf-8"><title>Pictures 2</title><style>body{font:11px sans-serif;margin:8px;display:grid;grid-template-columns:repeat(14,1fr);gap:5px}figure{margin:0}img{width:100%;height:72px;object-fit:cover;background:#eee}</style>'+''.join(f'<figure><img src="{url(k,250)}" alt=""><figcaption>{k}: {html.escape(P[k]["name"])}</figcaption></figure>' for k in ks))
+open(ROOT+'tools/pictures-2.html','w').write('<!doctype html><html lang="en"><meta charset="utf-8"><title>Pictures 2</title><style>body{font:11px sans-serif;margin:8px;display:grid;grid-template-columns:repeat(14,1fr);gap:5px}figure{margin:0}img{width:100%;height:72px;object-fit:cover;background:#eee}</style>'+''.join(f'<figure><img src="{url(k,500)}" alt="" onerror="this.onerror=null;this.style.outline=\'2px solid red\';this.src=\'https://commons.wikimedia.org/wiki/Special:FilePath/{P[k]["file"]}?width=500\'"><figcaption>{k}: {html.escape(P[k]["name"])}</figcaption></figure>' for k in ks))
