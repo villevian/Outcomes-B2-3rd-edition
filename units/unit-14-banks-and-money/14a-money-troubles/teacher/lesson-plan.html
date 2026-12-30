@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14A · Teacher’s Book · Money troubles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --vocab-tint:#efe8f5; --vocab-accent:#7a4a8a;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+@media (max-width:1100px){.layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+body.layout-horizontal main,body.layout-horizontal .lesson-head,body.layout-horizontal .crumb,body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+@media (max-width:1100px){body.layout-horizontal .work-area{display:block}body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:24px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:12px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:6px}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:40px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* WORD BANK — 10 adjectives floating */
+.word-bank{
+  background:linear-gradient(180deg, #ede4f3 0%, #e0d5e9 100%);
+  border:1px solid #d3c5de;
+  border-left:4px solid var(--vocab-accent);
+  padding:20px 24px;
+  margin-bottom:28px;
+}
+.word-bank-head{
+  font-size:11px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--vocab-accent);margin-bottom:12px;
+}
+.word-bank-grid{display:flex;flex-wrap:wrap;gap:8px}
+.word-chip{
+  background:white;
+  border:1px solid #d3c5de;
+  padding:8px 14px;
+  font-size:14px;font-weight:600;
+  color:var(--vocab-accent);
+  cursor:grab;
+  user-select:none;
+  transition:all .15s;
+  border-radius:3px;
+  position:relative;
+}
+.word-chip:hover{background:var(--vocab-accent);color:white;border-color:var(--vocab-accent);transform:translateY(-1px);box-shadow:0 3px 10px rgba(122,74,138,0.25)}
+.word-chip.used{opacity:0.3;cursor:default;background:var(--vocab-accent);color:white;pointer-events:none}
+.word-chip-ipa{font-size:10.5px;font-weight:400;opacity:0.75;margin-left:4px}
+
+/* EXERCISE CARD */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+
+/* Ex 5 GAP-FILL: sentences with slot */
+.sent-list{list-style:none;counter-reset:sl;display:grid;gap:10px}
+.sent-list li{
+  counter-increment:sl;
+  padding:14px 16px 14px 44px;
+  position:relative;
+  background:#fafaf7;
+  border:1px solid transparent;
+  font-size:14.5px;
+  line-height:1.65;
+  color:var(--ink);
+  transition:all .15s;
+  min-height:52px;
+}
+.sent-list li::before{
+  content:counter(sl);
+  position:absolute;left:14px;top:14px;
+  font-weight:700;color:var(--muted);
+}
+.sent-list li:hover{background:white;border-color:var(--line)}
+.sent-list li.filled{background:#f3f9f5;border-color:#c7e4d1}
+.sent-slot{
+  display:inline-flex;
+  align-items:center;
+  min-width:130px;
+  padding:3px 10px;
+  margin:0 4px;
+  border:2px dashed var(--vocab-accent);
+  background:white;
+  font-weight:700;
+  color:var(--vocab-accent);
+  border-radius:3px;
+  cursor:pointer;
+  transition:all .15s;
+  font-size:14px;
+}
+.sent-slot.empty{color:#b8a5c4;font-weight:500;font-style:italic}
+.sent-slot.filled{background:var(--vocab-accent);color:white;border-style:solid;cursor:pointer}
+.sent-slot.filled:hover{background:#5c3869}
+.sent-slot .remove-x{opacity:0;margin-left:6px;font-weight:700}
+.sent-slot.filled:hover .remove-x{opacity:1}
+
+/* Ex 6: pronunciation practice audio player */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:18px 22px;margin:14px 0;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.play-btn{width:48px;height:48px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.play-btn:hover{background:#1e3860}
+.play-btn svg{width:18px;height:18px}
+.player-info{min-width:0}
+.player-title{font-size:14px;font-weight:700;color:var(--ink)}
+.player-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.drive-fallback{grid-column:1 / -1;margin-top:8px}
+.drive-fallback iframe{width:100%;height:170px;border:none;background:white;display:block}
+.player-note{grid-column:1 / -1;font-size:11.5px;color:var(--muted);margin-top:4px}
+
+/* Hard-to-say chips (Ex 6 reflection) */
+.hard-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hard-chip{background:#fff;border:1px solid var(--line);padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;border-radius:999px;transition:all .15s}
+.hard-chip:hover{border-color:var(--vocab-accent);color:var(--vocab-accent)}
+.hard-chip.marked{background:#fdf0e5;border-color:#e89d6a;color:#b4531a}
+
+/* Ex 7: adjective → associations grid */
+.assoc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.assoc-row{
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:14px;
+  align-items:center;
+  padding:12px 14px;
+  background:#fafaf7;
+  border:1px solid transparent;
+  transition:all .15s;
+}
+.assoc-row:hover{background:white;border-color:var(--line)}
+.assoc-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.assoc-adj{
+  font-size:15px;font-weight:700;color:var(--vocab-accent);
+  background:white;
+  padding:8px 12px;
+  border:1px solid #d3c5de;
+  text-align:center;
+}
+.assoc-input{
+  width:100%;border:none;background:transparent;
+  font-family:inherit;font-size:14px;color:var(--ink);padding:6px 10px;
+}
+.assoc-input:focus{outline:none;background:white}
+.assoc-input::placeholder{color:#b8b8b8;font-style:italic;font-size:13px}
+.assoc-hint{
+  grid-column:2;font-size:11.5px;color:var(--muted);font-style:italic;margin-top:-2px;
+}
+@media (max-width:860px){.assoc-row{grid-template-columns:1fr}.assoc-adj{justify-self:start}}
+
+/* Reveal */
+.reveal-wrap{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+.answers{margin-top:16px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:16px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:4px 0 4px 26px;font-size:14px;line-height:1.55;position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:4px;font-weight:700;color:var(--yellow-dark)}
+.answers-list li strong{color:var(--yellow-dark);font-weight:700}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  main{padding:32px 20px 20px}
+  .exercise-card{padding:20px 18px}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+
+/* VOCABULARY TOGGLE — shared across sections */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--yellow);
+  padding:14px 18px;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#fffbe8}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{
+  background:#fffbe8;
+  border:1px solid #f0d47a;
+  border-top:none;
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  animation:fadeIn .25s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.vt-group-head{
+  font-size:10.5px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--yellow-dark);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f0d47a;
+}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vocab-toggle-wrap{padding:16px 20px 0}.vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}}
+
+.grammar-box{
+  background:linear-gradient(180deg, #e6f0ea 0%, #daeae0 100%);
+  border:1px solid #c1d8c8;
+  padding:22px 26px;
+  margin-bottom:28px;
+  position:relative;
+}
+.grammar-box::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:#5a8a71;
+}
+.grammar-label{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#2e5a40;
+  margin-bottom:6px;
+}
+.grammar-title{
+  font-size:22px;
+  font-weight:800;
+  color:#2e5a40;
+  letter-spacing:-0.015em;
+  margin-bottom:12px;
+}
+.grammar-intro{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.grammar-intro em{font-style:italic;color:#2e5a40;font-weight:600}
+.grammar-examples{list-style:none;counter-reset:ge}
+.grammar-examples li{
+  counter-increment:ge;
+  padding:8px 0 8px 32px;
+  position:relative;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink);
+  border-bottom:1px dashed rgba(90,138,113,0.3);
+}
+.grammar-examples li:last-child{border-bottom:none}
+.grammar-examples li::before{
+  content:counter(ge, lower-alpha);
+  position:absolute;
+  left:4px;top:8px;
+  font-weight:700;
+  color:#5a8a71;
+  font-size:13px;
+}
+.grammar-examples li strong{font-weight:700;color:#2e5a40;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+.grammar-examples li em{font-style:italic;color:#4a4a4a}
+.grammar-ref{
+  margin-top:12px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:white;
+  border:1px solid #c1d8c8;
+  padding:6px 12px;
+  font-size:12px;
+  font-weight:600;
+  color:#2e5a40;
+  text-decoration:none;
+  letter-spacing:0.02em;
+}
+.grammar-ref:hover{background:#2e5a40;color:white}
+.grammar-ref .ref-badge{
+  background:#5a8a71;
+  color:white;
+  width:18px;height:18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:11px;
+  border-radius:50%;
+}
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:24px 28px;margin-bottom:24px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;width:100%}
+.player-info{min-width:0}
+.player-title{font-size:15.5px;font-weight:700}
+.player-sub{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.player-track-no{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:4px}
+.player-note{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:6px}
+.guide{margin-bottom:32px}
+.guide-head{
+  font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;text-align:center;
+}
+.guide-flow{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  align-items:start;
+}
+.role-col{display:grid;gap:12px}
+.role-header{
+  padding:10px 16px;
+  font-weight:800;font-size:14px;letter-spacing:0.04em;
+  color:white;
+  text-align:center;
+}
+.role-a .role-header{background:var(--role-a)}
+.role-b .role-header{background:var(--role-b)}
+.step-card{
+  background:white;
+  border:1px solid var(--line);
+  padding:14px 16px;
+  position:relative;
+  transition:all .15s;
+}
+.role-a .step-card{border-left:4px solid var(--role-a)}
+.role-b .step-card{border-left:4px solid var(--role-b)}
+.step-card:hover{box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.step-card .step-n{
+  position:absolute;top:-10px;left:-10px;
+  width:24px;height:24px;
+  background:var(--yellow);color:var(--ink);
+  font-weight:800;font-size:12px;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-card .step-kind{
+  font-size:10.5px;font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+}
+.step-card .step-text{font-size:14px;line-height:1.55;color:var(--ink)}
+.step-card .step-text em{font-style:italic;color:#555}
+.step-card .step-text strong{font-weight:700}
+.timer-panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:24px 28px;
+  margin-bottom:24px;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:24px;
+  align-items:center;
+}
+.timer-display{
+  font-family:'Inter',sans-serif;
+  font-variant-numeric:tabular-nums;
+  font-size:48px;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:-0.02em;
+  line-height:1;
+}
+.timer-display.warn{color:var(--leadin-accent)}
+.timer-display.done{color:var(--success)}
+.timer-info{min-width:0}
+.timer-label{font-size:11.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.timer-sub{font-size:13px;color:var(--ink);line-height:1.5}
+.timer-controls{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{
+  background:var(--ink);color:white;border:none;
+  padding:10px 16px;font-family:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .15s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.tbtn:hover{background:#333}
+.tbtn-sec{background:white;color:var(--ink);border:1px solid var(--line)}
+.tbtn-sec:hover{border-color:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+:root{--role-a:#2b6b7a;--role-b:#8a5a2b;}
+.leadin a{color:var(--leadin-accent)}
+@media (max-width:700px){.guide-flow,.timer-panel{grid-template-columns:1fr}}
+/* additions for 1B and 1C, built from the 1A blocks */
+.leadin img{display:block;width:100%;height:auto;margin-bottom:8px}.credit{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.leadin ol,.leadin ul,.exercise-card ul,.plain{padding-left:22px;font-size:14px;line-height:1.55;margin-bottom:12px}.leadin li,.plain li,.exercise-card ul li{margin:5px 0}
+.leadin label{display:block;font-size:13.5px;font-weight:600;margin:10px 0 6px}
+.word-chip{cursor:default}.word-chip:hover{background:white;color:var(--vocab-accent);border-color:#d3c5de;transform:none;box-shadow:none}
+.ex-meta{font-size:11.5px;color:var(--muted);white-space:nowrap}.ex-intro{font-size:14.5px;margin-bottom:14px}
+.exercise-card label.f{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+.pad{display:block;width:100%;min-height:110px;border:1px solid var(--line);background:#fafaf7;padding:12px 14px;font:inherit;font-size:14.5px;color:var(--ink);resize:vertical}
+.sent-list .pad{min-height:62px;background:#fff;margin-top:8px}
+.pad:focus{outline:none;background:#fff;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.gap{width:170px;max-width:100%;border:none;border-bottom:2px solid var(--yellow-dark);background:transparent;font:inherit;font-weight:600;text-align:center;padding:2px 6px;color:var(--ink)}
+.pick{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:#fff;border:1px solid #b9b9b9;padding:6px 8px;max-width:100%}
+.gap:focus,.pick:focus{outline:none;background:#fff;box-shadow:0 0 0 3px var(--focus)}
+.match li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center}.match label{font-weight:700;color:var(--vocab-accent)}.match .pick{width:100%}
+.good{background:#eaf7ef;border-color:var(--success);box-shadow:inset 0 0 0 1px var(--success)}.bad{background:#fdeeec;border-color:#b3392f;box-shadow:inset 0 0 0 1px #b3392f}
+.answers{display:block;font-size:14px;line-height:1.7}.answers ul{margin:8px 0 0}
+[hidden]{display:none!important}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.use{background:#fff1f6;border:2px solid #d6336c;border-radius:14px;padding:14px 18px;margin-bottom:24px}
+.use-h{font-weight:700;color:#a61e4d;font-size:17px}.use-s{font-size:14px;color:#7a1f44;margin:2px 0 8px}
+.tick{display:flex;gap:8px;align-items:flex-start;font-size:15px;padding:4px 0;cursor:pointer}.tick input{margin-top:3px;width:18px;height:18px;flex-shrink:0}
+.use #count{color:#a61e4d;font-weight:700;margin-top:8px}
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.ticks .tick{background:#fafaf7;padding:10px 14px}
+.player{grid-template-columns:1fr}.player audio{width:100%;display:block}
+.grammar-examples li{line-height:1.55}
+.step-card{padding-left:18px}
+.script p{font-size:15.5px;line-height:1.75;margin-bottom:14px}
+button:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--yellow-dark);outline-offset:2px}
+@media (max-width:700px){.vt-label{flex-shrink:1}.vt-count{display:none}.vt-arrow{margin-left:auto}.lesson-outcomes,.lesson-head>*{min-width:0}}
+@media (max-width:600px){.match li{grid-template-columns:1fr;gap:6px}}
+/*pic*/
+.photo-band{max-width:1400px;margin:18px auto 0;padding:0 40px}.photo-band-inner{position:relative;height:380px;overflow:hidden;background:#eee}.photo-band-inner img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center);display:block}
+.photo-caption{position:absolute;bottom:16px;left:20px;right:20px;width:fit-content;background:rgba(255,255,255,.95);padding:11px 16px;font-size:14px;max-width:420px;line-height:1.45;border-left:3px solid var(--yellow)}
+.pic-credit,.pic figcaption span{font-size:11.5px;color:#6b6b6b;line-height:1.4}.pic-credit{margin-top:6px}.pic-credit a,.pic figcaption a{color:inherit}
+.pic{position:relative;margin:0 0 16px}.pic img{width:100%;height:auto;display:block;background:#eee}.pic figcaption{font-size:14px;margin-top:6px;line-height:1.45}.pic>b{position:absolute;top:0;left:0;background:var(--yellow);width:30px;height:30px;display:grid;place-items:center;z-index:1}
+.pic-q{font-weight:600;margin:20px 0 12px;line-height:1.5}.pic-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pic-strip .pic img{height:200px;object-fit:cover;object-position:center 30%}.pic-strip img[src*=Scream]{object-position:center 82%}.pic.tall img{max-width:320px}
+@media(max-width:640px){.photo-band{padding:0 20px}.photo-band-inner{height:260px}.pic-strip .pic img{height:120px}}
+.work-area-left:has(.reading){position:static!important;max-height:none!important;overflow:visible!important}
+/*endpic*/
+.answers-list li strong{color:var(--ink)}.exercise-card .ex-intro a,.exercise-card .do a{color:var(--accent-blue)}
+
+mark{background:#fff0b3;color:inherit;font-weight:700;padding:0 4px}.answers{display:block}
+.scr{border-left:4px solid var(--yellow);background:#fffdf4;padding:14px 18px;margin-top:16px;font-size:15px;line-height:1.6}.scr p{margin:7px 0}.scr h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.scr .s{color:#2e5a40;font-style:italic;padding-left:18px}.scr .n{background:#f3f6fb;padding:9px 12px}
+.leadin ul.plan{list-style:none;padding:0}.plan li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}.plan span{color:var(--muted);white-space:nowrap}
+.exercise-card{scroll-margin-top:16px}
+</style>
+</head>
+<body class="layout-horizontal">
+<nav class="crumb" aria-label="Breadcrumb"><div class="crumb-left"><a href="../../../../course-book.html">Course Book</a><span class="crumb-sep">›</span><a href="../../opener.html">Unit 14 · Banks and money</a><span class="crumb-sep">›</span><span>14A</span><span class="crumb-sep">›</span><span class="crumb-current">Teacher’s Book</span></div></nav>
+<header class="lesson-head"><div><div class="lesson-tag"><span class="lesson-tag-num">14A</span><span class="lesson-tag-section">Teacher’s Book · 60 minutes</span></div><h1 class="lesson-title">Money troubles</h1></div>
+<aside class="lesson-outcomes"><div class="lesson-outcomes-label">In this lesson, you:</div><ul><li class=active>learn eight phrases: money problems</li><li class=active>listen for the main idea and useful phrases</li><li class=active>practise: Passives</li><li class=active>explain and solve a problem with money</li></ul></aside></header>
+
+<main><div class="section-head"><span class="section-kind">Teacher’s Book</span><span class="section-sub">Each exercise with the answers filled in, and what to say</span></div>
+<div class="work-area"><div class="work-area-left"><section class="leadin"><div class="leadin-head"><span class="leadin-badge">60 minutes</span><h2 class="leadin-title">Lesson plan</h2></div><ul class="plan"><li><a href="#t0">Start · Hello and lead-in</a> <span>0–4</span></li><li><a href="#t1">Vocabulary 1 · Match the phrases</a> <span>4–9</span></li><li><a href="#t2">Vocabulary 2 · Complete the sentences</a> <span>9–14</span></li><li><a href="#t3">Listening 1–2 · Main idea, then phrases</a> <span>14–23</span></li><li><a href="#t4">Grammar 1 · Passives</a> <span>23–30</span></li><li><a href="#t5">Conversations · Apologizing and offering explanations</a> <span>30–34</span></li><li><a href="#t6">Speaking 1–2 · Remember and understand</a> <span>34–39</span></li><li><a href="#t7">Speaking 3 · Apply: what would you say?</a> <span>39–43</span></li><li><a href="#t8">Speaking 4–5 · Analyse and evaluate</a> <span>43–48</span></li><li><a href="#t9">Speaking 6 · Create and perform</a> <span>48–56</span></li><li><a href="#t10">Finish · Feedback and goodbye</a> <span>56–60</span></li></ul></section></div><div class="work-area-right"><section class="exercise-card" id="t0"><div class="ex-head"><h2 class="ex-instr">Start · Hello and lead-in</h2><span class="ex-meta">4 min</span></div><p class="ex-intro"><a href="../student/vocabulary.html#s0">Open this exercise on the student page →</a></p><p class="ex-intro">🖼 An early cash machine. When did you last use cash, and for what?</p><ol class="sent-list"><li>Cash, card or phone?</li><li>Has your card ever been refused?</li><li>Are you a saver or a spender?</li></ol><div class="scr"><h3>Script</h3><p><b>You:</b> Hello! How are you today? What’s new since our last lesson?</p><p><b>You:</b> Look at the picture. An early cash machine. When did you last use cash, and for what?</p><p class="s">Student: (two or three sentences)</p><p><b>You:</b> Cash, card or phone?</p><p class="s">Student: …</p><p><b>You:</b> Why? Give me an example.</p><p><b>You:</b> By the end of the lesson you’ll be able to explain and solve a problem with money. We’ll start with eight phrases, and at the end you’ll use them on your own.</p><p class="n">Note one idea the student expresses in a long way. One of today’s phrases will probably replace it. Come back to it in Speaking.</p></div></section><section class="exercise-card" id="t1"><div class="ex-head"><h2 class="ex-instr">Vocabulary 1 · Match the phrases</h2><span class="ex-meta">5 min</span></div><p class="ex-intro"><a href="../student/vocabulary.html#s1">Open this exercise on the student page →</a></p><ol class="sent-list"><li><b>be overdrawn</b>: <mark>have less than zero in your account</mark></li><li><b>be charged twice</b>: <mark>have to pay two times for one thing</mark></li><li><b>owe</b>: <mark>need to give money back to someone</mark></li><li><b>be short of</b>: <mark>not have enough</mark></li><li><b>withdraw</b>: <mark>take money out of your account</mark></li><li><b>go through</b>: <mark>be completed (a payment)</mark></li><li><b>lend</b>: <mark>give for a time</mark></li><li><b>pay back</b>: <mark>return money</mark></li></ol><div class="scr"><h3>Script</h3><p><b>You:</b> Eight phrases. Do the ones you know first, then guess the rest.</p><p><b>You:</b> Which phrase means “have to pay two times for one thing”?</p><p class="s">Student: Be charged twice.</p><p><b>You:</b> And “take money out of your account”?</p><p class="s">Student: Withdraw.</p><p><b>You:</b> Give me an example with “lend” from your own life.</p><p class="s">Student: …</p><p class="n"><b>If the student is stuck,</b> describe a situation, not a definition. Don’t translate.</p><p class="n">Say each phrase as one piece, with the stress on the important word. The student repeats twice.</p></div></section><section class="exercise-card" id="t2"><div class="ex-head"><h2 class="ex-instr">Vocabulary 2 · Complete the sentences</h2><span class="ex-meta">5 min</span></div><p class="ex-intro"><a href="../student/vocabulary.html#s2">Open this exercise on the student page →</a></p><ol class="sent-list"><li>My card payment didn’t <mark>go through</mark>. Can I try again?</li><li>I’m a bit <mark>short of</mark> money until Friday.</li><li>I <mark>owe</mark> my sister twenty euros.</li><li>You can <mark>withdraw</mark> cash at any machine.</li><li>I was <mark>charged</mark> twice for the same ticket!</li><li>Could you <mark>lend</mark> me ten euros? I’ll pay you back tomorrow.</li></ol><div class="scr"><h3>Script</h3><p><b>You:</b> Read each sentence to the end before you choose. The help is usually in the other half.</p><p><b>You:</b> Number 1. What’s the situation here?</p><p class="s">Student: (explains it in simple words)</p><p><b>You:</b> So which phrase fits?</p><p class="s">Student: My card payment didn’t go through. Can I try again?</p><p><b>You:</b> Number 4. Say it again, but about yourself or someone you know.</p><p class="s">Student: …</p><p class="n"><b>If a gap is wrong,</b> read the sentence aloud with the student’s word and ask: “Does it make sense?” Check the form, too: tense and ending.</p></div></section><section class="exercise-card" id="t3"><div class="ex-head"><h2 class="ex-instr">Listening 1–2 · Main idea, then phrases</h2><span class="ex-meta">9 min</span></div><p class="ex-intro"><a href="../student/listening.html#s1">Open this exercise on the student page →</a></p><p class="ex-intro">Two conversations about problems with banks and money. Use the coursebook recording for lesson 14A. The answers are in the official Teacher’s Book.</p><ol class="sent-list"><li>What can go wrong with a payment?</li><li>What will the bank ask you?</li><li>How do you stay calm on the phone?</li></ol><div class="scr"><h3>Script</h3><p><b>You:</b> Two conversations about problems with banks and money. Before we listen: what can go wrong with a payment?</p><p class="s">Student: Maybe…</p><p><b>You:</b> Listen once. Who’s speaking, what’s the topic, and how does it end?</p><p class="s">Student: …</p><p><b>You:</b> Which of your guesses were right?</p><p><b>You:</b> Now listen again and catch at least four phrases of three words or more.</p><p class="s">Student: (reads the phrases)</p><p><b>You:</b> Say this one with the same rhythm as in the recording.</p><p class="n"><b>If the student hears only separate words,</b> stop after one sentence, ask how many words there were and play it again.</p></div></section><section class="exercise-card" id="t4"><div class="ex-head"><h2 class="ex-instr">Grammar 1 · Passives</h2><span class="ex-meta">7 min</span></div><p class="ex-intro"><a href="../student/grammar.html#s1">Open this exercise on the student page →</a></p><div class="grammar-box"><p class="grammar-intro">Use <b>be</b> + past participle when the action matters more than the person. The tense is in <b>be</b>: is paid, was paid, has been paid, will be paid, is being paid. Add <b>by</b> only if it’s important who did it.</p><ol class="grammar-examples"><li>My card was refused.</li><li>The money has been returned.</li><li>You’ll be told by email.</li><li>It’s being checked now.</li></ol></div><ol class="sent-list"><li>My card <mark>was stopped</mark> yesterday.</li><li>The money will <mark>be sent</mark> on Monday.</li><li>Your account <mark>has been</mark> closed.</li><li>The payment is <mark>being</mark> checked at the moment.</li><li>We <mark>weren’t told</mark> about this charge.</li></ol><div class="scr"><h3>Script</h3><p><b>You:</b> Look at sentence a: “My card was refused.” What does it tell us?</p><p class="s">Student: …</p><p><b>You:</b> And sentence b: “The money has been returned.” What’s different?</p><p class="s">Student: …</p><p><b>You:</b> So what’s the rule? Say it in your own words. Then check the box.</p><p><b>You:</b> Now the first one. “was stopped” or “stopped”? Why?</p><p class="s">Student: “was stopped”, because…</p><p class="n">Check that “be” is there: <s>My card stolen</s> → My card <b>was</b> stolen. Ask: “Did the card do it, or did someone do it to the card?”</p></div></section><section class="exercise-card" id="t5"><div class="ex-head"><h2 class="ex-instr">Conversations · Apologizing and offering explanations</h2><span class="ex-meta">4 min</span></div><p class="ex-intro"><a href="../student/grammar.html#s3">Open this exercise on the student page →</a></p><ol class="sent-list"><li>My card doesn’t work. – <mark>I’m sorry about that. It might be the machine.</mark></li><li>I was charged twice. – <mark>I do apologize. There must have been a mistake.</mark></li><li>I forgot my wallet. – <mark>Don’t worry. You can pay next time.</mark></li><li>I’m so sorry, I’ll pay you back tomorrow. – <mark>That’s fine. There’s no hurry.</mark></li></ol><div class="scr"><h3>Script</h3><p><b>You:</b> I’ll say a line. React in two seconds. Ready? “My card doesn’t work.”</p><p class="s">Student: I’m sorry about that. It might be the machine.</p><p><b>You:</b> Good. “I was charged twice.”</p><p class="s">Student: I do apologize. There must have been a mistake.</p><p><b>You:</b> Now you say the lines, and I’ll react. Then we’ll do it again without looking.</p><p class="n">Speed and intonation matter more than grammar here. Do two quick rounds.</p></div></section><section class="exercise-card" id="t6"><div class="ex-head"><h2 class="ex-instr">Speaking 1–2 · Remember and understand</h2><span class="ex-meta">5 min</span></div><p class="ex-intro"><a href="../student/speaking.html#s1">Open this exercise on the student page →</a></p><p class="ex-intro"><b>Remember:</b> meaning → phrase, twice.</p><ol class="sent-list"><li>What’s the difference between lend and borrow? <mark>You lend to someone. You borrow from someone.</mark></li><li>If you’re overdrawn, is there money in your account? <mark>No, you have less than zero.</mark></li></ol><div class="scr"><h3>Script</h3><p><b>You:</b> First step: read the meaning, say the phrase, tap the card. Once slowly, once fast.</p><p><b>You:</b> I’ll help: “have less than zero in your account”.</p><p class="s">Student: Be overdrawn!</p><p><b>You:</b> Now explain. What’s the difference between lend and borrow?</p><p class="s">Student: You lend to someone. You borrow from someone.</p><p><b>You:</b> If you’re overdrawn, is there money in your account?</p><p class="s">Student: No, you have less than zero.</p><p class="n"><b>Why this step:</b> the student can’t use a phrase freely until it comes to mind in two seconds. Put the cards that were slow aside and come back to them before Create.</p></div></section><section class="exercise-card" id="t7"><div class="ex-head"><h2 class="ex-instr">Speaking 3 · Apply: what would you say?</h2><span class="ex-meta">4 min</span></div><p class="ex-intro"><a href="../student/speaking.html#s3">Open this exercise on the student page →</a></p><ol class="sent-list"><li>You’re in a café, and your card is refused. <mark>Sorry, it didn’t go through. Can I try another card?</mark></li><li>You see the same payment two times. <mark>I’ve been charged twice. Could you check, please?</mark></li><li>You need money until payday. <mark>I’m a bit short this week. Could you lend me fifty?</mark></li><li>A friend forgot she owes you money. <mark>By the way, you still owe me for the tickets.</mark></li></ol><div class="scr"><h3>Script</h3><p><b>You:</b> You’re in a café, and your card is refused.</p><p class="s">Student: Sorry, it didn’t go through. Can I try another card?</p><p><b>You:</b> You see the same payment two times.</p><p class="s">Student: I’ve been charged twice. Could you check, please?</p><p><b>You:</b> Good. Now I’m the other person. Say it to me, and I’ll answer.</p><p class="n"><b>If there’s silence,</b> give the first two words of the phrase. Any natural answer is right, not only the model.</p></div></section><section class="exercise-card" id="t8"><div class="ex-head"><h2 class="ex-instr">Speaking 4–5 · Analyse and evaluate</h2><span class="ex-meta">5 min</span></div><p class="ex-intro"><a href="../student/speaking.html#s4">Open this exercise on the student page →</a></p><p class="ex-intro"><b>Analyse:</b> Compare cash, card and phone: which is the safest, which is the quickest and with which one do you spend most?</p><p class="ex-intro"><b>Evaluate:</b> “You should never lend money to friends.” <mark>Open answers: two reasons and an example.</mark></p><div class="scr"><h3>Script</h3><p><b>You:</b> Compare cash, card and phone: which is the safest, which is the quickest and with which one do you spend most?</p><p class="s">Student: …</p><p><b>You:</b> What was the hardest to decide? Why?</p><p><b>You:</b> Now an opinion: “You should never lend money to friends.” How far do you agree?</p><p class="s">Student: I agree up to a point, but…</p><p><b>You:</b> I see it differently. Convince me.</p><p class="n">Always take the other side, even when you agree. The second argument is where the new language appears.</p><p class="n"><b>Short of time?</b> Do only one of the two.</p></div></section><section class="exercise-card" id="t9"><div class="ex-head"><h2 class="ex-instr">Speaking 6 · Create and perform</h2><span class="ex-meta">8 min</span></div><p class="ex-intro"><a href="../student/speaking.html#s6">Open this exercise on the student page →</a></p><p class="ex-intro">You were charged three times for one hotel night. Call the hotel, stay polite, explain the problem and get a date for your money.</p><p class="ex-intro"><mark>Model:</mark> Hello, I stayed with you last weekend, and I’ve been charged three times. I can send you the statement. I understand it was a mistake, but now I’m overdrawn because of it. When will the money be returned? Thirty days is too long. Could it be done by Friday?</p><div class="scr"><h3>Script</h3><p><b>You:</b> You were charged three times for one hotel night. Call the hotel, stay polite, explain the problem and get a date for your money.</p><p><b>You:</b> Two minutes to plan. Key words only. Which five phrases will you use?</p><p class="s">Student: (speaks for two or three minutes)</p><p><b>You:</b> I can see only one payment here.</p><p><b>You:</b> Our system has been updated this week.</p><p><b>You:</b> It will take thirty days.</p><p class="s">Student: …</p><p><b>You:</b> That was good. Now do it again in ninety seconds. Use the phrases you haven’t ticked.</p><p class="n">Don’t interrupt. Write down two strong sentences and two to improve.</p><p class="n"><b>If the student has no ideas,</b> read the first two sentences of the model and let the student continue.</p></div></section><section class="exercise-card" id="t10"><div class="ex-head"><h2 class="ex-instr">Finish · Feedback and goodbye</h2><span class="ex-meta">4 min</span></div><div class="scr"><h3>Script</h3><p><b>You:</b> My favourite sentence today was: “…”. Write it down.</p><p><b>You:</b> Look at this sentence. How could we make it better?</p><p class="s">Student: …</p><p><b>You:</b> Say the whole sentence again.</p><p><b>You:</b> How many phrases did you tick? Which one will you use this week, and where?</p><p class="s">Student: …</p><p><b>You:</b> For next time, record a voice message, about a minute: do the last task again for a friend. Use five phrases.</p><p><b>You:</b> Thank you, that was a great lesson. See you next time. Bye!</p><p class="n"><b>Extra or homework:</b> <a href="../student/grammar.html#s2">Grammar 2 · Make it yours</a>, <a href="../student/listening.html#s3">Listening 3 · Tell it again</a>.</p></div></section>
+<div class="save-note"><span id="st" role="status"></span></div></div></div></main>
+<nav class="nav-foot"><a class="btn btn-ghost" href="../../opener.html">← Unit 14</a><a class="btn btn-primary" href="../student/vocabulary.html">Open the lesson →</a></nav>
+<script>
+</script>
+</body>
+</html>
