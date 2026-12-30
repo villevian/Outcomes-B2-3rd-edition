@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 13 — Life-changing events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F2B900;
+  --yellow-dark:#D9A700;
+  --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a;
+  --muted:#6b6b6b;
+  --line:#e8e8e8;
+  --card:#ffffff;
+  --bg:#faf9f6;
+  --focus:#FFE68C;
+  --success:#059669;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ================ HERO (textbook-style cover, full-width photo) ================ */
+.hero{
+  position:relative;
+  height:min(75vh, 620px);
+  min-height:460px;
+  background:#1a0a06 center/cover no-repeat;
+  overflow:hidden;
+}
+/* Dark gradient from left so overlay text is readable regardless of photo */
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.2) 55%, rgba(0,0,0,0) 72%);
+  z-index:1;
+  pointer-events:none;
+}
+/* Subtle bottom vignette to blend with content area */
+.hero::after{
+  content:'';
+  position:absolute;left:0;right:0;bottom:0;height:90px;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,0.5));
+  z-index:1;
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;
+  max-width:1280px;
+  margin:0 auto;
+  padding:56px 48px 56px;
+  height:100%;
+  display:flex;
+  align-items:flex-end;
+  z-index:2;
+}
+
+/* UNIT CARD — signature yellow-corner block, overlays bottom-left */
+.unit-card{
+  position:relative;
+  background:var(--card);
+  box-shadow:0 30px 60px rgba(0,0,0,0.5), 0 10px 20px rgba(0,0,0,0.25);
+  max-width:460px;
+  width:100%;
+}
+.unit-tag{
+  position:absolute;
+  top:0;left:0;
+  width:72px;height:72px;
+  background:var(--yellow);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:48px;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1;
+  letter-spacing:-0.02em;
+}
+.unit-tag::after{
+  content:'';
+  position:absolute;
+  top:0;right:-12px;
+  border-left:12px solid var(--yellow);
+  border-bottom:12px solid transparent;
+}
+.unit-content{padding:24px 32px 32px 96px}
+.unit-title{
+  font-size:44px;
+  font-weight:800;
+  letter-spacing:-0.025em;
+  line-height:1;
+  margin-bottom:24px;
+}
+.unit-section-label{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+  padding-bottom:6px;
+  border-bottom:2px solid var(--yellow);
+  display:inline-block;
+}
+.unit-outcomes{list-style:none;margin-top:8px}
+.unit-outcomes li{
+  padding:4px 0 4px 18px;
+  position:relative;
+  font-size:14px;
+  color:var(--ink);
+  line-height:1.45;
+}
+.unit-outcomes li::before{
+  content:'•';
+  position:absolute;left:3px;top:3px;
+  color:var(--yellow-dark);
+  font-weight:800;
+  font-size:16px;
+}
+
+/* Caption chip pinned to bottom-right of hero */
+.hero-caption{
+  position:absolute;
+  bottom:28px;right:32px;
+  background:rgba(255,255,255,0.95);
+  padding:10px 16px;
+  max-width:300px;
+  font-size:12px;
+  font-style:italic;
+  line-height:1.45;
+  color:var(--ink);
+  border-left:3px solid var(--yellow);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  z-index:3;
+}
+.hero-caption strong{font-weight:600;font-style:normal;display:block;margin-bottom:2px}
+
+/* ================ SPEAKING SECTION ================ */
+main{max-width:860px;margin:0 auto;padding:64px 40px 80px}
+.section-header{
+  margin-bottom:36px;
+  padding-bottom:22px;
+  border-bottom:2px solid var(--yellow);
+}
+.section-label{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.18em;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.section-title{
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:-0.015em;
+  line-height:1.1;
+}
+
+.exercise{margin-bottom:32px}
+.ex-header{
+  display:flex;
+  gap:16px;
+  margin-bottom:16px;
+  align-items:baseline;
+}
+.ex-number{
+  color:var(--yellow-dark);
+  font-weight:800;
+  font-size:20px;
+  flex-shrink:0;
+  line-height:1.3;
+  min-width:20px;
+}
+.ex-instruction{
+  font-size:16.5px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.45;
+}
+
+/* QUESTIONS */
+.questions{padding-left:36px}
+.question{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:3px solid var(--yellow);
+  padding:18px 20px;
+  margin-bottom:12px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.question:hover{
+  border-left-color:var(--yellow-dark);
+  box-shadow:0 2px 12px rgba(0,0,0,0.04);
+}
+.q-text{
+  font-size:15px;
+  line-height:1.5;
+  color:var(--ink);
+  margin-bottom:12px;
+  display:flex;
+  gap:10px;
+}
+.q-num{
+  color:var(--muted);
+  font-weight:600;
+  flex-shrink:0;
+  min-width:18px;
+}
+.q-input{
+  width:100%;
+  min-height:76px;
+  padding:11px 13px;
+  border:1px solid var(--line);
+  background:#fafaf7;
+  font-family:inherit;
+  font-size:14.5px;
+  color:var(--ink);
+  resize:vertical;
+  line-height:1.5;
+  transition:all .15s;
+}
+.q-input:focus{
+  outline:none;
+  border-color:var(--yellow);
+  background:white;
+  box-shadow:0 0 0 3px var(--focus);
+}
+.q-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:8px;
+  font-size:12px;
+  color:var(--muted);
+}
+.save-status{
+  opacity:0;
+  transition:opacity .3s;
+  color:var(--success);
+  font-weight:500;
+}
+.save-status.visible{opacity:1}
+
+/* FINAL TASK (highlighted) */
+.final-task{
+  background:var(--yellow-soft);
+  border:1px solid #f0d47a;
+  padding:24px 28px;
+  margin-top:28px;
+  position:relative;
+}
+.final-task::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:var(--yellow-dark);
+}
+.final-task .ex-header{margin-bottom:12px}
+.final-task .ex-number{color:var(--yellow-dark)}
+.final-task-input{
+  width:100%;
+  min-height:110px;
+  padding:13px 15px;
+  border:1px solid #e6c766;
+  background:white;
+  font-family:inherit;
+  font-size:14.5px;
+  color:var(--ink);
+  resize:vertical;
+  line-height:1.5;
+}
+.final-task-input:focus{
+  outline:none;
+  border-color:var(--yellow-dark);
+  box-shadow:0 0 0 3px var(--focus);
+}
+
+/* LESSONS INDEX — cards linking to each section of lesson 1A */
+.lessons-index{
+  margin-top:48px;
+  padding-top:32px;
+  border-top:2px solid var(--yellow);
+}
+.li-head{margin-bottom:20px}
+.li-label{
+  font-size:11px;font-weight:800;letter-spacing:0.16em;
+  text-transform:uppercase;color:var(--yellow-dark);margin-bottom:6px;
+}
+.li-head .li-label{
+  background:var(--yellow);color:var(--ink);
+  padding:6px 12px;display:inline-block;
+  font-size:13px;letter-spacing:0.04em;text-transform:none;
+}
+.li-sub{font-size:13px;color:var(--muted);margin-top:8px}
+.li-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.li-grid{grid-template-columns:1fr}}
+.li-card{
+  display:grid;
+  grid-template-columns:40px 1fr auto;
+  gap:14px;
+  align-items:center;
+  padding:14px 16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  text-decoration:none;
+  color:var(--ink);
+  transition:all .15s;
+}
+.li-card:hover{
+  border-color:var(--yellow-dark);
+  box-shadow:0 4px 16px rgba(0,0,0,0.06);
+  transform:translateY(-1px);
+}
+.li-num{
+  background:var(--yellow);color:var(--ink);
+  width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:16px;
+}
+.li-body .li-kind{
+  font-size:10.5px;font-weight:700;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:2px;
+}
+.li-body .li-title{
+  font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;
+}
+.li-body .li-meta{
+  font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4;
+}
+.li-arrow{
+  font-size:18px;color:var(--yellow-dark);font-weight:700;
+}
+.li-coming{opacity:0.55;cursor:not-allowed}
+.li-coming .li-arrow{
+  font-size:10px;letter-spacing:0.12em;text-transform:uppercase;
+  background:var(--line);color:var(--muted);padding:3px 8px;
+}
+.li-coming:hover{transform:none;border-color:var(--line);box-shadow:none}
+
+/* NAV / FOOTER */
+.nav-foot{
+  max-width:860px;
+  margin:0 auto;
+  padding:0 40px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 20px;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  transition:all .15s;
+}
+.btn-primary{
+  background:var(--ink);
+  color:white;
+}
+.btn-primary:hover{background:#333}
+.btn-ghost{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--line);
+}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+/* RESPONSIVE */
+@media (max-width:860px){
+  .hero-inner{
+    grid-template-columns:1fr;
+    padding:24px 20px 32px;
+    gap:24px;
+  }
+  .hero{height:auto;min-height:420px}.hero-inner{padding:32px 24px}
+  .unit-content{padding:20px 24px 28px 90px}
+  .unit-title{font-size:36px;margin-bottom:24px}
+  .unit-tag{width:64px;height:64px;font-size:42px}
+  main{padding:40px 20px 60px}
+  .section-title{font-size:26px}
+  .questions{padding-left:0}
+  .nav-foot{padding:0 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+}
+
+/* simple light cover until the unit gets its own photo */
+.hero{height:auto;min-height:0;background:var(--yellow-soft)}.hero::before,.hero::after{display:none}
+.hero-inner{height:auto;align-items:center;gap:40px;padding:48px}.unit-card{box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.li-soon{padding:18px 20px;border:1px dashed #cfcfcf;color:var(--muted);font-size:14px;background:#fff}
+@media(max-width:800px){.hero-inner{flex-direction:column;align-items:flex-start;padding:28px 20px}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="hero-inner"><article class="unit-card"><div class="unit-tag" style="font-size:36px">13</div><div class="unit-content"><h1 class="unit-title" style="overflow-wrap:anywhere;font-size:clamp(28px,5vw,40px)">Life-changing events</h1><div class="unit-section-label">In this unit, you:</div><ul class="unit-outcomes"><li>share news about people</li><li>share good and bad advice</li><li>discuss values that matter to you</li></ul></div></article></div></section>
+<main>
+<header class="section-header"><div class="section-label">Speaking</div><h2 class="section-title">Start here</h2></header>
+<div class="exercise"><div class="ex-header"><span class="ex-number">1</span><div class="ex-instruction">Think about these questions, then discuss them in the lesson.</div></div><div class="questions"><div class="question" data-id="u13-q1"><div class="q-text"><span class="q-num">1</span>Who did you last meet after a long time?</div><textarea class="q-input" aria-label="My answer 1" placeholder="Reflect in English before class…"></textarea><div class="q-foot"><span>Your notes stay on this device</span><span class="save-status">✓ Saved</span></div></div><div class="question" data-id="u13-q2"><div class="q-text"><span class="q-num">2</span>What is the best advice you have been given?</div><textarea class="q-input" aria-label="My answer 2" placeholder="Reflect in English before class…"></textarea><div class="q-foot"><span>Your notes stay on this device</span><span class="save-status">✓ Saved</span></div></div><div class="question" data-id="u13-q3"><div class="q-text"><span class="q-num">3</span>Which family tradition do you like most?</div><textarea class="q-input" aria-label="My answer 3" placeholder="Reflect in English before class…"></textarea><div class="q-foot"><span>Your notes stay on this device</span><span class="save-status">✓ Saved</span></div></div></div></div>
+<section class="lessons-index"><div class="li-head"><div class="li-label">Lessons</div></div><div class="li-grid"><a class="li-card" href="13a-lifes-a-journey/student/lesson.html"><span class="li-num" style="font-size:13px">13A</span><div class="li-body"><div class="li-title">Life’s a journey</div><div class="li-meta">Major life events · The past perfect simple and continuous · Showing uncertainty</div></div><span class="li-arrow">→</span></a><a class="li-card" href="13b-a-brand-new-you/student/lesson.html"><span class="li-num" style="font-size:13px">13B</span><div class="li-body"><div class="li-title">A brand new you</div><div class="li-meta">Be always / constantly -ing, wish and would</div></div><span class="li-arrow">→</span></a><a class="li-card" href="13c-from-the-cradle-to-the-grave/student/lesson.html"><span class="li-num" style="font-size:13px">13C</span><div class="li-body"><div class="li-title">From the cradle to the grave</div><div class="li-meta">Values and concepts</div></div><span class="li-arrow">→</span></a></div></section>
+
+</main>
+<nav class="nav-foot"><a class="btn btn-ghost" href="../../course-book.html">← All units</a><a class="btn btn-primary" href="13a-lifes-a-journey/student/lesson.html">Start Lesson 13A →</a></nav>
+<script>
+(function(){
+  const KEY='outcomes-u13-opener-v1';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}};
+  const save=(d)=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+  const state=load();
+  document.querySelectorAll('[data-id]').forEach(el=>{
+    const id=el.getAttribute('data-id');
+    const input=el.querySelector('textarea');
+    if(!input) return;
+    if(state[id]) input.value=state[id];
+    let timer;
+    input.addEventListener('input',()=>{
+      state[id]=input.value;
+      clearTimeout(timer);
+      timer=setTimeout(()=>{
+        save(state);
+        const s=el.querySelector('.save-status');
+        if(s){s.classList.add('visible');setTimeout(()=>s.classList.remove('visible'),1500)}
+      },400);
+    });
+  });
+})();
+</script>
+</body>
+</html>
