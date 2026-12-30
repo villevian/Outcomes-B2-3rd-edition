@@ -150,8 +150,6 @@ main{max-width:1400px;margin:0 auto;padding:48px 40px 20px}
 .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
 
-.btn-soon,.btn-soon:hover{cursor:default;color:var(--muted);border:1px dashed #cfcfcf}
-
 /* VOCABULARY TOGGLE */
 .vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
 .vocab-toggle-btn{width:100%;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:14px 18px;font-family:inherit;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .15s;text-align:left}
@@ -192,7 +190,9 @@ main{max-width:1400px;margin:0 auto;padding:48px 40px 20px}
 
 <nav class="crumb" aria-label="Breadcrumb">
   <div class="crumb-left">
-    <a href="../../../../course-book.html">Unit 2 · Sightseeing</a>
+    <a href="../../../../course-book.html">Course Book</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../opener.html">Unit 2 · Sightseeing</a>
     <span class="crumb-sep">›</span>
     <span>2A</span>
     <span class="crumb-sep">›</span>
@@ -420,7 +420,7 @@ main{max-width:1400px;margin:0 auto;padding:48px 40px 20px}
 </main>
 
 <nav class="nav-foot" aria-label="Lesson sections">
-  <span class="btn btn-ghost btn-soon" aria-disabled="true">← Listening · coming soon</span>
+  <a class="btn btn-ghost" href="listening.html">← Listening</a>
   <div class="section-progress" aria-label="Lesson 2A progress">
     <span class="step done" title="Vocabulary"></span>
     <span class="step done" title="Listening"></span>
@@ -429,7 +429,7 @@ main{max-width:1400px;margin:0 auto;padding:48px 40px 20px}
     <span class="step" title="Conversation Practice"></span>
     <span class="step-label">3 / 5</span>
   </div>
-  <span class="btn btn-ghost btn-soon" aria-disabled="true">Developing Conversations · coming soon →</span>
+  <a class="btn btn-primary" href="conversations.html">Continue to Developing Conversations →</a>
 </nav>
 
 <script>
