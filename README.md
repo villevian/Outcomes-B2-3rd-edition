@@ -155,7 +155,7 @@ Units done: **1, 2** (158 words total with UA translations)
 
 | Unit | Opener | 1A | 1B | 1C | 1D | Vocab | Teacher book |
 |---|---|---|---|---|---|---|---|
-| 1 Entertainment | ✅ | ✅ (all 6) | Vocabulary, Speaking | — | — | ✅ | — |
+| 1 Entertainment | ✅ | ✅ (all 6) | Vocabulary, Speaking | ✅ (audio pending) | — | ✅ | — |
 | 2 Sightseeing | — | — | — | — | — | ✅ | — |
 | 3 Things you need | — | — | — | — | — | — | — |
 | … | | | | | | | |
@@ -168,6 +168,8 @@ Units done: **1, 2** (158 words total with UA translations)
 5. Developing Conversations · Disagreeing politely (softener bank, rewrites)
 6. Conversation Practice · Student A/B guide + speaking timer + wrap-up
 
-**1B in progress** — Vocabulary (Plots) and Speaking are live; Reading and Teacher's Book are not in the repo yet. Adjectives and adverbs belong to 1C.
+**1B in progress** — Vocabulary (Plots) and Speaking are live; Reading and Teacher's Book are not in the repo yet. 
+
+**1C** — all 4 sections live: Vocabulary, Listening, Grammar (adjectives and adverbs), Speaking Task. The recording is pending: save it as `1c-in-the-picture/audio/1c_museum_guide.mp3` and the player appears by itself. Script: `1c-in-the-picture/teacher/listening-script.html`.
 
 **Next**: finish 1B, then build Teacher view mirror pages for all of 1A.

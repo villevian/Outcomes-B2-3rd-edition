@@ -2,106 +2,622 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1B · Vocabulary (Student)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1B · Vocabulary (Student) — Plots</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--yellow:#F2B900;--yellow-dark:#D9A700;--yellow-soft:#FFF4CC;--ink:#1a1a1a;--muted:#6b6b6b;--line:#e8e8e8;--card:#fff;--bg:#faf9f6;--focus:#FFE68C;--ok:#059669;--no:#b3392f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
-main,.crumbs{max-width:1100px;margin:auto;padding:18px 40px 0}
-.crumbs{font-size:12.5px;color:var(--muted)}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--ink)}
-.label{display:flex;align-items:center;gap:10px;margin:8px 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.label b{background:var(--yellow);color:var(--ink);font-weight:800;font-size:14px;letter-spacing:.02em;padding:4px 10px}
-h1{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
-h1+p{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
-h2{margin:0 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line);font-size:18px;line-height:1.4}
-section{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:26px 30px;margin:0 0 24px}
-section label{font-weight:600}li label{font-weight:500}
-.box{background:var(--yellow-soft);border:1px solid #f0d47a;padding:12px 16px;font-weight:600}
-li{margin:12px 0}li::marker{font-weight:700;color:var(--muted)}
-input,select,textarea{font:inherit;font-weight:500;color:inherit;background:#fff;border:1px solid #8a8a8a;border-radius:3px;padding:7px 10px;max-width:100%}
-textarea{display:block;width:100%;min-height:120px;margin-top:6px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow-dark);box-shadow:0 0 0 3px var(--focus)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--yellow-dark);outline-offset:2px}
-button{font:inherit;font-size:14px;font-weight:600;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:10px 20px;margin:8px 8px 0 0;cursor:pointer}
-button:hover{background:#333}button.alt{background:#fff;color:var(--ink);border-color:#8a8a8a}button.alt:hover{border-color:var(--ink)}
-.good{border:2px solid var(--ok);background:#eaf7ef}.bad{border:2px solid var(--no);background:#fdeeec}
-.answers{margin-top:16px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:14px 20px}.answers li{margin:4px 0}
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.roles div{background:#fafaf7;border:1px solid var(--line);border-top:4px solid var(--yellow);padding:16px 20px}
-#ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:2px 16px}
-#ticks label{display:block;padding:6px 0;font-weight:500;cursor:pointer}#ticks input{width:20px;height:20px;vertical-align:middle;margin:0 8px 0 0;accent-color:var(--yellow-dark)}
-#time{font-size:44px;font-weight:800;margin-top:14px;font-variant-numeric:tabular-nums}
-.saved{color:var(--muted);font-size:13px}
-nav.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:24px 0 48px}
-nav.foot a{font-size:14px;font-weight:600;text-decoration:none;padding:11px 20px;color:var(--ink);border:1px solid #8a8a8a}
-nav.foot a:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media (max-width:860px){main,.crumbs{padding:16px 20px 0}h1{font-size:26px}section{padding:20px 18px}}
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --vocab-tint:#efe8f5; --vocab-accent:#7a4a8a;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+@media (max-width:1100px){.layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+body.layout-horizontal main,body.layout-horizontal .lesson-head,body.layout-horizontal .crumb,body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+@media (max-width:1100px){body.layout-horizontal .work-area{display:block}body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:24px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:12px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:6px}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:40px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* WORD BANK — 10 adjectives floating */
+.word-bank{
+  background:linear-gradient(180deg, #ede4f3 0%, #e0d5e9 100%);
+  border:1px solid #d3c5de;
+  border-left:4px solid var(--vocab-accent);
+  padding:20px 24px;
+  margin-bottom:28px;
+}
+.word-bank-head{
+  font-size:11px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--vocab-accent);margin-bottom:12px;
+}
+.word-bank-grid{display:flex;flex-wrap:wrap;gap:8px}
+.word-chip{
+  background:white;
+  border:1px solid #d3c5de;
+  padding:8px 14px;
+  font-size:14px;font-weight:600;
+  color:var(--vocab-accent);
+  cursor:grab;
+  user-select:none;
+  transition:all .15s;
+  border-radius:3px;
+  position:relative;
+}
+.word-chip:hover{background:var(--vocab-accent);color:white;border-color:var(--vocab-accent);transform:translateY(-1px);box-shadow:0 3px 10px rgba(122,74,138,0.25)}
+.word-chip.used{opacity:0.3;cursor:default;background:var(--vocab-accent);color:white;pointer-events:none}
+.word-chip-ipa{font-size:10.5px;font-weight:400;opacity:0.75;margin-left:4px}
+
+/* EXERCISE CARD */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+
+/* Ex 5 GAP-FILL: sentences with slot */
+.sent-list{list-style:none;counter-reset:sl;display:grid;gap:10px}
+.sent-list li{
+  counter-increment:sl;
+  padding:14px 16px 14px 44px;
+  position:relative;
+  background:#fafaf7;
+  border:1px solid transparent;
+  font-size:14.5px;
+  line-height:1.65;
+  color:var(--ink);
+  transition:all .15s;
+  min-height:52px;
+}
+.sent-list li::before{
+  content:counter(sl);
+  position:absolute;left:14px;top:14px;
+  font-weight:700;color:var(--muted);
+}
+.sent-list li:hover{background:white;border-color:var(--line)}
+.sent-list li.filled{background:#f3f9f5;border-color:#c7e4d1}
+.sent-slot{
+  display:inline-flex;
+  align-items:center;
+  min-width:130px;
+  padding:3px 10px;
+  margin:0 4px;
+  border:2px dashed var(--vocab-accent);
+  background:white;
+  font-weight:700;
+  color:var(--vocab-accent);
+  border-radius:3px;
+  cursor:pointer;
+  transition:all .15s;
+  font-size:14px;
+}
+.sent-slot.empty{color:#b8a5c4;font-weight:500;font-style:italic}
+.sent-slot.filled{background:var(--vocab-accent);color:white;border-style:solid;cursor:pointer}
+.sent-slot.filled:hover{background:#5c3869}
+.sent-slot .remove-x{opacity:0;margin-left:6px;font-weight:700}
+.sent-slot.filled:hover .remove-x{opacity:1}
+
+/* Ex 6: pronunciation practice audio player */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:18px 22px;margin:14px 0;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.play-btn{width:48px;height:48px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.play-btn:hover{background:#1e3860}
+.play-btn svg{width:18px;height:18px}
+.player-info{min-width:0}
+.player-title{font-size:14px;font-weight:700;color:var(--ink)}
+.player-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.drive-fallback{grid-column:1 / -1;margin-top:8px}
+.drive-fallback iframe{width:100%;height:170px;border:none;background:white;display:block}
+.player-note{grid-column:1 / -1;font-size:11.5px;color:var(--muted);margin-top:4px}
+
+/* Hard-to-say chips (Ex 6 reflection) */
+.hard-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hard-chip{background:#fff;border:1px solid var(--line);padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;border-radius:999px;transition:all .15s}
+.hard-chip:hover{border-color:var(--vocab-accent);color:var(--vocab-accent)}
+.hard-chip.marked{background:#fdf0e5;border-color:#e89d6a;color:#b4531a}
+
+/* Ex 7: adjective → associations grid */
+.assoc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.assoc-row{
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:14px;
+  align-items:center;
+  padding:12px 14px;
+  background:#fafaf7;
+  border:1px solid transparent;
+  transition:all .15s;
+}
+.assoc-row:hover{background:white;border-color:var(--line)}
+.assoc-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.assoc-adj{
+  font-size:15px;font-weight:700;color:var(--vocab-accent);
+  background:white;
+  padding:8px 12px;
+  border:1px solid #d3c5de;
+  text-align:center;
+}
+.assoc-input{
+  width:100%;border:none;background:transparent;
+  font-family:inherit;font-size:14px;color:var(--ink);padding:6px 10px;
+}
+.assoc-input:focus{outline:none;background:white}
+.assoc-input::placeholder{color:#b8b8b8;font-style:italic;font-size:13px}
+.assoc-hint{
+  grid-column:2;font-size:11.5px;color:var(--muted);font-style:italic;margin-top:-2px;
+}
+@media (max-width:860px){.assoc-row{grid-template-columns:1fr}.assoc-adj{justify-self:start}}
+
+/* Reveal */
+.reveal-wrap{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+.answers{margin-top:16px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:16px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:4px 0 4px 26px;font-size:14px;line-height:1.55;position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:4px;font-weight:700;color:var(--yellow-dark)}
+.answers-list li strong{color:var(--yellow-dark);font-weight:700}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  main{padding:32px 20px 20px}
+  .exercise-card{padding:20px 18px}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+
+/* VOCABULARY TOGGLE — shared across sections */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--yellow);
+  padding:14px 18px;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#fffbe8}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{
+  background:#fffbe8;
+  border:1px solid #f0d47a;
+  border-top:none;
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  animation:fadeIn .25s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.vt-group-head{
+  font-size:10.5px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--yellow-dark);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f0d47a;
+}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vocab-toggle-wrap{padding:16px 20px 0}.vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}}
+
+.grammar-box{
+  background:linear-gradient(180deg, #e6f0ea 0%, #daeae0 100%);
+  border:1px solid #c1d8c8;
+  padding:22px 26px;
+  margin-bottom:28px;
+  position:relative;
+}
+.grammar-box::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:#5a8a71;
+}
+.grammar-label{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#2e5a40;
+  margin-bottom:6px;
+}
+.grammar-title{
+  font-size:22px;
+  font-weight:800;
+  color:#2e5a40;
+  letter-spacing:-0.015em;
+  margin-bottom:12px;
+}
+.grammar-intro{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.grammar-intro em{font-style:italic;color:#2e5a40;font-weight:600}
+.grammar-examples{list-style:none;counter-reset:ge}
+.grammar-examples li{
+  counter-increment:ge;
+  padding:8px 0 8px 32px;
+  position:relative;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink);
+  border-bottom:1px dashed rgba(90,138,113,0.3);
+}
+.grammar-examples li:last-child{border-bottom:none}
+.grammar-examples li::before{
+  content:counter(ge, lower-alpha);
+  position:absolute;
+  left:4px;top:8px;
+  font-weight:700;
+  color:#5a8a71;
+  font-size:13px;
+}
+.grammar-examples li strong{font-weight:700;color:#2e5a40;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+.grammar-examples li em{font-style:italic;color:#4a4a4a}
+.grammar-ref{
+  margin-top:12px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:white;
+  border:1px solid #c1d8c8;
+  padding:6px 12px;
+  font-size:12px;
+  font-weight:600;
+  color:#2e5a40;
+  text-decoration:none;
+  letter-spacing:0.02em;
+}
+.grammar-ref:hover{background:#2e5a40;color:white}
+.grammar-ref .ref-badge{
+  background:#5a8a71;
+  color:white;
+  width:18px;height:18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:11px;
+  border-radius:50%;
+}
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:24px 28px;margin-bottom:24px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;width:100%}
+.player-info{min-width:0}
+.player-title{font-size:15.5px;font-weight:700}
+.player-sub{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.player-track-no{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:4px}
+.player-note{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:6px}
+.guide{margin-bottom:32px}
+.guide-head{
+  font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;text-align:center;
+}
+.guide-flow{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  align-items:start;
+}
+.role-col{display:grid;gap:12px}
+.role-header{
+  padding:10px 16px;
+  font-weight:800;font-size:14px;letter-spacing:0.04em;
+  color:white;
+  text-align:center;
+}
+.role-a .role-header{background:var(--role-a)}
+.role-b .role-header{background:var(--role-b)}
+.step-card{
+  background:white;
+  border:1px solid var(--line);
+  padding:14px 16px;
+  position:relative;
+  transition:all .15s;
+}
+.role-a .step-card{border-left:4px solid var(--role-a)}
+.role-b .step-card{border-left:4px solid var(--role-b)}
+.step-card:hover{box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.step-card .step-n{
+  position:absolute;top:-10px;left:-10px;
+  width:24px;height:24px;
+  background:var(--yellow);color:var(--ink);
+  font-weight:800;font-size:12px;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-card .step-kind{
+  font-size:10.5px;font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+}
+.step-card .step-text{font-size:14px;line-height:1.55;color:var(--ink)}
+.step-card .step-text em{font-style:italic;color:#555}
+.step-card .step-text strong{font-weight:700}
+.timer-panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:24px 28px;
+  margin-bottom:24px;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:24px;
+  align-items:center;
+}
+.timer-display{
+  font-family:'Inter',sans-serif;
+  font-variant-numeric:tabular-nums;
+  font-size:48px;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:-0.02em;
+  line-height:1;
+}
+.timer-display.warn{color:var(--leadin-accent)}
+.timer-display.done{color:var(--success)}
+.timer-info{min-width:0}
+.timer-label{font-size:11.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.timer-sub{font-size:13px;color:var(--ink);line-height:1.5}
+.timer-controls{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{
+  background:var(--ink);color:white;border:none;
+  padding:10px 16px;font-family:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .15s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.tbtn:hover{background:#333}
+.tbtn-sec{background:white;color:var(--ink);border:1px solid var(--line)}
+.tbtn-sec:hover{border-color:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+:root{--role-a:#2b6b7a;--role-b:#8a5a2b;}
+.leadin a{color:var(--leadin-accent)}
+@media (max-width:700px){.guide-flow,.timer-panel{grid-template-columns:1fr}}
+/* additions for 1B and 1C, built from the 1A blocks */
+.leadin img{display:block;width:100%;height:auto;margin-bottom:8px}.credit{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.leadin ol,.leadin ul,.exercise-card ul,.plain{padding-left:22px;font-size:14px;line-height:1.55;margin-bottom:12px}.leadin li,.plain li,.exercise-card ul li{margin:5px 0}
+.leadin label{display:block;font-size:13.5px;font-weight:600;margin:10px 0 6px}
+.word-chip{cursor:default}.word-chip:hover{background:white;color:var(--vocab-accent);border-color:#d3c5de;transform:none;box-shadow:none}
+.ex-meta{font-size:11.5px;color:var(--muted);white-space:nowrap}.ex-intro{font-size:14.5px;margin-bottom:14px}
+.exercise-card label.f{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+.pad{display:block;width:100%;min-height:110px;border:1px solid var(--line);background:#fafaf7;padding:12px 14px;font:inherit;font-size:14.5px;color:var(--ink);resize:vertical}
+.sent-list .pad{min-height:62px;background:#fff;margin-top:8px}
+.pad:focus{outline:none;background:#fff;border-color:var(--yellow);box-shadow:0 0 0 2px var(--focus)}
+.gap{width:170px;max-width:100%;border:none;border-bottom:2px solid var(--yellow-dark);background:transparent;font:inherit;font-weight:600;text-align:center;padding:2px 6px;color:var(--ink)}
+.pick{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:#fff;border:1px solid #b9b9b9;padding:6px 8px;max-width:100%}
+.gap:focus,.pick:focus{outline:none;background:#fff;box-shadow:0 0 0 3px var(--focus)}
+.match li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center}.match label{font-weight:700;color:var(--vocab-accent)}.match .pick{width:100%}
+.good{background:#eaf7ef;border-color:var(--success);box-shadow:inset 0 0 0 1px var(--success)}.bad{background:#fdeeec;border-color:#b3392f;box-shadow:inset 0 0 0 1px #b3392f}
+.answers{display:block;font-size:14px;line-height:1.7}.answers ul{margin:8px 0 0}
+[hidden]{display:none!important}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.use{background:#fff1f6;border:2px solid #d6336c;border-radius:14px;padding:14px 18px;margin-bottom:24px}
+.use-h{font-weight:700;color:#a61e4d;font-size:17px}.use-s{font-size:14px;color:#7a1f44;margin:2px 0 8px}
+.tick{display:flex;gap:8px;align-items:flex-start;font-size:15px;padding:4px 0;cursor:pointer}.tick input{margin-top:3px;width:18px;height:18px;flex-shrink:0}
+.use #count{color:#a61e4d;font-weight:700;margin-top:8px}
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.ticks .tick{background:#fafaf7;padding:10px 14px}
+.player{grid-template-columns:1fr}.player audio{width:100%;display:block}
+.grammar-examples li{line-height:1.55}
+.step-card{padding-left:18px}
+.script p{font-size:15.5px;line-height:1.75;margin-bottom:14px}
+button:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--yellow-dark);outline-offset:2px}
+@media (max-width:700px){.vt-label{flex-shrink:1}.vt-count{display:none}.vt-arrow{margin-left:auto}.lesson-outcomes,.lesson-head>*{min-width:0}}
+@media (max-width:600px){.match li{grid-template-columns:1fr;gap:6px}}
 </style>
 </head>
-<body>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../course-book.html">All units</a> › <a href="../../opener.html">Unit 1 · Entertainment</a> › 1B › Vocabulary</nav>
+<body class="layout-horizontal">
+
+<nav class="crumb" aria-label="Breadcrumb">
+  <div class="crumb-left">
+    <a href="../../../../course-book.html">Unit 1 · Entertainment</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../opener.html">1B</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Vocabulary</span>
+  </div>
+</nav>
+
+<header class="lesson-head">
+  <div>
+    <div class="lesson-tag"><span class="lesson-tag-num">1B</span><span class="lesson-tag-section">Section 1 · Vocabulary</span></div>
+    <h1 class="lesson-title">Plots</h1>
+  </div>
+  <aside class="lesson-outcomes">
+    <div class="lesson-outcomes-label">In this lesson, you:</div>
+    <ul>
+      <li class="active">use twelve words and phrases for plots</li>
+      <li class="active">explain what a film is about</li>
+      <li>say why it appeals to people</li>
+      <li>choose something to watch together</li>
+    </ul>
+  </aside>
+</header>
+
+<!-- VOCABULARY TOGGLE -->
+<section class="vocab-toggle-wrap">
+  <button class="vocab-toggle-btn" id="vocabToggleBtn" type="button" aria-expanded="false" aria-controls="vocabTogglePanel">
+    <span class="vt-icon">📖</span><span class="vt-label">Key vocabulary for this lesson</span><span class="vt-count">12 words and phrases for plots</span><span class="vt-arrow">▾</span>
+  </button>
+  <div class="vocab-toggle-panel" id="vocabTogglePanel" hidden>
+    <div class="vt-group">
+      <div class="vt-group-head">What kind of film</div>
+      <div class="vt-list">
+        <div class="vt-item"><span class="vt-word">a smash hit</span> <span class="vt-ipa">smæʃ hɪt</span> <span class="vt-gloss">a huge commercial success</span></div>
+        <div class="vt-item"><span class="vt-word">a sequel</span> <span class="vt-ipa">ˈsiːkwəl</span> <span class="vt-gloss">a film that continues an earlier story</span></div>
+        <div class="vt-item"><span class="vt-word">a remake</span> <span class="vt-ipa">ˈriːˌmeɪk</span> <span class="vt-gloss">a new version of an older film</span></div>
+        <div class="vt-item"><span class="vt-word">an adaptation</span> <span class="vt-ipa">əˈdæpʃ(ə)n</span> <span class="vt-gloss">a film made from a book or play</span></div>
+      </div>
+    </div>
+    <div class="vt-group">
+      <div class="vt-group-head">Story and quality</div>
+      <div class="vt-list">
+        <div class="vt-item"><span class="vt-word">the cast</span> <span class="vt-ipa">kɑːst</span> <span class="vt-gloss">all the actors in a film</span></div>
+        <div class="vt-item"><span class="vt-word">a flaw</span> <span class="vt-ipa">flɔː</span> <span class="vt-gloss">a weakness or fault</span></div>
+        <div class="vt-item"><span class="vt-word">twists and turns</span> <span class="vt-gloss">unexpected changes in a story</span></div>
+        <div class="vt-item"><span class="vt-word">an all-time classic</span> <span class="vt-gloss">a work people admire for generations</span></div>
+      </div>
+    </div>
+    <div class="vt-group">
+      <div class="vt-group-head">What it does</div>
+      <div class="vt-list">
+        <div class="vt-item"><span class="vt-word">tackle an issue</span> <span class="vt-gloss">deal with a difficult subject</span></div>
+        <div class="vt-item"><span class="vt-word">touch on</span> <span class="vt-gloss">mention something briefly</span></div>
+        <div class="vt-item"><span class="vt-word">be shot in</span> <span class="vt-gloss">be filmed in a place</span></div>
+        <div class="vt-item"><span class="vt-word">revolve around</span> <span class="vt-gloss">have something as its main subject</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <main>
-<p class="label"><b>1B</b> Vocabulary</p>
-<h1>Plots</h1>
-<p>Learn twelve words and phrases for explaining what a film is about and how good it is.</p>
+  <div class="section-head"><span class="section-kind">Vocabulary</span><span class="section-sub">Learn twelve words and phrases for explaining what a film is about and how good it is</span></div>
+  <div class="work-area">
+  <div class="work-area-left">
+  <section class="word-bank"><h2 class="word-bank-head">Word bank · Exercise 2</h2><div class="word-bank-grid"><span class="word-chip">adaptation</span><span class="word-chip">cast</span><span class="word-chip">classic</span><span class="word-chip">flaw</span><span class="word-chip">remake</span><span class="word-chip">revolves</span><span class="word-chip">sequel</span><span class="word-chip">shot</span><span class="word-chip">smash</span><span class="word-chip">tackles</span><span class="word-chip">touches</span><span class="word-chip">twists</span></div></section>
 
-<section id="s1">
-<h2>1 · Match the phrases with their meanings (7 min)</h2>
-<div class="ex">
-<ol id="match"></ol>
-<button data-check>Check</button><button class="alt" data-reveal>Reveal answers</button>
-<div class="answers" hidden><ol id="matchkey"></ol></div>
+  </div>
+  <div class="work-area-right">
+  <section class="exercise-card">
+    <div class="ex-head"><span class="ex-num">1</span><h2 class="ex-instr">Match the phrases with their meanings</h2><span class="ex-meta">7 min</span></div>
+    <div class="ex">
+<ol class="sent-list match" id="match"></ol>
+<div class="btns"><button class="btn btn-primary" data-check="" type="button">Check</button><button class="reveal-btn" data-reveal="" type="button">Reveal answers</button></div>
+<div class="answers" hidden=""><div class="answers-head">Answers</div><ol class="answers-list" id="matchkey"></ol></div>
 </div>
-</section>
-
-<section id="s2">
-<h2>2 · Complete the comments (8 min)</h2>
-<p class="box">adaptation · cast · classic · flaw · remake · revolves · sequel · shot · smash · tackles · touches · twists</p>
-<div class="ex">
-<ol>
-<li>The comedy was a <input id="g1" data-save data-a="smash" aria-label="Gap 1"> hit. Tickets sold out for weeks.</li>
-<li>The <input id="g2" data-save data-a="sequel" aria-label="Gap 2"> picks up the story ten years later.</li>
-<li>This <input id="g3" data-save data-a="remake" aria-label="Gap 3"> keeps the plot of the 1970s original but moves it to modern Chicago.</li>
-<li>It's a faithful <input id="g4" data-save data-a="adaptation" aria-label="Gap 4"> of a short novel.</li>
-<li>There isn't one weak actor in the <input id="g5" data-save data-a="cast" aria-label="Gap 5">.</li>
-<li>Its only real <input id="g6" data-save data-a="flaw" aria-label="Gap 6"> is that it's forty minutes too long.</li>
-<li>After so many <input id="g7" data-save data-a="twists" aria-label="Gap 7"> and turns, I didn't know who to trust.</li>
-<li>Three generations of my family love it. It's an all-time <input id="g8" data-save data-a="classic" aria-label="Gap 8">.</li>
-<li>The drama <input id="g9" data-save data-a="tackles" aria-label="Gap 9"> the housing crisis directly and honestly.</li>
-<li>It only <input id="g10" data-save data-a="touches" aria-label="Gap 10"> on politics. The focus is on family life.</li>
-<li>The desert scenes were <input id="g11" data-save data-a="shot" aria-label="Gap 11"> in New Mexico.</li>
-<li>The plot <input id="g12" data-save data-a="revolves" aria-label="Gap 12"> around two sisters who inherit a theatre.</li>
+  </section>
+  <section class="exercise-card">
+    <div class="ex-head"><span class="ex-num">2</span><h2 class="ex-instr">Complete the comments</h2><span class="ex-meta">8 min</span></div>
+    <div class="ex">
+<ol class="sent-list">
+<li>The comedy was a <input aria-label="Gap 1" autocomplete="off" class="gap" data-a="smash" data-save="" id="g1" spellcheck="false"/> hit. Tickets sold out for weeks.</li>
+<li>The <input aria-label="Gap 2" autocomplete="off" class="gap" data-a="sequel" data-save="" id="g2" spellcheck="false"/> picks up the story ten years later.</li>
+<li>This <input aria-label="Gap 3" autocomplete="off" class="gap" data-a="remake" data-save="" id="g3" spellcheck="false"/> keeps the plot of the 1970s original but moves it to modern Chicago.</li>
+<li>It's a faithful <input aria-label="Gap 4" autocomplete="off" class="gap" data-a="adaptation" data-save="" id="g4" spellcheck="false"/> of a short novel.</li>
+<li>There isn't one weak actor in the <input aria-label="Gap 5" autocomplete="off" class="gap" data-a="cast" data-save="" id="g5" spellcheck="false"/>.</li>
+<li>Its only real <input aria-label="Gap 6" autocomplete="off" class="gap" data-a="flaw" data-save="" id="g6" spellcheck="false"/> is that it's forty minutes too long.</li>
+<li>After so many <input aria-label="Gap 7" autocomplete="off" class="gap" data-a="twists" data-save="" id="g7" spellcheck="false"/> and turns, I didn't know who to trust.</li>
+<li>Three generations of my family love it. It's an all-time <input aria-label="Gap 8" autocomplete="off" class="gap" data-a="classic" data-save="" id="g8" spellcheck="false"/>.</li>
+<li>The drama <input aria-label="Gap 9" autocomplete="off" class="gap" data-a="tackles" data-save="" id="g9" spellcheck="false"/> the housing crisis directly and honestly.</li>
+<li>It only <input aria-label="Gap 10" autocomplete="off" class="gap" data-a="touches" data-save="" id="g10" spellcheck="false"/> on politics. The focus is on family life.</li>
+<li>The desert scenes were <input aria-label="Gap 11" autocomplete="off" class="gap" data-a="shot" data-save="" id="g11" spellcheck="false"/> in New Mexico.</li>
+<li>The plot <input aria-label="Gap 12" autocomplete="off" class="gap" data-a="revolves" data-save="" id="g12" spellcheck="false"/> around two sisters who inherit a theatre.</li>
 </ol>
-<button data-check>Check</button><button class="alt" data-reveal>Reveal answers</button>
-<div class="answers" hidden>1 smash · 2 sequel · 3 remake · 4 adaptation · 5 cast · 6 flaw · 7 twists · 8 classic · 9 tackles · 10 touches · 11 shot · 12 revolves</div>
+<div class="btns"><button class="btn btn-primary" data-check="" type="button">Check</button><button class="reveal-btn" data-reveal="" type="button">Reveal answers</button></div>
+<div class="answers" hidden=""><div class="answers-head">Answers</div>1 smash · 2 sequel · 3 remake · 4 adaptation · 5 cast · 6 flaw · 7 twists · 8 classic · 9 tackles · 10 touches · 11 shot · 12 revolves</div>
 </div>
-</section>
-
-<section id="s3">
-<h2>3 · Take a position (6 min)</h2>
-<p>Do you agree? Give a film or series as an example each time.</p>
-<ol>
+  </section>
+  <section class="exercise-card">
+    <div class="ex-head"><span class="ex-num">3</span><h2 class="ex-instr">Take a position</h2><span class="ex-meta">6 min</span></div>
+    <p class="ex-intro">Do you agree? Give a film or series as an example each time.</p>
+<ol class="sent-list">
 <li>A remake is only worth making if it changes something important.</li>
 <li>A great cast can't save a weak plot.</li>
 <li>It's better to tackle one issue well than to touch on five.</li>
 </ol>
-<label for="n1">My notes</label><textarea id="n1" data-save></textarea>
-</section>
+<label class="f" for="n1">My notes</label><textarea class="pad" data-save="" id="n1"></textarea>
+  </section>
+  <section class="exercise-card">
+    <div class="ex-head"><span class="ex-num">4</span><h2 class="ex-instr">Write a dialogue</h2><span class="ex-meta">8 min</span></div>
+    <p class="ex-intro">Brandon thinks a new film is an all-time classic. Nicole can only see its flaws. Write 8–10 lines and use at least five words from the box.</p>
+<div class="word-bank"><div class="word-bank-grid"><span class="word-chip">cast</span><span class="word-chip">flaw</span><span class="word-chip">revolve around</span><span class="word-chip">twists and turns</span><span class="word-chip">tackle</span><span class="word-chip">touch on</span><span class="word-chip">sequel</span><span class="word-chip">shot in</span></div></div>
+<label class="f" for="n2">My dialogue</label><textarea class="pad" data-save="" id="n2"></textarea>
+  </section>
 
-<section id="s4">
-<h2>4 · Write a dialogue (8 min)</h2>
-<p>Brandon thinks a new film is an all-time classic. Nicole can only see its flaws. Write 8–10 lines and use at least five words from the box.</p>
-<p class="box">cast · flaw · revolve around · twists and turns · tackle · touch on · sequel · shot in</p>
-<label for="n2">My dialogue</label><textarea id="n2" data-save style="min-height:200px"></textarea>
-</section>
-
-<p class="saved" id="st" role="status">Your answers are saved on this device.</p>
-<nav class="foot" aria-label="Page navigation"><a href="../../opener.html">← Back to Unit 1</a><a href="practice.html">Continue to Speaking →</a></nav>
+  <div class="save-note"><span id="st" role="status">Your answers are saved on this device.</span></div>
+  </div>
+  </div>
 </main>
+
+<nav class="nav-foot" aria-label="Page navigation">
+  <a class="btn btn-ghost" href="../../opener.html">← Unit 1</a>
+  <div class="section-progress" aria-label="Lesson 1B progress"><span class="step current" title="Vocabulary"></span><span class="step" title="Speaking"></span><span class="step-label">1 / 2</span></div>
+  <a class="btn btn-primary" href="practice.html">Continue to Speaking →</a>
+</nav>
+
 <script>
 const words=[
 ["a smash hit","a huge commercial success"],
@@ -117,7 +633,7 @@ const words=[
 ["be shot in","be filmed in a place"],
 ["revolve around","have something as its main subject"]];
 const opts=words.map(w=>w[1]).sort().map(o=>`<option>${o}</option>`).join("");
-document.getElementById("match").innerHTML=words.map((w,i)=>`<li><label for="a${i}">${w[0]}</label> <select id="a${i}" data-save data-a="${w[1]}"><option value="">Choose a meaning</option>${opts}</select></li>`).join("");
+document.getElementById("match").innerHTML=words.map((w,i)=>`<li><label for="a${i}">${w[0]}</label> <select class="pick" id="a${i}" data-save data-a="${w[1]}"><option value="">Choose a meaning</option>${opts}</select></li>`).join("");
 document.getElementById("matchkey").innerHTML=words.map(w=>`<li><b>${w[0]}</b>: ${w[1]}</li>`).join("");
 const pre="outcomes-1b-plots-",st=document.getElementById("st");
 document.querySelectorAll("[data-save]").forEach(el=>{
@@ -130,6 +646,8 @@ document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>b.closest(".e
   const ok=norm(el.value)===norm(el.dataset.a);el.classList.toggle("good",ok);el.classList.toggle("bad",!ok)}));
 document.querySelectorAll("[data-reveal]").forEach(b=>{const t=b.textContent;b.onclick=()=>{
   const a=b.closest(".ex").querySelector(".answers");a.hidden=!a.hidden;b.textContent=a.hidden?t:"Hide answers"}});
+const vb=document.getElementById("vocabToggleBtn"),vp=document.getElementById("vocabTogglePanel");
+vb.onclick=()=>{vp.hidden=!vp.hidden;vb.setAttribute("aria-expanded",String(!vp.hidden))};
 </script>
 </body>
 </html>
