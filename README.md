@@ -155,7 +155,7 @@ Units done: **1, 2** (158 words total with UA translations)
 
 | Unit | Opener | 1A | 1B | 1C | 1D | Vocab | Teacher book |
 |---|---|---|---|---|---|---|---|
-| 1 Entertainment | ✅ | ✅ (all 6) | — | — | — | ✅ | — |
+| 1 Entertainment | ✅ | ✅ (all 6) | Vocabulary, Speaking | — | — | ✅ | — |
 | 2 Sightseeing | — | — | — | — | — | ✅ | — |
 | 3 Things you need | — | — | — | — | — | — | — |
 | … | | | | | | | |
@@ -168,4 +168,6 @@ Units done: **1, 2** (158 words total with UA translations)
 5. Developing Conversations · Disagreeing politely (softener bank, rewrites)
 6. Conversation Practice · Student A/B guide + speaking timer + wrap-up
 
-**Next**: start on 1B (Grammar: adjectives and adverbs; Vocab: plots), then build Teacher view mirror pages for all of 1A.
+**1B in progress** — Vocabulary (Plots) and Speaking are live; Reading and Teacher's Book are not in the repo yet. Adjectives and adverbs belong to 1C.
+
+**Next**: finish 1B, then build Teacher view mirror pages for all of 1A.

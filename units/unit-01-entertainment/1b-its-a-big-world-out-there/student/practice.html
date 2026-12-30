@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1B · Speaking (Student)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--yellow:#F2B900;--yellow-dark:#D9A700;--yellow-soft:#FFF4CC;--ink:#1a1a1a;--muted:#6b6b6b;--line:#e8e8e8;--card:#fff;--bg:#faf9f6;--focus:#FFE68C;--ok:#059669;--no:#b3392f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+main,.crumbs{max-width:1100px;margin:auto;padding:18px 40px 0}
+.crumbs{font-size:12.5px;color:var(--muted)}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.label{display:flex;align-items:center;gap:10px;margin:8px 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.label b{background:var(--yellow);color:var(--ink);font-weight:800;font-size:14px;letter-spacing:.02em;padding:4px 10px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
+h1+p{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+h2{margin:0 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line);font-size:18px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:26px 30px;margin:0 0 24px}
+section label{font-weight:600}li label{font-weight:500}
+.box{background:var(--yellow-soft);border:1px solid #f0d47a;padding:12px 16px;font-weight:600}
+li{margin:12px 0}li::marker{font-weight:700;color:var(--muted)}
+input,select,textarea{font:inherit;font-weight:500;color:inherit;background:#fff;border:1px solid #8a8a8a;border-radius:3px;padding:7px 10px;max-width:100%}
+textarea{display:block;width:100%;min-height:120px;margin-top:6px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow-dark);box-shadow:0 0 0 3px var(--focus)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow-dark);outline-offset:2px}
+button{font:inherit;font-size:14px;font-weight:600;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:10px 20px;margin:8px 8px 0 0;cursor:pointer}
+button:hover{background:#333}button.alt{background:#fff;color:var(--ink);border-color:#8a8a8a}button.alt:hover{border-color:var(--ink)}
+.good{border:2px solid var(--ok);background:#eaf7ef}.bad{border:2px solid var(--no);background:#fdeeec}
+.answers{margin-top:16px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:14px 20px}.answers li{margin:4px 0}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.roles div{background:#fafaf7;border:1px solid var(--line);border-top:4px solid var(--yellow);padding:16px 20px}
+#ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:2px 16px}
+#ticks label{display:block;padding:6px 0;font-weight:500;cursor:pointer}#ticks input{width:20px;height:20px;vertical-align:middle;margin:0 8px 0 0;accent-color:var(--yellow-dark)}
+#time{font-size:44px;font-weight:800;margin-top:14px;font-variant-numeric:tabular-nums}
+.saved{color:var(--muted);font-size:13px}
+nav.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:24px 0 48px}
+nav.foot a{font-size:14px;font-weight:600;text-decoration:none;padding:11px 20px;color:var(--ink);border:1px solid #8a8a8a}
+nav.foot a:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:860px){main,.crumbs{padding:16px 20px 0}h1{font-size:26px}section{padding:20px 18px}}
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../course-book.html">All units</a> › <a href="../../opener.html">Unit 1 · Entertainment</a> › 1B › Speaking</nav>
+<main>
+<p class="label"><b>1B</b> Speaking</p>
+<h1>Tonight's film</h1>
+<p>Explain a plot, say why it appeals to people and choose something to watch together.</p>
+
+<section id="s1">
+<h2>1 · Choose and plan (5 min)</h2>
+<p>Pick two films or series: one you would recommend to almost anyone, and one that is popular but not for you.</p>
+<ul><li>What does the plot revolve around?</li><li>Where is it set, and where was it shot?</li><li>Why do people like it?</li><li>What is its biggest flaw?</li></ul>
+<label for="n1">Key words only</label><textarea id="n1" data-save></textarea>
+</section>
+
+<section id="s2">
+<h2>2 · Your language goal</h2>
+<p>Use at least five of these. Tick each one as you use it.</p>
+<div id="ticks">
+<label><input type="checkbox" id="t1">The plot revolves around …</label>
+<label><input type="checkbox" id="t2">It's an adaptation / a remake / a sequel …</label>
+<label><input type="checkbox" id="t3">It tackles … / It touches on …</label>
+<label><input type="checkbox" id="t4">It's full of twists and turns.</label>
+<label><input type="checkbox" id="t5">It's got an amazing cast.</label>
+<label><input type="checkbox" id="t6">If it has a flaw, it's …</label>
+<label><input type="checkbox" id="t7">It was shot in …</label>
+<label><input type="checkbox" id="t8">I think it appeals to people because …</label>
+</div>
+<p><b id="count" role="status">Used: 0 / 8</b></p>
+</section>
+
+<section id="s3">
+<h2>3 · Have the conversation (10 min)</h2>
+<div class="roles">
+<div><b>Student</b><ol><li>Describe both titles without giving away the ending.</li><li>Explain why each one is popular.</li><li>Recommend one for tonight.</li></ol></div>
+<div><b>Teacher</b><ol><li>Ask what makes the story different.</li><li>Raise one doubt about the recommendation.</li><li>Suggest another title. Decide together.</li></ol></div>
+</div>
+<div id="time" role="timer">5:00</div>
+<button id="go">Start timer</button><button class="alt" id="reset">Reset timer</button>
+</section>
+
+<section id="s4">
+<h2>4 · Voice message (5 min)</h2>
+<p>Record a 60–90 second message to a friend abroad. Recommend one film or series from your country and explain what they need to know before watching it.</p>
+<label for="n2">My plan</label><textarea id="n2" data-save></textarea>
+</section>
+
+<section id="s5">
+<h2>5 · Look back (3 min)</h2>
+<p>Which new phrase felt natural? Which one do you need to practise again?</p>
+<label for="n3">My reflection</label><textarea id="n3" data-save></textarea>
+</section>
+
+<p class="saved" id="st" role="status">Your answers are saved on this device.</p>
+<nav class="foot" aria-label="Page navigation"><a href="vocabulary.html">← Back to Vocabulary</a><a href="../../opener.html">Finish: back to Unit 1 ↑</a></nav>
+</main>
+<script>
+const pre="outcomes-1b-speaking-",st=document.getElementById("st");
+const load=k=>{try{return localStorage.getItem(pre+k)||""}catch(e){return ""}};
+const save=(k,v)=>{try{localStorage.setItem(pre+k,v);st.textContent="✓ Saved on this device"}catch(e){st.textContent="Saving is not available in this browser"}};
+document.querySelectorAll("[data-save]").forEach(el=>{el.value=load(el.id);el.addEventListener("input",()=>save(el.id,el.value))});
+const ticks=[...document.querySelectorAll("#ticks input")];
+const count=()=>document.getElementById("count").textContent=`Used: ${ticks.filter(t=>t.checked).length} / ${ticks.length}`;
+ticks.forEach(t=>{t.checked=load(t.id)==="1";t.addEventListener("change",()=>{save(t.id,t.checked?"1":"");count()})});count();
+const time=document.getElementById("time"),go=document.getElementById("go");
+let left=300,end=0,id=null;
+const draw=()=>time.textContent=left?`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`:"Time's up!";
+const stop=()=>{clearInterval(id);id=null;go.textContent="Start timer"};
+go.onclick=()=>{
+  if(id){stop();return}
+  if(!left)left=300;
+  end=Date.now()+left*1000;go.textContent="Pause timer";draw();
+  id=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));draw();if(!left)stop()},250);
+};
+document.getElementById("reset").onclick=()=>{stop();left=300;draw()};
+</script>
+</body>
+</html>

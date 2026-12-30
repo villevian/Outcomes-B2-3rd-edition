@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1B · Vocabulary (Student)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--yellow:#F2B900;--yellow-dark:#D9A700;--yellow-soft:#FFF4CC;--ink:#1a1a1a;--muted:#6b6b6b;--line:#e8e8e8;--card:#fff;--bg:#faf9f6;--focus:#FFE68C;--ok:#059669;--no:#b3392f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+main,.crumbs{max-width:1100px;margin:auto;padding:18px 40px 0}
+.crumbs{font-size:12.5px;color:var(--muted)}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.label{display:flex;align-items:center;gap:10px;margin:8px 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.label b{background:var(--yellow);color:var(--ink);font-weight:800;font-size:14px;letter-spacing:.02em;padding:4px 10px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
+h1+p{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+h2{margin:0 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line);font-size:18px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:26px 30px;margin:0 0 24px}
+section label{font-weight:600}li label{font-weight:500}
+.box{background:var(--yellow-soft);border:1px solid #f0d47a;padding:12px 16px;font-weight:600}
+li{margin:12px 0}li::marker{font-weight:700;color:var(--muted)}
+input,select,textarea{font:inherit;font-weight:500;color:inherit;background:#fff;border:1px solid #8a8a8a;border-radius:3px;padding:7px 10px;max-width:100%}
+textarea{display:block;width:100%;min-height:120px;margin-top:6px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow-dark);box-shadow:0 0 0 3px var(--focus)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow-dark);outline-offset:2px}
+button{font:inherit;font-size:14px;font-weight:600;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:10px 20px;margin:8px 8px 0 0;cursor:pointer}
+button:hover{background:#333}button.alt{background:#fff;color:var(--ink);border-color:#8a8a8a}button.alt:hover{border-color:var(--ink)}
+.good{border:2px solid var(--ok);background:#eaf7ef}.bad{border:2px solid var(--no);background:#fdeeec}
+.answers{margin-top:16px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:14px 20px}.answers li{margin:4px 0}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.roles div{background:#fafaf7;border:1px solid var(--line);border-top:4px solid var(--yellow);padding:16px 20px}
+#ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:2px 16px}
+#ticks label{display:block;padding:6px 0;font-weight:500;cursor:pointer}#ticks input{width:20px;height:20px;vertical-align:middle;margin:0 8px 0 0;accent-color:var(--yellow-dark)}
+#time{font-size:44px;font-weight:800;margin-top:14px;font-variant-numeric:tabular-nums}
+.saved{color:var(--muted);font-size:13px}
+nav.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:24px 0 48px}
+nav.foot a{font-size:14px;font-weight:600;text-decoration:none;padding:11px 20px;color:var(--ink);border:1px solid #8a8a8a}
+nav.foot a:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:860px){main,.crumbs{padding:16px 20px 0}h1{font-size:26px}section{padding:20px 18px}}
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../course-book.html">All units</a> › <a href="../../opener.html">Unit 1 · Entertainment</a> › 1B › Vocabulary</nav>
+<main>
+<p class="label"><b>1B</b> Vocabulary</p>
+<h1>Plots</h1>
+<p>Learn twelve words and phrases for explaining what a film is about and how good it is.</p>
+
+<section id="s1">
+<h2>1 · Match the phrases with their meanings (7 min)</h2>
+<div class="ex">
+<ol id="match"></ol>
+<button data-check>Check</button><button class="alt" data-reveal>Reveal answers</button>
+<div class="answers" hidden><ol id="matchkey"></ol></div>
+</div>
+</section>
+
+<section id="s2">
+<h2>2 · Complete the comments (8 min)</h2>
+<p class="box">adaptation · cast · classic · flaw · remake · revolves · sequel · shot · smash · tackles · touches · twists</p>
+<div class="ex">
+<ol>
+<li>The comedy was a <input id="g1" data-save data-a="smash" aria-label="Gap 1"> hit. Tickets sold out for weeks.</li>
+<li>The <input id="g2" data-save data-a="sequel" aria-label="Gap 2"> picks up the story ten years later.</li>
+<li>This <input id="g3" data-save data-a="remake" aria-label="Gap 3"> keeps the plot of the 1970s original but moves it to modern Chicago.</li>
+<li>It's a faithful <input id="g4" data-save data-a="adaptation" aria-label="Gap 4"> of a short novel.</li>
+<li>There isn't one weak actor in the <input id="g5" data-save data-a="cast" aria-label="Gap 5">.</li>
+<li>Its only real <input id="g6" data-save data-a="flaw" aria-label="Gap 6"> is that it's forty minutes too long.</li>
+<li>After so many <input id="g7" data-save data-a="twists" aria-label="Gap 7"> and turns, I didn't know who to trust.</li>
+<li>Three generations of my family love it. It's an all-time <input id="g8" data-save data-a="classic" aria-label="Gap 8">.</li>
+<li>The drama <input id="g9" data-save data-a="tackles" aria-label="Gap 9"> the housing crisis directly and honestly.</li>
+<li>It only <input id="g10" data-save data-a="touches" aria-label="Gap 10"> on politics. The focus is on family life.</li>
+<li>The desert scenes were <input id="g11" data-save data-a="shot" aria-label="Gap 11"> in New Mexico.</li>
+<li>The plot <input id="g12" data-save data-a="revolves" aria-label="Gap 12"> around two sisters who inherit a theatre.</li>
+</ol>
+<button data-check>Check</button><button class="alt" data-reveal>Reveal answers</button>
+<div class="answers" hidden>1 smash · 2 sequel · 3 remake · 4 adaptation · 5 cast · 6 flaw · 7 twists · 8 classic · 9 tackles · 10 touches · 11 shot · 12 revolves</div>
+</div>
+</section>
+
+<section id="s3">
+<h2>3 · Take a position (6 min)</h2>
+<p>Do you agree? Give a film or series as an example each time.</p>
+<ol>
+<li>A remake is only worth making if it changes something important.</li>
+<li>A great cast can't save a weak plot.</li>
+<li>It's better to tackle one issue well than to touch on five.</li>
+</ol>
+<label for="n1">My notes</label><textarea id="n1" data-save></textarea>
+</section>
+
+<section id="s4">
+<h2>4 · Write a dialogue (8 min)</h2>
+<p>Brandon thinks a new film is an all-time classic. Nicole can only see its flaws. Write 8–10 lines and use at least five words from the box.</p>
+<p class="box">cast · flaw · revolve around · twists and turns · tackle · touch on · sequel · shot in</p>
+<label for="n2">My dialogue</label><textarea id="n2" data-save style="min-height:200px"></textarea>
+</section>
+
+<p class="saved" id="st" role="status">Your answers are saved on this device.</p>
+<nav class="foot" aria-label="Page navigation"><a href="../../opener.html">← Back to Unit 1</a><a href="practice.html">Continue to Speaking →</a></nav>
+</main>
+<script>
+const words=[
+["a smash hit","a huge commercial success"],
+["a sequel","a film that continues an earlier story"],
+["a remake","a new version of an older film"],
+["an adaptation","a film made from a book or play"],
+["the cast","all the actors in a film"],
+["a flaw","a weakness or fault"],
+["twists and turns","unexpected changes in a story"],
+["an all-time classic","a work people admire for generations"],
+["tackle an issue","deal with a difficult subject"],
+["touch on","mention something briefly"],
+["be shot in","be filmed in a place"],
+["revolve around","have something as its main subject"]];
+const opts=words.map(w=>w[1]).sort().map(o=>`<option>${o}</option>`).join("");
+document.getElementById("match").innerHTML=words.map((w,i)=>`<li><label for="a${i}">${w[0]}</label> <select id="a${i}" data-save data-a="${w[1]}"><option value="">Choose a meaning</option>${opts}</select></li>`).join("");
+document.getElementById("matchkey").innerHTML=words.map(w=>`<li><b>${w[0]}</b>: ${w[1]}</li>`).join("");
+const pre="outcomes-1b-plots-",st=document.getElementById("st");
+document.querySelectorAll("[data-save]").forEach(el=>{
+  try{el.value=localStorage.getItem(pre+el.id)||""}catch(e){}
+  el.addEventListener("input",()=>{el.classList.remove("good","bad");
+    try{localStorage.setItem(pre+el.id,el.value);st.textContent="✓ Saved on this device"}catch(e){st.textContent="Saving is not available in this browser"}});
+});
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g," ");
+document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>b.closest(".ex").querySelectorAll("[data-a]").forEach(el=>{
+  const ok=norm(el.value)===norm(el.dataset.a);el.classList.toggle("good",ok);el.classList.toggle("bad",!ok)}));
+document.querySelectorAll("[data-reveal]").forEach(b=>{const t=b.textContent;b.onclick=()=>{
+  const a=b.closest(".ex").querySelector(".answers");a.hidden=!a.hidden;b.textContent=a.hidden?t:"Hide answers"}});
+</script>
+</body>
+</html>
