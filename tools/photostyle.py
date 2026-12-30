@@ -2,7 +2,7 @@
 Run it last: after gen.py (Units 3-16) and images.py (Units 1-2). Safe to run again."""
 import re,glob,os,hashlib,html
 from urllib.parse import quote
-import pics
+import pics,ptasks as PTK
 ROOT='/home/claude/outcomes-b2-3rd-edition/';R=ROOT+'units/'
 ns={};exec(re.search(r"^T=.*?^P=dict\(.*?\)\)$",open('images.py').read().replace("import","#import"),re.S|re.M)[0] if False else re.search(r"P=dict\(.*?'The fair in Münster, Germany'\)\)",open('images.py').read(),re.S)[0],ns)
 P={}
@@ -84,11 +84,14 @@ L={'1A':('coll','50% 35%',['aud','mic','pop','talk','lift','back']),'1B':('aud',
 '14A':('atm','50% 50%',['atm','phone','shop','talk']),'14B':('pig','50% 45%',['pig','stall','atm','sunf']),'14C':('lott','50% 45%',['lott','pig','ball','mic']),
 '15A':('bors','50% 50%',['bors','veg','wok','varen']),'15B':('ramen','50% 50%',['ramen','varen','wok','pop']),'15C':('veg','50% 50%',['waste','street','veg','mic']),
 '16A':('phone','50% 50%',['phone','cowork','clock','talk']),'16B':('stall','50% 45%',['stall','bees','proto','mic']),'16C':('bulb','50% 40%',['bulb','proto','phone','mic'])}
-CARDS={'2A':{'residential':'pain','hideous':'bost','high-rise':'viln','wealthy':'mans','historic':'roth','rough':'graf','stunning':'schl','trendy':'shor','base':'cowork','date back to':'dorn','do up':'capr','keep an eye on':'pick','knock down':'demo','open up':'flor'}}
-for l in open(HERE+'cards.txt'):
-    c,v=l.strip().split('|');CARDS[c]=dict(x.split('=') for x in v.split(';'))
+CARDS={}
 BANDS={('2A','vocabulary'):['pain','viln','roth'],('2A','listening'):['bri','boa','roth'],('2A','grammar'):['hall','cast'],('2A','conversations'):['schl','bost','albe'],('2A','practice'):['guid','brug','cube','posi']}
 DROP={('2A','listening'),('2A','conversations'),('2A','grammar'),('2A','practice'),('2A','vocabulary')}
+# SPOIL: in "guess" and "remember" tasks the header and the step photos must not show the answer
+L.update({'3B':('pegs','50% 50%',['pegs','shoes','clock','bag']),'7A':('light','50% 60%',['rain','fog','flood','light']),'9C':('cowork','50% 50%',['cowork','talk','bulb','talk']),'12C':('surg','50% 40%',['wait','bag','hotel','talk']),'13C':('cake','50% 50%',['cake','wed','gran','talk']),'15B':('ramen','50% 50%',['ramen','stea','wok','pop']),'16A':('talk','50% 40%',['talk','cowork','clock','talk'])})
+L['16A']=('talk','50% 40%',['talk','card','bulb','truc'])
+for c,(k,ph,*_) in PTK.D.items():
+    if k in('zoom','memory'): assert not set(ph)&{L[c][0],*L[c][2]},c
 def sub1(rx,rep,s): return re.sub(rx,lambda m:rep,s,count=1,flags=re.S)
 def lesson(code,d):
     hero,pos,th=L[code];S=ORDER.get(code) or [f for f in('vocabulary','reading','listening','grammar','speaking') if os.path.exists(f'{d}/student/{f}.html')]
@@ -96,7 +99,8 @@ def lesson(code,d):
     for f in S: T[f]=re.sub(r'<[^>]+>','',re.search(r'<h1 class="lesson-title">(.*?)</h1>',open(f'{d}/student/{f}.html').read(),re.S)[1]).strip().split(' — ')[0]
     for f in S:
         USED.clear();p=f'{d}/student/{f}.html';s=open(p).read()
-        s=re.sub(r'/\*ps\*/.*?/\*endps\*/\n?|<nav class="steps".*?</nav>\n?|<!--B-->.*?<!--/B-->|<details class="cred">.*?</details>\n?|<div class="pcs">.*?<!--/pcs-->','',s,flags=re.S)
+        s=re.sub(r'/\*ps\*/.*?/\*endps\*/\n?|<nav class="steps".*?</nav>\n?|<!--B-->.*?<!--/B-->|<details class="cred">.*?</details>\n?|<div class="pcs">.*?<!--/pcs-->|/\*pt\*/.*?/\*endpt\*/\n?|<!--PT-->.*?<!--/PT-->|<script id="ptjs">.*?</script>','',s,flags=re.S)
+        s=s.replace('class="vt-item" hidden','class="vt-item"')
         head=re.search(r'<header class="(?:lesson-head|hero)">.*?</header>',s,re.S)[0]
         tag=re.search(r'<div class="lesson-tag">.*?</div>',head,re.S)[0];h1=re.search(r'<h1.*?</h1>',head,re.S)[0];h1=re.sub(r' — .*?</h1>','</h1>',h1,flags=re.S);a=re.search(r'<aside.*?</aside>',head,re.S)[0]
         s=s.replace(head,f'<header class="hero"><img src="{url(hero,1280)}" alt="{html.escape(P[hero]["alt"])}" style="object-position:{pos}"><div class="hero-in"><div class="hero-t">{tag}{h1}</div>{a}</div></header>',1)
@@ -108,8 +112,16 @@ def lesson(code,d):
         if '<main>' in s: s=s.replace('<main>',st+'<main>',1)
         else: s=re.sub(r'<main\b',lambda m:st+'<main',s,count=1)
         b=BANDS.get((code,f))
-        if not b and f in('vocabulary','speaking') and n>2: b=th[:3] if f=='vocabulary' else th[:0:-1][:3]
+        task=f=='vocabulary' and code in PTK.D
+        if task: b=None
+        elif not b and f=='speaking' and n>2: b=th[:3] if f=='vocabulary' else th[:0:-1][:3]
         if b: s=s.replace('<div class="work-area">',f'<!--B--><div class="band b{len(b)}">'+''.join(f'<figure>{img(x,960)}<figcaption>{P[x]["name"]}</figcaption></figure>' for x in b)+'</div><!--/B--><div class="work-area">',1) if '<div class="work-area">' in s else re.sub(r'(<main\b[^>]*>)',lambda m:m[1]+f'<!--B--><div class="band b{len(b)}">'+''.join(f'<figure>{img(x,960)}<figcaption>{P[x]["name"]}</figcaption></figure>' for x in b)+'</div><!--/B-->',s,count=1)
+        if task:
+            s=re.sub(r'<section class="leadin" id="s0">.*?</section>','',s,count=1,flags=re.S)
+            s=s.replace('<div class="work-area">',PTK.page(code,img,None)+'<div class="work-area">',1)
+            if PTK.D[code][0] in('zoom','memory'): s=s.replace('</body>',PTK.JS+'</body>')
+            tp=f'{d}/teacher/lesson-plan.html';t=open(tp).read();o=re.search(r'<section class="exercise-card" id="t0">.*?</section>',t,re.S)[0]
+            t=t.replace(o,PTK.tb(code,re.search(r'<p><b>You:</b> By the end of the lesson.*?</p>',o,re.S)[0]));t=re.sub(r'(<a href="#t0">)[^<]*',lambda m:m[1]+'Start · Picture task: '+PTK.K[PTK.D[code][0]][0],t);open(tp,'w').write(t)
         cs=''
         for w,k in CARDS.get(code,{}).items():
             m=re.search(r'<div class="vt-item"[^>]*><span class="vt-word">'+re.escape(w)+r'</span>(.*?)</div>',s,re.S)
@@ -118,7 +130,7 @@ def lesson(code,d):
         if cs: s=re.sub(r'(<div class="vocab-toggle-panel" id="vocabTogglePanel" hidden>)',lambda m:m[1]+f'<div class="pcs">{cs}</div><!--/pcs-->',s,count=1)
         cr='<details class="cred"><summary>Photo credits (Wikimedia Commons)</summary><ul>'+''.join(f'<li><a href="https://commons.wikimedia.org/wiki/File:{P[k]["file"]}" target="_blank" rel="noopener">{P[k]["name"]}</a>: {P[k]["author"]}, {P[k]["lic"]}, cropped</li>' for k in USED)+'</ul></details>\n'
         if USED: s=re.sub(r'<nav class="nav-foot"',lambda m:cr+'<nav class="nav-foot"',s,count=1)
-        s=s.replace('</style>',CSS+'\n</style>',1);open(p,'w').write(s)
+        s=s.replace('</style>',CSS+'\n'+(PTK.CSS if task else '')+'</style>',1);open(p,'w').write(s)
 n=0
 for code in L:
     d=glob.glob(R+f'unit-{int(re.match(r"[0-9]+",code)[0]):02}-*/{code.lower()}-*');assert len(d)==1,(code,d);lesson(code,d[0]);n+=1

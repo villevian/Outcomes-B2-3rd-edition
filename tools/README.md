@@ -19,10 +19,13 @@ Status: Units 1–16 are complete, with pictures and Teacher's Books. Next: offi
 Recordings: Vale gives them from Google Drive (decision of 31.12.2026).
 All texts here are our own. Publisher texts, tests and keys do not go into this repository.
 
-## Photo layout
+## Photo layout and picture tasks
 
-`photostyle.py` gives every lesson the photo look: photo header, picture steps, photo bands and picture vocabulary. Run it **last** (after `gen.py` or `images.py`). It can be run again safely.
+`photostyle.py` gives every lesson the photo look (photo header, picture steps, photo bands) and puts a picture task at the start of each lesson in Units 3–16. Run it **last** (after `gen.py` or `images.py`). It can be run again safely.
 
+Pictures are not used as a dictionary. A picture is there only when the task needs it.
+
+- `tasks.txt`: one line per lesson: lesson | kind of task | pictures | instruction | personal question | possible answer
+- `ptasks.py`: the nine kinds: zoom, memory, odd, rank, story, moment, compare, caption, guess
 - `newpics.txt`: extra pictures with author and licence
-- `cards.txt`: which phrase gets which picture in Key vocabulary
 - `pictures-2.html`: contact sheet with the extra pictures
