@@ -487,6 +487,15 @@ body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(
 button:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--yellow-dark);outline-offset:2px}
 @media (max-width:700px){.vt-label{flex-shrink:1}.vt-count{display:none}.vt-arrow{margin-left:auto}.lesson-outcomes,.lesson-head>*{min-width:0}}
 @media (max-width:600px){.match li{grid-template-columns:1fr;gap:6px}}
+/*pic*/
+.photo-band{max-width:1400px;margin:18px auto 0;padding:0 40px}.photo-band-inner{position:relative;height:380px;overflow:hidden;background:#eee}.photo-band-inner img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center);display:block}
+.photo-caption{position:absolute;bottom:16px;left:20px;right:20px;width:fit-content;background:rgba(255,255,255,.95);padding:11px 16px;font-size:14px;max-width:420px;line-height:1.45;border-left:3px solid var(--yellow)}
+.pic-credit,.pic figcaption span{font-size:11.5px;color:#6b6b6b;line-height:1.4}.pic-credit{margin-top:6px}.pic-credit a,.pic figcaption a{color:inherit}
+.pic{position:relative;margin:0 0 16px}.pic img{width:100%;height:auto;display:block;background:#eee}.pic figcaption{font-size:14px;margin-top:6px;line-height:1.45}.pic>b{position:absolute;top:0;left:0;background:var(--yellow);width:30px;height:30px;display:grid;place-items:center;z-index:1}
+.pic-q{font-weight:600;margin:20px 0 12px;line-height:1.5}.pic-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pic-strip .pic img{height:200px;object-fit:cover;object-position:center 30%}.pic.tall img{max-width:320px}
+@media(max-width:640px){.photo-band{padding:0 20px}.photo-band-inner{height:260px}.pic-strip .pic img{height:120px}}
+.work-area-left:has(.reading){position:static!important;max-height:none!important;overflow:visible!important}
+/*endpic*/
 </style>
 </head>
 <body class="layout-horizontal">
@@ -556,7 +565,7 @@ button:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible{outline:
 <main>
   <div class="section-head"><span class="section-kind">Speaking</span><span class="section-sub">Explain a plot, say why it appeals to people and choose something to watch together</span></div>
   <div class="work-area">
-  <div class="work-area-left">
+  <div class="work-area-left"><!-- pic --><figure class="pic"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cinema_popcorn_bucket.jpg/500px-Cinema_popcorn_bucket.jpg" alt="A big bucket of cinema popcorn on a red background" loading="lazy" onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cinema_popcorn_bucket.jpg/500px-Cinema_popcorn_bucket.jpg'"><figcaption>Friday night. The popcorn is ready, but nobody has chosen a film yet.<br><span><a href="https://commons.wikimedia.org/wiki/File:Cinema_popcorn_bucket.jpg" target="_blank" rel="noopener">Popcorn</a> · مانفی, CC BY-SA 4.0</span></figcaption></figure><!-- /pic -->
   <section class="leadin" id="s1">
     <div class="leadin-head"><span class="leadin-badge">Prepare</span><h2 class="leadin-title">Choose and plan</h2><span class="leadin-meta">5 min</span></div>
     <p class="leadin-intro">Pick two films or series: one you would recommend to almost anyone, and one that is popular but not for you.</p>
