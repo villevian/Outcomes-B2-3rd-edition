@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank · Lexis drill · 1A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400&family=Bricolage+Grotesque:opsz,wght@12..96,400..500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EEF1F6;--card:#fff;--ink:#1B2440;--ink2:#59617A;--line:#CBD2E0;--hl:#FFE45C;--cob:#2F4BFF;--sel:#E3E8FF;--ok:#1E7A4E;--okbg:#DDF3E8;--no:#B42B47;--nobg:#FBE3E8}
+body{margin:0;background:var(--paper);padding:0 16px}
+#lx{color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:clamp(16px,.45vw + 13.5px,19px);line-height:1.6;max-width:780px;margin:0 auto;padding:2rem 0 3rem}
+#lx *{box-sizing:border-box}
+#lx .disp{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;letter-spacing:-.01em}
+#lx h2.disp{font-size:clamp(22px,1vw + 16px,30px);margin:.25rem 0 0}
+#lx button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:12px;min-height:48px;padding:0 18px;cursor:pointer}
+#lx button:active{transform:translateY(2px);border-bottom-width:1px}
+#lx button:focus-visible,#lx input:focus-visible,#lx textarea:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+#lx button:disabled{cursor:default;opacity:1}
+#lx .pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+#lx .ghost{border:none;background:transparent;min-height:40px;padding:0 10px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+#lx .ghost:active{transform:none}
+#lx .sub{color:var(--ink2);margin:0}
+#lx .hero{display:flex;flex-wrap:wrap;gap:12px;margin:.25rem 0 1.25rem}
+#lx .mag{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;font-size:clamp(36px,4vw + 18px,64px);line-height:1;padding:.14em .32em .2em;background:var(--card);border:1px solid var(--line);border-bottom-width:5px;border-radius:14px;transform:rotate(var(--rf));animation:snap .75s cubic-bezier(.2,.9,.25,1.25) both}
+@keyframes snap{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}to{opacity:1;transform:rotate(var(--rf))}}
+@media (prefers-reduced-motion:reduce){#lx .mag{animation:none}}
+#lx .dd{margin:1.5rem 0 .5rem}
+#lx .ddbtn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;min-height:62px}
+#lx .ddbtn .k{color:var(--ink2);font-size:.85em}
+#lx .ddbtn .v{flex:1;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;font-size:1.1em}
+#lx .car{transition:transform .2s}
+#lx .ddbtn[aria-expanded=true] .car{transform:rotate(180deg)}
+#lx .ddp{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:8px;padding:6px}
+#lx .ddtop{display:flex;justify-content:space-between;padding:2px 4px 6px;border-bottom:1px solid var(--line)}
+#lx .ddi{display:grid;grid-template-columns:22px 2em 1fr auto auto;gap:10px;align-items:center;padding:10px 8px;border-radius:10px;cursor:pointer}
+#lx .ddi:hover{background:var(--paper)}
+#lx .ddi input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+#lx .num{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;color:var(--ink2)}
+#lx .wc{color:var(--ink2);font-size:.85em}
+#lx .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#lx .row>button{flex:1 1 170px}
+#lx .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#lx .where{color:var(--ink2);flex:1}
+#lx .n{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500}
+#lx .stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin:.5rem 0 1.25rem}
+#lx .step{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:8px 10px;line-height:1.2;border-radius:10px 10px 4px 4px;font-size:.88em}
+#lx .step small{color:var(--ink2);font-size:.8em}
+#lx .step.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+#lx .step.on small{color:var(--card)}
+@media (max-width:600px){#lx .stairs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#lx .rs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+#lx .rs button{min-height:38px;padding:0 14px;border-bottom-width:2px}
+#lx .rs button[aria-pressed=true]{background:var(--sel);border-color:var(--cob)}
+#lx .list{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:1rem;overflow:hidden}
+#lx .li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-top:1px solid var(--line)}
+#lx .li:first-child{border-top:none}
+#lx .li .tx{flex:1;min-width:0}
+#lx .li.mix{background:var(--paper)}
+#lx .an{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;font-size:1.05em}
+#lx .ad{margin:0;color:var(--ink2);font-size:.88em}
+#lx .seg{display:flex;gap:4px;margin-bottom:18px}
+#lx .seg i{flex:1;height:8px;border-radius:3px;background:var(--line)}
+#lx .seg i.dn{background:var(--ink)}
+#lx .seg i.cu{background:var(--cob)}
+#lx .task{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,32px)}
+#lx .lbl{margin:0 0 6px;color:var(--ink2);font-size:.85em}
+#lx .prompt{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:400;font-size:clamp(21px,1vw + 15px,30px);line-height:1.35;margin:0 0 18px}
+#lx .pill{background:var(--hl);color:#1B2440;padding:0 .3em;border-radius:.25em .6em .35em .7em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#lx .pill.big{padding:.04em .35em}
+#lx .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 10px;margin:2px 4px 2px 0;font-size:.88em}
+#lx .slot{display:inline-block;min-width:4.5em;border-bottom:3px dashed var(--cob);height:1em}
+#lx input[type=text],#lx textarea{width:100%;font:inherit;font-size:1.05em;padding:12px 14px;border:1px solid var(--line);border-bottom-width:3px;border-radius:12px;background:var(--paper);color:var(--ink)}
+#lx .opts{display:grid;gap:8px}
+#lx .opt{text-align:left;height:auto;padding:10px 14px}
+#lx .tok{min-height:40px;padding:0 8px;margin:2px;border:1px solid transparent;border-bottom-width:2px;background:var(--paper)}
+#lx .cell{width:46px;padding:0}
+#lx .cell[aria-pressed=true]::after{content:"\2713"}
+#lx .opt[aria-pressed=true],#lx .tile[aria-pressed=true],#lx .tile.on,#lx .cell[aria-pressed=true],#lx .tok[aria-pressed=true]{background:var(--sel);border-color:var(--cob)}
+#lx .ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+#lx .no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+#lx .miss{border-style:dashed;border-color:var(--ok);color:var(--ok)}
+#lx .fb{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+#lx .hints{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#lx .hint{background:var(--paper);border:1px dashed var(--line);border-radius:999px;padding:2px 12px;font-size:.9em}
+#lx .tiles,#lx .line{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#lx .line{min-height:60px;border-bottom:2px dashed var(--line);padding-bottom:8px;align-items:center}
+#lx .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#lx .pairs>div{display:grid;gap:8px;align-content:start}
+#lx .gw{overflow-x:auto}
+#lx .cg{border-collapse:collapse;font-size:.9em}
+#lx .cg th,#lx .cg td{padding:6px;text-align:center;font-weight:400}
+#lx .cg tbody th{text-align:right;white-space:nowrap}
+#lx .bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+#lx .bx{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:110px}
+#lx .bh{width:100%;margin-bottom:8px}
+#lx .di{border-top:1px solid var(--line);padding:14px 0}
+#lx .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-left:3px}
+#lx .d.f{background:var(--ok)}
+#lx .spk{min-height:32px;padding:0 10px;font-size:.78em;vertical-align:middle;border-bottom-width:2px}
+#lx .ckl{display:flex;gap:8px;align-items:center;margin:6px 0}
+#lx .empty{color:var(--ink2);padding:20px 0}
+#lx .fam{font-size:.88em;color:var(--ink2);margin:4px 0 0}
+#lx .score{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;font-size:clamp(48px,5vw + 24px,84px);line-height:1;margin:.25rem 0 .75rem}
+@media (max-width:520px){#lx .li{flex-wrap:wrap}#lx .li button{flex:1 1 100%}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--paper:#faf9f6;--card:#fff;--ink:#1a1a1a;--ink2:#6b6b6b;--line:#e8e8e8;--hl:#FFE68C;--cob:#1a1a1a;--sel:#FFF4CC;--ok:#059669;--okbg:#ecfdf5;--no:#b3261e;--nobg:#fdecec}
+body{background:#faf9f6}
+#lx,#lx .disp{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif!important}
+#lx .disp{font-weight:800!important;letter-spacing:-.02em!important}
+#lx button{border-radius:0!important;border-bottom-width:1px!important}
+#lx button.pri,#lx button[aria-pressed="true"]{background:#F2B900!important;color:#1a1a1a!important;border-color:#F2B900!important}
+.crumb{max-width:780px;margin:0 auto;padding:18px 0 0;display:flex;align-items:center;gap:10px;font:12.5px 'Inter',sans-serif;color:#6b6b6b;flex-wrap:wrap}
+.crumb a{color:#6b6b6b;text-decoration:none}.crumb a:hover{color:#1a1a1a}.crumb .sep{opacity:.5}.crumb .cur{color:#1a1a1a;font-weight:600}
+footer{font-family:'Inter',sans-serif!important;color:#6b6b6b!important}
+#lx .hero{display:none}
+.lhd .backs{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 0}.lhd .backs a{font-weight:600;font-size:14px;color:#1a1a1a;text-decoration:none;border-bottom:2px solid #F2B900;padding-bottom:1px}
+#lx [aria-pressed="true"] *{color:#1a1a1a!important}
+#lx *:not(.dot):not([class*="ring"]){border-radius:0!important}
+.lhd{max-width:780px;margin:0 auto;padding:22px 0 4px;font-family:'Inter',sans-serif}
+.lhd .tag{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.lhd .num{background:#F2B900;color:#1a1a1a;font-weight:800;font-size:14px;padding:5px 9px}
+.lhd .sec{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b}
+.lhd .lt{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;margin:0;color:#1a1a1a}
+#lx{padding-top:.75rem!important}
+</style></head>
+<body><div style="max-width:1100px;margin:14px auto 0;padding:12px 18px;background:#f3f6fb;border-left:4px solid #2b4a7a;font:14px/1.5 Inter,system-ui,sans-serif;color:#1a1a1a;box-sizing:border-box">📦 <b>Homework bank · template.</b> Answers are not saved on this page. To give it to a student, copy it into their cabinet, set their code, and fill in the parts marked <b>✏️ Teacher</b>. <a href="../../index.html" style="color:#2b4a7a;font-weight:600">← Back to the homework bank</a></div>
+<nav class="crumb"><a href="../../index.html">Homework bank</a><span class="sep">›</span><span>Unit 1 · Entertainment</span><span class="sep">›</span><span class="cur">Lexis drill 1A</span></nav><header class="lhd"><div class="tag"><span class="num">1A</span><span class="sec">Lexis drill · ten minutes a day</span></div><h1 class="lt">Lexis, chunk by chunk</h1><p class="backs"><a href="holiday-pack-habits.html">← Back to the two-week pack</a><a href="../../index.html">← Back to the homework bank</a></p></header><main id="lx"></main>
+<footer style="max-width:780px;margin:0 auto;padding:0 0 2rem;font:12px/1.5 system-ui,sans-serif;color:#59617A">Vocabulary: Outcomes 3e Upper-Intermediate, Unit 1A, and our lesson. Valentyna Hordiienko · Middle Learning Architect</footer>
+
+<!-- ================= ДАНІ =================
+Кожен юніт: {u, title, parts, items:[...], tasks:[...]}
+items: I(n)(id, частина, k, en, pos, ua, def, [колокації], [словотвір "word (n|v|adj|adv|opposite|past)"])
+tasks: необов'язкові ручні завдання; без них юніт отримує всі автоматичні вправи з items.
+Щоб додати юніт: допиши об'єкт у масив window.VOCAB.units. -->
+<script>
+const I=n=>(id,p,k,en,pos,ua,def,col,fam)=>({id:"u"+n+"-"+id,p,k,en,pos,ua,def,col:col||[],fam:fam||[]});
+const I1=I(1);
+window.VOCAB={units:[
+{u:1,title:"1A + lesson chunks",parts:{A:"1A"},
+items:[
+I1("addicted","A","w","addicted (to)","adj","залежний (від)","unable to stop doing or using something",["be addicted to","addicted to coffee","addicted to reality TV"],["addiction (n)","addict (n)"]),
+I1("astonishing","A","w","astonishing","adj","приголомшливий","extremely surprising",["an astonishing achievement","it's astonishing how"],["astonish (v)","astonishingly (adv)"]),
+I1("background","A","w","background","n","фон, задній план","sounds or pictures you hear or see but don't pay attention to",["it's often on in the background","have the TV on in the background","background music","background noise"]),
+I1("bigbudget","A","w","big-budget","adj","високобюджетний","that cost a lot of money to make",["a big-budget film","a big-budget production"],["low-budget (opposite)"]),
+I1("catchy","A","w","catchy","adj","що чіпляє, легко запам'ятовується","easy to remember (about a tune or slogan)",["a catchy tune","a catchy chorus","a catchy slogan"]),
+I1("commercial","A","w","commercial","adj","комерційний","connected with making money",["a commercial success","a commercial TV channel","for commercial use"],["commercially (adv)","commerce (n)"]),
+I1("control","A","w","control","v","контролювати, обмежувати","limit the amount or level of something",["control your spending","keep control of","be under control"],["control (n)"]),
+I1("demand","A","ph","on demand","phr","за запитом, коли захочу","available whenever you ask for it (opposite: scheduled)",["watch films on demand","video on demand","on-demand learning","on-demand delivery"],["demand (v)","scheduled (opposite)"]),
+I1("disturbing","A","w","disturbing","adj","тривожний, що бентежить","making you feel worried or upset",["deeply disturbing","find something disturbing","a disturbing trend"],["disturb (v)","disturbed (adj)"]),
+I1("dreadful","A","w","dreadful","adj","жахливий","very bad or unpleasant",["dreadful weather","absolutely dreadful news"],["dread (v)"]),
+I1("glued","A","w","glued (to)","adj","прикутий (до), не відриватися від","unable to stop watching or using something",["be glued to the screen","my headphones are glued to my ears","I'm glued to my laptop","kids are glued to their phones"],["glue (n)"]),
+I1("gripping","A","w","gripping","adj","захопливий","extremely exciting",["a gripping story","a gripping drama","absolutely gripping"],["grip (v)","gripped (adj)"]),
+I1("hilarious","A","w","hilarious","adj","шалено смішний","extremely funny",["absolutely hilarious","a hilarious joke"],["hilariously (adv)","hilarity (n)"]),
+I1("inspiring","A","w","inspiring","adj","що надихає","making you feel enthusiastic and full of ideas",["an inspiring teacher","an inspiring speech","an inspiring message"],["inspire (v)","inspired (adj)"]),
+I1("ott","A","w","over-the-top","adj","перебільшений, «занадто»","so extreme that it seems silly",["over-the-top acting","a bit over-the-top"]),
+I1("remake","A","w","remake","n","рімейк","a new version of an old film",["a remake of","a television remake"],["remake (v)"]),
+I1("stuff","A","w","stuff","n","речі, штуки","things, in a general informal way",["that kind of stuff","stuff like that"]),
+I1("tears","A","w","tears","n","сльози","drops of liquid from your eyes when you cry",["burst into tears","be in tears","be close to tears","the ending had me in tears"],["tearful (adj)","tearfully (adv)"]),
+I1("uplifting","A","w","uplifting","adj","що піднімає настрій","making you feel happy and hopeful",["an uplifting story","uplifting music","an uplifting experience"],["uplifted (adj)"]),
+I1("weird","A","w","weird","adj","дивний, химерний","strange and unusual",["a weird feeling"],["weirdly (adv)"]),
+I1("nowandthen","A","ph","(every) now and then","phr","час від часу","sometimes, but not regularly",["I go running now and then", "we still keep in touch now and then", "every now and then", "now and again"]),
+I1("onceinawhile","A","ph","once in a while","phr","зрідка, час від часу","sometimes, but not often",["once in a while I treat myself", "only once in a while"]),
+I1("bluemoon","A","ph","once in a blue moon","phr","раз на сто років","very, very rarely",["I go to the theatre once in a blue moon", "it happens once in a blue moon"]),
+I1("hardlyever","A","ph","hardly ever","adv","майже ніколи","almost never",["I hardly ever watch TV", "we hardly ever go out during the week"]),
+I1("asarule","A","ph","not as a rule","phr","як правило, ні","not normally",["No, not as a rule.", "As a rule, I keep Sunday for my family."]),
+I1("allthetime","A","ph","all the time","phr","постійно","very often, always",["Yeah, all the time.", "I listen to music all the time"]),
+I1("tend","A","pv","tend to","v","зазвичай (робити), мати тенденцію","usually do something",["I tend to watch films on demand", "I don't tend to go out during the week", "have a tendency to"],["tendency (n)"]),
+I1("usedto","A","ph","used to","phr","раніше (робила, а тепер ні)","a past habit or state that is not true now",["I used to play online games a lot", "I used to think English was easy", "not as much as I used to"]),
+I1("would","A","ph","would ('d)","phr","бувало (робила) — повторювані дії в минулому","a repeated action in the past, not with state verbs",["I'd make my breakfast myself", "I'd sometimes play for five hours a day"]),
+I1("into","A","ph","be into","phr","захоплюватися чимось","be interested in something, be a fan",["I'm really into psychology", "she's into photography", "he's into films"]),
+I1("bigfan","A","ph","be a big fan of","phr","бути великим фанатом","like something very much",["I'm a big fan of psychology", "a big fan of detective stories"]),
+I1("updown","A","ph","up and down","phr","туди-сюди","from one end to the other, again and again",["go up and down the pool", "pace up and down the room", "walk up and down the street", "look someone up and down"]),
+I1("goswimming","A","ph","go swimming","phr","ходити плавати (як заняття)","swim as an activity or hobby",["Do you go swimming much?", "go swimming in the summer", "same pattern: go running, go clubbing"]),
+I1("goout","A","pv","go out","v","виходити (погуляти, розважитися)","leave home to enjoy yourself",["Do you go out much?", "go out at the weekends"]),
+I1("likemore","A","ph","not as much as I'd like to","phr","не так багато, як хотілося б","less than I want",["Do you read much? Not as much as I'd like to."]),
+I1("lessthink","A","ph","probably less than I think I do","phr","мабуть, менше, ніж мені здається","less than it seems to me",["I exercise less than I think I do"]),
+I1("moreshould","A","ph","more often than I should","phr","частіше, ніж варто","too often",["I check my phone more often than I should"]),
+I1("lessused","A","ph","less often than I used to","phr","рідше, ніж раніше","not as often as in the past",["I go to the cinema less often than I used to"]),
+I1("emphdo","A","ph","do (for emphasis)","phr","я все ж таки (роблю)","do / does / did before a verb makes it stronger",["I do go now and then", "she does eat meat, but very rarely", "I did do my homework!"]),
+I1("fifthtime","A","ph","it's the fifth time I've been","phr","уп'яте (+ Present Perfect)","after it's the first / fifth time we use the Present Perfect",["It's the fifth time I've been to Lisbon", "It's the first time I've seen this film"]),
+I1("spendtime","A","ph","spend the day doing","phr","провести день, (роблячи щось)","use time doing something",["we spent the whole day walking around", "I'm going to spend the whole day working"]),
+I1("crackup","A","pv","crack (someone) up","v","розсмішити до сліз","make someone laugh a lot",["it really cracked me up", "his jokes crack me up"]),
+I1("mixup","A","pv","mix up","v","переплутати","think one thing is another",["I mixed it up with another word", "mix up two words"]),
+I1("sensitive","A","ph","raise sensitive issues","phr","порушувати делікатні теми","start talking about difficult, painful topics",["the film raises a lot of sensitive issues", "raise a sensitive issue", "a deeply disturbing film that raises sensitive issues"]),
+I1("rubbish","A","w","rubbish","n","нісенітниця, мотлох","something of very low quality (informal)",["most of it's rubbish", "a load of rubbish"]),
+I1("mything","A","ph","not really my kind of thing","phr","не зовсім моє","something you don't enjoy much",["Swimming is not really my kind of thing"])
+],
+tasks:[
+{id:"u1-t01",level:1,ui:"flip",items:["u1-glued"],prompt:"Друг третю годину не може відірватися від серіалу. Як це сказати?",answer:"He's glued to the screen."},
+{id:"u1-t02",level:1,ui:"flip",items:["u1-tears"],prompt:"Фінал фільму був такий сумний, що ти раптом заплакала. Скажи про себе.",answer:"I burst into tears at the end."},
+{id:"u1-t03",level:1,ui:"type",items:["u1-tears"],prompt:"b____ i___ t____ (розплакатися)",accept:["burst into tears"],hints:["розплакатися","burst i___ t____"]},
+{id:"u1-t17",level:3,ui:"type",items:["u1-tears"],prompt:"When she heard the news, she ___. (розплакалася)",accept:["burst into tears"],hints:["розплакалася","b____ i___ t____"]},
+{id:"u1-t20",level:3,ui:"type",items:["u1-glued"],prompt:"I couldn't stop watching the match. GLUED: I ___ the screen during the match.",accept:["was glued to"],hints:["не міг відірватися від","was g____ t_"]},
+{id:"u1-t21",level:3,ui:"type",items:["u1-inspiring"],prompt:"Her speech was really ___, we all left full of energy. (INSPIRE)",accept:["inspiring"],hints:["що надихає","insp_____"]},
+{id:"u1-t33",level:5,ui:"single",items:["u1-hilarious"],prompt:"Ти хочеш сказати, що фільм дуже смішний. Найприродніше:",options:[{t:"It was hilarious.",ok:true},{t:"It was very hilarious.",ok:false,why:"hilarious уже означає «дуже смішний». Можна absolutely hilarious, але не very."},{t:"It was extremely hilarious.",ok:false,why:"З hilarious кажуть absolutely, не extremely."},{t:"It was hilarious funny.",ok:false}]},
+{id:"u1-t35",level:5,ui:"build",items:["u1-hilarious"],prompt:"Розстав від найслабшого до найсильнішого",tiles:["hilarious","amusing","funny"],answer:"amusing funny hilarious"},
+{id:"y1-t01",level:1,ui:"flip",items:["u1-glued"],prompt:"Ти весь день працюєш за ноутбуком і не відриваєшся. Скажи про себе.",answer:"I'm glued to my laptop."},
+{id:"y1-t02",level:1,ui:"flip",items:["u1-likemore"],prompt:"Do you read much? (Хочеш читати більше, але не виходить.)",answer:"Not as much as I'd like to."},
+{id:"y1-t03",level:1,ui:"flip",items:["u1-fifthtime"],prompt:"Ти вп'яте у Львові. Скажи це.",answer:"It's the fifth time I've been to Lisbon."},
+{id:"y1-t04",level:1,ui:"type",items:["u1-background"],prompt:"I don't really watch TV. It's just o_ i_ t__ b_________ while I cook.",accept:["on in the background"],hints:["увімкнено фоном","on in the b_________"]},
+{id:"y1-t05",level:1,ui:"type",items:["u1-spendtime"],prompt:"We spent the whole day ___ around the old town. (walk)",accept:["walking"],hints:["spend time + -ing","w______"]},
+{id:"y1-t06",level:1,ui:"build",items:["u1-lessthink"],prompt:"Збери чанк «мабуть, менше, ніж мені здається»",tiles:["probably","less","than","I","think","I","do","more"],answer:"probably less than I think I do"},
+{id:"y1-t07",level:1,ui:"pairs",items:["u1-updown","u1-goswimming","u1-demand","u1-crackup","u1-sensitive","u1-mixup"],prompt:"З'єднай половинки чанків",pairs:[["go up and down","the pool"],["go","swimming"],["watch films","on demand"],["it really","cracked me up"],["raise","sensitive issues"],["I mixed it","up"]]},
+{id:"y1-t08",level:2,ui:"sort",items:["u1-allthetime","u1-nowandthen","u1-onceinawhile","u1-bluemoon","u1-hardlyever","u1-asarule"],prompt:"Часто чи рідко?",buckets:["часто / іноді","рідко / майже ніколи"],cards:[{t:"all the time",b:0},{t:"now and then",b:0},{t:"now and again",b:0},{t:"once in a while",b:1},{t:"once in a blue moon",b:1},{t:"hardly ever",b:1},{t:"not as a rule",b:1}]},
+{id:"y1-t09",level:2,ui:"single",items:["u1-tend"],prompt:"I [tend to] watch films at home. Тобто я…",options:[{t:"зазвичай дивлюся фільми вдома",ok:true},{t:"рідко дивлюся фільми вдома",ok:false,why:"Tend — від tendency: «зазвичай», не «рідко»."},{t:"ніколи не дивлюся фільми вдома",ok:false},{t:"хочу дивитися фільми вдома",ok:false}]},
+{id:"y1-t10",level:2,ui:"single",items:["u1-would","u1-usedto"],prompt:"Яке речення неправильне?",options:[{t:"I would believe in Santa Claus.",ok:true,why:"Believe — стан, з would не вживаємо: I used to believe in Santa Claus."},{t:"I used to believe in Santa Claus.",ok:false},{t:"Every Sunday we'd go to my grandmother's.",ok:false},{t:"I'd make my own breakfast.",ok:false}]},
+{id:"y1-t11",level:2,ui:"single",items:["u1-goswimming"],prompt:"Look, the dog ___ after the ball!",options:[{t:"is swimming",ok:true,why:"Дія прямо зараз — swim. Go swimming — заняття, хобі."},{t:"goes swimming",ok:false,why:"Go swimming — заняття взагалі, а тут дія зараз."},{t:"is going swimming",ok:false},{t:"swims go",ok:false}]},
+{id:"y1-t12",level:2,ui:"multi",items:["u1-into"],prompt:"Що можна сказати після [I'm really into]? Познач усі.",options:[{t:"psychology",ok:true},{t:"detective stories",ok:true},{t:"photography",ok:true},{t:"watching the film in the cinema",ok:false,why:"Після be into — сама тема: into films."},{t:"to read",ok:false,why:"Після into не буває to + дієслово."}]},
+{id:"y1-t13",level:3,ui:"type",items:["u1-moreshould"],prompt:"I check my phone ___ . I know it's bad for my sleep. (частіше, ніж варто)",accept:["more often than I should"],hints:["частіше, ніж варто","more o____ than I s_____"]},
+{id:"y1-t14",level:3,ui:"type",items:["u1-emphdo"],prompt:"I hardly ever eat sweets, but I ___ eat a piece of cake now and then. (все ж таки)",accept:["do"],hints:["do для підсилення","d_"]},
+{id:"y1-t15",level:3,ui:"type",items:["u1-lessused"],prompt:"I go to the cinema ___ . Now I watch films on demand. (рідше, ніж раніше)",accept:["less often than I used to"],hints:["рідше, ніж раніше","less o____ than I u___ t_"]},
+{id:"y1-t16",level:3,ui:"open",items:["u1-likemore","u1-lessthink","u1-moreshould"],prompt:"Відповідай про себе: Do you read much? Do you exercise much? Do you check your phone much?",use:["not as much as I'd like to","probably less than I think I do","more often than I should"],checklist:["Три відповіді, у кожній свій чанк","Плюс одна деталь у кожній"],model:"Do you read much? Not as much as I'd like to. Do you exercise much? Probably less than I think I do. Do you check your phone much? More often than I should!"},
+{id:"y1-t17",level:4,ui:"mark",mode:"errors",items:["u1-fifthtime","u1-into","u1-spendtime"],prompt:"Знайди помилки. Скільки їх, не скажемо.",text:"It's my fifth time in Lisbon. We passed a great time there and spent the whole day to walk. My son is into to read.",targets:[{wrong:"It's my fifth time in Lisbon",fix:"It's the fifth time I've been to Lisbon",why:"Після it's the … time — Present Perfect."},{wrong:"passed",fix:"had",why:"have a great time; pass time — калька."},{wrong:"to walk",fix:"walking",why:"spend time + -ing."},{wrong:"into to read",fix:"into reading",why:"Після into — іменник або -ing."}]},
+{id:"y1-t18",level:4,ui:"mark",mode:"chunks",items:["u1-likemore","u1-nowandthen","u1-emphdo","u1-background"],prompt:"Тапни всі чанки про звички",text:"Not as much as I'd like to. I do go now and then, but it's expensive. The TV is often on in the background, but I hardly ever watch it.",targets:["Not as much as I'd like to","I do go","now and then","on in the background","hardly ever"]},
+{id:"y1-t19",level:5,ui:"single",items:["u1-would"],prompt:"Найприродніше продовження: «When I was a child, I used to wake up early.»",options:[{t:"I'd make breakfast myself and watch cartoons.",ok:true},{t:"I used to make breakfast myself and I used to watch cartoons.",ok:false,why:"Граматично ок, але used to повторюється. Далі краще would."},{t:"I would love cartoons.",ok:false,why:"Love — стан, з would не вживаємо."},{t:"I was making breakfast myself.",ok:false}]},
+{id:"y1-t20",level:5,ui:"single",items:["u1-hilarious","u1-crackup"],prompt:"Ти дуже сміялася з фільму. Найприродніше:",options:[{t:"It was hilarious. It really cracked me up.",ok:true},{t:"It was very hilarious.",ok:false,why:"hilarious уже «дуже смішний», very не треба."},{t:"It cracked me down.",ok:false},{t:"It was hilarious funny.",ok:false}]},
+{id:"y1-t21",level:6,ui:"open",items:["u1-fifthtime","u1-spendtime","u1-tend","u1-nowandthen"],prompt:"Розкажи про Львів 4–5 реченнями: скільки разів ти там була, що ви зазвичай робите, як провели цей раз.",use:["it's the fifth time I've been","we tend to","we spent the day + -ing","now and then"],checklist:["Усі чанки вжито","Минуле для цієї поїздки, теперішнє для звичок"],model:"It's the fifth time I've been to Lisbon. We tend to stay in the old town and we go to a museum now and then. This time we spent the whole day walking around and visiting galleries. We're already planning the next trip!"},
+{id:"y1-t22",level:6,ui:"open",items:["u1-usedto","u1-would","u1-tend","u1-lessused"],prompt:"Then and now: 5–6 речень про те, як змінились твої звички (читання, подорожі, вихідні).",use:["used to","would ('d)","tend to","less often than I used to"],checklist:["used to один раз, далі would","tend to для теперішнього","Жодного usually двічі"],model:"When I was a student, I used to read all the time. I'd take a book everywhere and I'd read on the bus. Now I read less often than I used to, because I'm glued to my laptop. These days I tend to listen to audiobooks instead."}
+]}
+]};
+</script>
+
+<!-- ================= РУШІЙ (не змінювати) ================= -->
+<script>
+const DATA=window.VOCAB;
+const STAGES=["Remember","Understand","Apply","Analyse","Evaluate","Create"];
+const SDESC=["Recall words and whole chunks from memory.","Check meaning and which words go together.","Use the words and chunks in new sentences.","Compare, sort and find mistakes.","Judge what sounds natural.","Write your own text with the chunks."];
+const ACT={ua2en:{n:"Ukrainian to English",d:"Flashcards for every word in your units"},def2en:{n:"Definition to word",d:"Read the meaning, type the word"},partners:{n:"Word and its partners",d:"Recall the words that go with it, then flip"},vanish:{n:"Disappearing chunk",d:"Words vanish one by one, then you write it"},flip:{n:"Situation to chunk",d:"Say the chunk aloud, then flip the card"},type:{n:"Type the chunk",d:"Write the whole chunk; hints cost a point"},family:{n:"Word family",d:"Build the noun, verb, adjective or opposite"},build:{n:"Build it",d:"Tap the words in the right order"},pairs:{n:"Match halves",d:"Join the two parts of each chunk"},single:{n:"Choose one",d:"Pick the most natural option"},multi:{n:"Tick all that fit",d:"More than one answer can be right"},sort:{n:"Sort it",d:"Put each card in the right group"},grid:{n:"Collocation grid",d:"Tick every combination that works"},"mark-errors":{n:"Spot the mistakes",d:"Tap the wrong words; we won't say how many"},"mark-chunks":{n:"Find the chunks",d:"Tap every chunk in the text"},open:{n:"Write it",d:"Write, then check yourself against a model"}};
+const POS={n:"noun",v:"verb",adj:"adjective",adv:"adverb",prep:"preposition",phr:"phrase",opposite:"opposite",past:"past form"};
+const actKey=t=>t.act||(t.ui==="mark"?"mark-"+t.mode:t.ui);
+const app=document.getElementById("lx");
+const $=s=>document.querySelector(s);
+let S={screen:"home",units:[],stage:1,len:10};
+let store={};try{store=JSON.parse(localStorage.getItem("lx-mastery-bank-1a")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("lx-mastery-bank-1a",JSON.stringify(store))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function rich(s){return esc(s).replace(/\[([^\]]+)\]/g,'<span class="pill">$1</span>').replace(/_{3,}/g,'<span class="slot"></span>')}
+function norm(s){return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/\bi'm\b/g,"i am").replace(/[.!?,;:]+$/,"").replace(/\s+/g," ").trim()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const dots=n=>'<span aria-label="Mastery '+n+' of 3">'+[0,1,2].map(k=>'<i class="d '+(k<n?"f":"")+'"></i>').join("")+'</span>';
+const spk=t=>'';
+
+/* Озвучення: чекаємо на голоси, завжди англійський голос (en-GB) */
+const SS=window.speechSynthesis;let VOICES=[];
+function lv(){try{VOICES=SS?SS.getVoices():[]}catch(e){VOICES=[]}}
+if(SS){lv();if(SS.addEventListener)SS.addEventListener("voiceschanged",lv);else SS.onvoiceschanged=lv}
+function voice(){const en=VOICES.filter(v=>/^en[-_]/i.test(v.lang));const gb=en.filter(v=>/GB/i.test(v.lang));const pref=/Google UK|Sonia|Libby|Serena|Daniel|Kate|Natural/i;return gb.find(v=>pref.test(v.name))||gb[0]||en.find(v=>pref.test(v.name))||en[0]||null}
+function speak(text){if(!SS)return;const say=()=>{SS.cancel();const u=new SpeechSynthesisUtterance(String(text).replace(/[\[\]*]/g,"").replace(/_{3,}/g," … "));const v=voice();if(v)u.voice=v;u.lang=v?v.lang:"en-GB";u.rate=.95;setTimeout(()=>SS.speak(u),60)};lv();if(VOICES.length)return say();let fired=false;const once=()=>{if(fired)return;fired=true;lv();say()};if(SS.addEventListener)SS.addEventListener("voiceschanged",once,{once:true});setTimeout(once,700)}
+
+function letters(s){return s.split(" ").map(w=>w[0]+w.slice(1).replace(/[a-z]/gi,"_")).join(" ")}
+function expandEn(en){if(/[\/…]/.test(en))return null;const base=en.replace(/\s*\([^)]*\)/g,"").trim();const full=en.replace(/[()]/g,"").trim();return [...new Set([base,full])]}
+
+/* Автоматичні вправи з items */
+function autoTasks(u){const out=[];u.items.forEach(it=>{
+out.push({id:it.id+"-ua",level:1,ui:"flip",act:"ua2en",items:[it.id],prompt:it.ua,answer:it.en,extra:it.col});
+const acc=expandEn(it.en);
+if(acc&&it.def)out.push({id:it.id+"-def",level:1,ui:"type",act:"def2en",items:[it.id],prompt:it.def+(it.pos?" ("+(POS[it.pos]||it.pos)+")":""),accept:acc,hints:[it.ua,letters(acc[0])]});
+const col=(it.col||[]).filter(c=>!/[\/…]/.test(c));
+if(col.length>=2)out.push({id:it.id+"-par",level:1,ui:"flip",act:"partners",items:[it.id],prompt:"Which words go with ["+it.en+"]? Say as many as you can.",answer:col.join(", ")});
+const vc=col.find(c=>c.split(" ").length>1)||(acc&&acc[0].split(" ").length>1?acc[0]:null);
+if(vc)out.push({id:it.id+"-van",level:1,ui:"vanish",act:"vanish",items:[it.id],chunk:vc,accept:[vc],hints:[it.ua]});
+(it.fam||[]).forEach((f,fi)=>{const m=f.match(/^(.+?)\s*\(([^)]+)\)$/);if(!m)return;const lab=m[2].split(/,\s*/).map(x=>POS[x]||x).join(" or ");
+out.push({id:it.id+"-fam"+fi,level:3,ui:"type",act:"family",items:[it.id],prompt:"["+it.en.replace(/\s*\([^)]*\)/,"")+"], "+lab+": ___",accept:[m[1]],hints:[letters(m[1])]})})});return out}
+
+const sel=()=>DATA.units.filter(x=>S.units.includes(x.u));
+const allItems=()=>sel().flatMap(u=>u.items);
+const allTasks=()=>sel().flatMap(u=>(u.tasks||[]).concat(autoTasks(u)));
+function unitM(u){const v=u.items.map(i=>store[i.id]||0);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0}
+function ulabel(){const s=S.units.slice().sort((a,b)=>a-b);if(!s.length)return "Choose units";if(s.length===DATA.units.length&&s.length>1)return "All units ("+s.length+")";if(s.length===1){const u=DATA.units.find(x=>x.u===s[0]);return "Unit "+u.u+": "+u.title}return "Units "+s.join(", ")}
+
+/* Головна */
+const MAGS=[["Lexis","-40px","-24px","-12deg","-2deg"],["chunk","24px","-34px","9deg","1.5deg"],["by","-14px","28px","-8deg","-1deg"],["chunk","30px","18px","12deg","2deg"]];
+function home(){S.screen="home";
+app.innerHTML='<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Lexis, chunk by chunk</h1><div class="hero" aria-hidden="true">'+MAGS.map((m,i)=>'<span class="mag" style="--x:'+m[1]+';--y:'+m[2]+';--r:'+m[3]+';--rf:'+m[4]+';animation-delay:'+(i*90)+'ms">'+m[0]+'</span>').join("")+'</div><p class="sub">Words and chunks from Outcomes Upper-Intermediate Unit 1A and our lesson. Practise at your own pace, ten minutes a day.</p>'+
+'<div class="dd"><button class="ddbtn" id="ddb" aria-expanded="false" aria-controls="ddp"><span class="k">Units</span><span class="v" id="ddv"></span><span class="car" aria-hidden="true">&#9662;</span></button><div class="ddp" id="ddp" hidden><div class="ddtop"><button class="ghost" data-all="1">Select all</button><button class="ghost" data-none="1">Clear</button></div>'+
+DATA.units.map(u=>'<label class="ddi"><input type="checkbox" data-u="'+u.u+'"'+(S.units.includes(u.u)?" checked":"")+'><span class="num">'+u.u+'</span><span>'+esc(u.title)+'</span><span class="wc">'+u.items.length+' words</span>'+dots(unitM(u))+'</label>').join("")+
+'<div class="row" style="margin-top:6px"><button data-ddclose="1">Done</button></div></div></div><p class="sub" id="stat"></p><div id="fb" aria-live="polite"></div><div class="row"><button class="pri" data-go="unit">Start practising</button><button data-go="dict">Word list</button></div>';refreshHome()}
+function refreshHome(){$("#ddv").textContent=ulabel();const w=sel().reduce((a,u)=>a+u.items.length,0);$("#stat").textContent=S.units.length?w+" words and phrases in your selection":"No units chosen yet";$("#fb").innerHTML=""}
+function closeDD(){const p=$("#ddp");if(p&&!p.hidden){p.hidden=true;$("#ddb").setAttribute("aria-expanded","false")}}
+
+/* Стадії та вправи */
+function unitScreen(){if(!S.units.length){home();$("#fb").innerHTML='<div class="fb no">Choose at least one unit first.</div>';return}S.screen="unit";const tk=allTasks();
+const stairs=STAGES.map((n,i)=>{const c=tk.filter(t=>t.level===i+1).length;return '<button class="step '+(S.stage===i+1?"on":"")+'" data-stage="'+(i+1)+'" style="height:'+(66+i*14)+'px" aria-pressed="'+(S.stage===i+1)+'"><span>'+n+'</span><small>'+c+' tasks</small></button>'}).join("");
+const lvl=tk.filter(t=>t.level===S.stage);const g={};lvl.forEach(t=>{const k=actKey(t);(g[k]=g[k]||[]).push(t)});const n=x=>S.len?Math.min(x,S.len):x;
+const rows=Object.keys(ACT).filter(k=>g[k]).map(k=>'<div class="li"><div class="tx"><p class="an">'+ACT[k].n+'</p><p class="ad">'+ACT[k].d+'. '+g[k].length+' available.</p></div><button data-start="'+k+'">Start '+n(g[k].length)+'</button></div>').join("");
+app.innerHTML='<div class="top"><button class="ghost" data-go="home">Back to units</button><span class="where">'+esc(ulabel())+'</span></div><div class="stairs" role="group" aria-label="Stages">'+stairs+'</div><h2 class="disp">'+STAGES[S.stage-1]+'</h2><p class="sub">'+SDESC[S.stage-1]+'</p><div class="rs"><span class="sub">Cards per round</span>'+[10,20,0].map(v=>'<button data-len="'+v+'" aria-pressed="'+(S.len===v)+'">'+(v||"All")+'</button>').join("")+'</div>'+(lvl.length?'<div class="list">'+rows+'<div class="li mix"><div class="tx"><p class="an">Mix this stage</p><p class="ad">A bit of everything from '+STAGES[S.stage-1]+'.</p></div><button class="pri" data-start="mix">Start '+n(lvl.length)+'</button></div></div>':'<p class="empty">No tasks for this stage in the chosen units yet. Try Remember or Apply.</p>')}
+function start(k){const lvl=allTasks().filter(t=>t.level===S.stage);const pool=k==="mix"?lvl:lvl.filter(t=>actKey(t)===k);S.screen="session";S.act=k;const sh=shuffle(pool);S.q=S.len?sh.slice(0,S.len):sh;S.i=0;S.res=[];renderTask()}
+function progress(){const L=S.q.length;if(L>20)return '<div class="seg"><i class="dn" style="flex:'+S.i+'"></i><i class="cu" style="flex:1"></i><i style="flex:'+(L-S.i-1)+'"></i></div>';let h="";for(let i=0;i<L;i++)h+='<i class="'+(i<S.i?"dn":i===S.i?"cu":"")+'"></i>';return '<div class="seg">'+h+'</div>'}
+function renderTask(){const t=S.q[S.i];S.cur={t,h:0,done:false};const k=actKey(t);
+app.innerHTML='<div class="top"><button class="ghost" data-go="unit">Activities</button><span class="where">'+STAGES[t.level-1]+': '+ACT[k].n+'</span><span class="n">'+(S.i+1)+' of '+S.q.length+'</span></div>'+progress()+'<div class="task" id="task"></div><div id="fb" aria-live="polite"></div><div class="row" id="acts"></div>';R[t.ui](t)}
+function setActs(bs){$("#acts").innerHTML=bs.map(b=>'<button class="'+(b.pri?"pri":"")+'" id="'+b.id+'">'+b.label+'</button>').join("");bs.forEach(b=>{$("#"+b.id).onclick=b.fn})}
+function fb(h,ok){$("#fb").innerHTML='<div class="fb '+(ok===true?"ok":ok===false?"no":"")+'">'+h+'</div>'}
+function record(ok){const c=S.cur;S.res.push({t:c.t,ok});(c.t.items||[]).forEach(id=>{let m=store[id]||0;if(ok&&!c.h)m++;else if(!ok)m--;store[id]=Math.max(0,Math.min(3,m))});save()}
+function done(ok){if(S.cur.done)return;S.cur.done=true;record(ok);setActs([{id:"nx",label:S.i+1<S.q.length?"Next":"See results",pri:true,fn:next}]);$("#nx").focus()}
+function next(){S.i++;if(S.i>=S.q.length)summary();else renderTask()}
+function hint(t){const hs=t.hints||[];if(S.cur.h>=hs.length){fb("No more hints.");return}$("#hn").insertAdjacentHTML("beforeend",'<span class="hint">'+esc(hs[S.cur.h])+'</span>');S.cur.h++}
+function typeBox(host,acc,why){host.insertAdjacentHTML("beforeend",'<input id="in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">');const inp=$("#in");inp.focus();
+const check=()=>{if(S.cur.done)return;const v=inp.value.trim();if(!v){fb("Type an answer first.");return}const ok=acc.some(a=>norm(a)===norm(v));inp.disabled=true;fb((ok?"Correct. ":"Answer: ")+'<span class="pill">'+esc(acc[0])+'</span> '+spk(acc[0])+(why&&!ok?"<br>"+esc(why):""),ok);done(ok)};
+inp.oninput=()=>{if(!S.cur.done)$("#fb").innerHTML=""};inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check()}};return check}
+
+/* Компоненти вправ */
+const R={};
+R.flip=t=>{$("#task").innerHTML='<p class="lbl">Say it aloud, then flip</p><p class="prompt">'+rich(t.prompt)+'</p><div id="ans"></div>';
+setActs([{id:"sh",label:"Show answer",pri:true,fn:()=>{$("#ans").innerHTML='<p class="prompt"><span class="pill big">'+esc(t.answer)+'</span> '+spk(t.answer)+'</p>'+(t.extra&&t.extra.length?'<p class="lbl">Goes with</p><div>'+t.extra.map(c=>'<span class="tag">'+esc(c)+'</span>').join("")+'</div>':"");setActs([{id:"kn",label:"I knew it",pri:true,fn:()=>done(true)},{id:"ny",label:"Not yet",fn:()=>done(false)}])}}])};
+R.type=t=>{$("#task").innerHTML='<p class="lbl">'+(t.act==="family"?"Word family":"Type your answer")+'</p><p class="prompt">'+rich(t.prompt)+'</p><div class="hints" id="hn"></div>';const ck=typeBox($("#task"),t.accept,t.why);setActs([{id:"hb",label:"Hint",fn:()=>hint(t)},{id:"ck",label:"Check",pri:true,fn:ck}])};
+R.vanish=t=>{const w=t.chunk.split(" ");const ord=shuffle(w.map((_,i)=>i));let r=0;
+$("#task").innerHTML='<p class="lbl">Read it aloud. Words will disappear</p><p class="prompt"><span class="pill big" id="ch"></span> '+spk(t.chunk)+'</p><p class="sub">'+esc(t.hints[0])+'</p><div id="vi" style="margin-top:12px"></div>';
+const view=()=>{const n=r===0?0:r===1?1:r===2?Math.ceil(w.length/2):w.length;const hide=ord.slice(0,n);$("#ch").innerHTML=w.map((x,i)=>hide.includes(i)?"_".repeat(x.length):esc(x)).join(" ")};view();
+const go=()=>{r++;view();if(r<3)return;const ck=typeBox($("#vi"),t.accept);setActs([{id:"ck",label:"Check",pri:true,fn:ck}])};
+setActs([{id:"nr",label:"Hide more words",pri:true,fn:go}])};
+R.single=t=>{const o=shuffle(t.options);$("#task").innerHTML='<p class="lbl">Choose one</p><p class="prompt">'+rich(t.prompt)+'</p><div class="opts">'+o.map((x,i)=>'<button class="opt" data-i="'+i+'">'+rich(x.t)+'</button>').join("")+'</div>';
+const bs=[...$("#task").querySelectorAll(".opt")];setActs([]);
+bs.forEach(b=>b.onclick=()=>{if(S.cur.done)return;const x=o[+b.dataset.i];bs.forEach((y,j)=>{y.disabled=true;if(o[j].ok)y.classList.add("ok")});if(!x.ok)b.classList.add("no");const right=o.find(y=>y.ok);fb(x.ok?"Correct."+(x.why?" "+esc(x.why):""):esc(x.why||"Not this one.")+(right&&right.why?"<br>"+esc(right.why):""),x.ok);done(x.ok)})};
+R.multi=t=>{const o=shuffle(t.options);const sl=new Set();$("#task").innerHTML='<p class="lbl">Tick all that fit</p><p class="prompt">'+rich(t.prompt)+'</p><div class="opts">'+o.map((x,i)=>'<button class="opt" data-i="'+i+'" aria-pressed="false">'+rich(x.t)+'</button>').join("")+'</div>';
+const bs=[...$("#task").querySelectorAll(".opt")];bs.forEach(b=>b.onclick=()=>{if(S.cur.done)return;const i=+b.dataset.i;sl.has(i)?sl.delete(i):sl.add(i);b.setAttribute("aria-pressed",sl.has(i))});
+setActs([{id:"ck",label:"Check",pri:true,fn:()=>{if(!sl.size){fb("Tick at least one option.");return}let ok=true;const notes=[];o.forEach((x,i)=>{const b=bs[i];b.disabled=true;b.removeAttribute("aria-pressed");if(x.ok&&sl.has(i))b.classList.add("ok");else if(!x.ok&&sl.has(i)){b.classList.add("no");ok=false;notes.push("<s>"+esc(x.t)+"</s>"+(x.why?": "+esc(x.why):""))}else if(x.ok){b.classList.add("miss");ok=false;notes.push("You missed: "+esc(x.t))}});fb(ok?"All correct.":notes.join("<br>"),ok);done(ok)}}])};
+R.grid=t=>{const okS=new Set(t.ok);$("#task").innerHTML='<p class="lbl">Tick every combination that works</p><p class="prompt">'+rich(t.prompt)+'</p><div class="gw"><table class="cg"><thead><tr><th></th>'+t.cols.map(c=>"<th>"+esc(c)+"</th>").join("")+'</tr></thead><tbody>'+t.rows.map(r=>"<tr><th>"+esc(r)+"</th>"+t.cols.map(c=>'<td><button class="cell" data-k="'+esc(r+"|"+c)+'" aria-pressed="false" aria-label="'+esc(r+" "+c)+'"></button></td>').join("")+"</tr>").join("")+'</tbody></table></div>';
+const cs=[...$("#task").querySelectorAll(".cell")];cs.forEach(b=>b.onclick=()=>{if(S.cur.done)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
+setActs([{id:"ck",label:"Check",pri:true,fn:()=>{let ok=true;cs.forEach(b=>{const on=b.getAttribute("aria-pressed")==="true",good=okS.has(b.dataset.k);b.disabled=true;b.removeAttribute("aria-pressed");if(on&&good){b.classList.add("ok");b.textContent="\u2713"}else if(on){b.classList.add("no");b.textContent="\u2717";ok=false}else if(good){b.classList.add("miss");b.textContent="+";ok=false}});fb(ok?"All combinations right.":"Green is right. Red is something we don't say. A dashed plus is a combination you missed.",ok);done(ok)}}])};
+R.build=t=>{const tl=shuffle(t.tiles.map((w,i)=>({w,i})));const pk=[];$("#task").innerHTML='<p class="lbl">Tap the words in order</p><p class="prompt">'+rich(t.prompt)+'</p><div class="line" id="ln"></div><div class="tiles" id="tl"></div>';
+const draw=()=>{$("#ln").innerHTML=pk.length?pk.map((p,j)=>'<button class="tile on" data-j="'+j+'">'+esc(p.w)+'</button>').join(""):'<span class="sub">Tap words below</span>';$("#tl").innerHTML=tl.filter(x=>!pk.includes(x)).map(x=>'<button class="tile" data-i="'+x.i+'">'+esc(x.w)+'</button>').join("");
+$("#ln").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(S.cur.done)return;pk.splice(+b.dataset.j,1);draw()});$("#tl").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(S.cur.done)return;pk.push(tl.find(x=>x.i===+b.dataset.i));draw()})};draw();
+setActs([{id:"cl",label:"Clear",fn:()=>{if(S.cur.done)return;pk.length=0;draw()}},{id:"ck",label:"Check",pri:true,fn:()=>{if(!pk.length){fb("Tap some words first.");return}const v=pk.map(p=>p.w).join(" ");const ok=norm(v)===norm(t.answer);fb((ok?"Correct. ":"Answer: ")+'<span class="pill">'+esc(t.answer)+'</span> '+spk(t.answer),ok);done(ok)}}])};
+R.pairs=t=>{const L=t.pairs.map((p,i)=>({t:p[0],i}));const Rt=shuffle(t.pairs.map((p,i)=>({t:p[1],i})));let s=null,m=0;const got=new Set();
+$("#task").innerHTML='<p class="lbl">Tap a left part, then the right part that goes with it</p><p class="prompt">'+rich(t.prompt)+'</p><div class="pairs"><div>'+L.map(x=>'<button class="opt" data-l="'+x.i+'" aria-pressed="false">'+esc(x.t)+'</button>').join("")+'</div><div>'+Rt.map(x=>'<button class="opt" data-r="'+x.i+'">'+esc(x.t)+'</button>').join("")+'</div></div>';
+const ls=[...$("#task").querySelectorAll("[data-l]")],rs=[...$("#task").querySelectorAll("[data-r]")];setActs([]);
+ls.forEach(b=>b.onclick=()=>{if(got.has(+b.dataset.l))return;s=+b.dataset.l;ls.forEach(x=>{if(!got.has(+x.dataset.l))x.setAttribute("aria-pressed",x===b)})});
+rs.forEach(b=>b.onclick=()=>{const i=+b.dataset.r;if(got.has(i))return;if(s===null){fb("Tap a left part first.");return}$("#fb").innerHTML="";const lb=ls.find(x=>+x.dataset.l===s);
+if(i===s){got.add(i);[lb,b].forEach(x=>{x.removeAttribute("aria-pressed");x.classList.add("ok");x.disabled=true});s=null;if(got.size===L.length){fb(m?"All matched, "+m+" wrong "+(m===1?"try":"tries")+".":"All matched first time.",!m);done(!m)}}
+else{m++;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),600)}})};
+R.sort=t=>{const cd=shuffle(t.cards.map((c,i)=>Object.assign({},c,{i})));const pl={};let sc=null;
+$("#task").innerHTML='<p class="lbl">Tap a card, then a group</p><p class="prompt">'+rich(t.prompt)+'</p><div class="tiles" id="pool"></div><div class="bk" id="bk"></div>';
+const draw=()=>{$("#pool").innerHTML=cd.filter(c=>pl[c.i]===undefined).map(c=>'<button class="tile" data-c="'+c.i+'" aria-pressed="'+(sc===c.i)+'">'+esc(c.t)+'</button>').join("")||'<span class="sub">All placed. Tap a card in a group to move it back.</span>';
+$("#bk").innerHTML=t.buckets.map((b,bi)=>'<div class="bx"><button class="bh" data-b="'+bi+'">'+esc(b)+'</button><div class="tiles">'+cd.filter(c=>pl[c.i]===bi).map(c=>'<button class="tile on" data-back="'+c.i+'">'+esc(c.t)+'</button>').join("")+'</div></div>').join("");
+$("#pool").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{if(S.cur.done)return;sc=+b.dataset.c;draw()});
+$("#bk").querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{if(S.cur.done)return;if(sc===null){fb("Tap a card first.");return}$("#fb").innerHTML="";pl[sc]=+b.dataset.b;sc=null;draw()});
+$("#bk").querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{if(S.cur.done)return;delete pl[+b.dataset.back];draw()})};draw();
+setActs([{id:"ck",label:"Check",pri:true,fn:()=>{if(Object.keys(pl).length<cd.length){fb("Place every card first.");return}let ok=true;$("#bk").querySelectorAll("[data-back]").forEach(b=>{const c=cd.find(x=>x.i===+b.dataset.back);b.classList.remove("on");b.disabled=true;if(pl[c.i]===c.b)b.classList.add("ok");else{b.classList.add("no");ok=false}});fb(ok?"All in the right group.":"Red cards are in the wrong group.",ok);done(ok)}}])};
+R.mark=t=>{const tk=t.text.split(/\s+/);const sl=new Set();const cl=w=>w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z'-]/g,"");
+const rng=ph=>{const p=ph.split(/\s+/).map(cl);for(let i=0;i<=tk.length-p.length;i++){if(p.every((w,j)=>cl(tk[i+j])===w))return p.map((_,j)=>i+j)}return []};
+const tg=t.mode==="errors"?t.targets.map(x=>Object.assign({},x,{r:rng(x.wrong)})):t.targets.map(x=>({c:x,r:rng(x)}));
+$("#task").innerHTML='<p class="lbl">'+(t.mode==="errors"?"Tap the wrong words":"Tap every word of each chunk")+'</p><p class="prompt" style="font-size:1em">'+rich(t.prompt)+'</p><div>'+tk.map((w,i)=>'<button class="tok" data-i="'+i+'" aria-pressed="false">'+esc(w)+'</button>').join("")+'</div>';
+const bs=[...$("#task").querySelectorAll(".tok")];bs.forEach(b=>b.onclick=()=>{if(S.cur.done)return;const i=+b.dataset.i;sl.has(i)?sl.delete(i):sl.add(i);b.setAttribute("aria-pressed",sl.has(i))});
+setActs([{id:"ck",label:"Check",pri:true,fn:()=>{if(!sl.size){fb("Tap at least one word.");return}const uni=new Set(tg.flatMap(x=>x.r));let ok=true;bs.forEach(b=>{b.disabled=true;b.removeAttribute("aria-pressed")});
+tg.forEach(x=>{const f=t.mode==="errors"?x.r.some(i=>sl.has(i)):x.r.every(i=>sl.has(i));x.f=f;if(!f)ok=false;x.r.forEach(i=>bs[i].classList.add(f?"ok":"miss"))});
+sl.forEach(i=>{if(!uni.has(i)){bs[i].classList.add("no");ok=false}});
+fb(t.mode==="errors"?tg.map(x=>(x.f?"Found: ":"Missed: ")+"<s>"+esc(x.wrong)+"</s>, should be "+esc(x.fix)+(x.why?". "+esc(x.why):"")).join("<br>"):"Chunks: "+tg.map(x=>'<span class="pill">'+esc(x.c)+'</span>').join(" "),ok);done(ok)}}])};
+R.open=t=>{$("#task").innerHTML='<p class="lbl">Write, then check yourself</p><p class="prompt">'+rich(t.prompt)+'</p><div class="hints">'+(t.use||[]).map(u=>'<span class="pill">'+esc(u)+'</span>').join("")+'</div><textarea id="ta" rows="5" placeholder="Your text"></textarea><div id="self"></div>';
+$("#ta").oninput=()=>{$("#fb").innerHTML=""};
+setActs([{id:"dn",label:"Show model",pri:true,fn:()=>{if(!$("#ta").value.trim()){fb("Write something first.");return}$("#fb").innerHTML="";
+$("#self").innerHTML='<p class="lbl" style="margin-top:14px">Check yourself</p>'+(t.checklist||[]).map(c=>'<label class="ckl"><input type="checkbox"> '+esc(c)+'</label>').join("")+'<div class="fb"><p class="lbl">Model</p>'+esc(t.model)+' '+spk(t.model)+'</div>';
+setActs([{id:"gd",label:"Mine is good",pri:true,fn:()=>done(true)},{id:"nw",label:"Needs work",fn:()=>done(false)}])}}])};
+
+/* Підсумок і словник */
+function summary(){S.screen="summary";const n=S.res.filter(r=>r.ok).length;const all=allItems();const ids=[...new Set(S.res.filter(r=>!r.ok).flatMap(r=>r.t.items||[]))];const it=ids.map(id=>all.find(x=>x.id===id)).filter(Boolean);const k=S.act==="mix"?"Mix":ACT[S.act].n;
+app.innerHTML='<div class="top"><button class="ghost" data-go="unit">Activities</button><span class="where">'+STAGES[S.stage-1]+': '+k+'</span></div><div class="task"><p class="score">'+n+' of '+S.res.length+'</p><p class="sub">'+(it.length?"These will come back in your next round:":"Clean run, nothing to repeat.")+'</p>'+it.map(i=>'<div class="di"><span class="pill big">'+esc(i.en)+'</span> '+spk(i.en)+'<p class="sub">'+esc(i.ua)+'</p></div>').join("")+'</div><div class="row"><button data-start="'+S.act+'">Try again</button>'+(S.stage<6?'<button class="pri" data-nextstage="1">Go to '+STAGES[S.stage]+'</button>':"")+'<button data-go="unit">Other activities</button></div>'}
+function dict(){S.screen="dict";const pool=S.units.length?sel():DATA.units;const all=pool.flatMap(u=>u.items.map(i=>Object.assign({},i,{u:u.u})));
+app.innerHTML='<div class="top"><button class="ghost" data-go="home">Back to units</button><span class="where">'+esc(S.units.length?ulabel():"All units")+'</span></div><h2 class="disp">Word list</h2><p class="sub" style="margin-bottom:12px">'+all.length+' words and phrases with their partners and word families.</p><input id="q" type="text" placeholder="Search in English or Ukrainian"><div id="dl" style="margin-top:12px"></div>';
+const draw=()=>{const q=($("#q").value||"").toLowerCase().trim();$("#dl").innerHTML=all.filter(i=>!q||i.en.toLowerCase().includes(q)||i.ua.toLowerCase().includes(q)||(i.col||[]).some(c=>c.toLowerCase().includes(q))).map(i=>'<div class="di"><span class="pill big">'+esc(i.en)+'</span> <span class="fam">'+esc(POS[i.pos]||i.pos||"")+'</span> '+spk(i.en)+' '+dots(store[i.id]||0)+'<p class="sub">'+esc(i.ua)+'. '+esc(i.def)+'. Unit '+i.u+'.</p>'+((i.col||[]).length?'<div style="margin-top:6px">'+i.col.map(c=>'<span class="tag">'+esc(c)+'</span>').join("")+'</div>':"")+((i.fam||[]).length?'<p class="fam">Family: '+i.fam.map(esc).join(", ")+'</p>':"")+'</div>').join("")||'<p class="empty">Nothing found. Try a shorter word.</p>'};$("#q").oninput=draw;draw()}
+
+/* Події */
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.say!==undefined){speak(d.say);return}
+if(b.id==="ddb"){const p=$("#ddp");const open=p.hidden;p.hidden=!open;b.setAttribute("aria-expanded",String(open));return}
+if(d.ddclose){closeDD();$("#ddb").focus();return}
+if(d.all){S.units=DATA.units.map(u=>u.u);app.querySelectorAll("[data-u]").forEach(c=>c.checked=true);refreshHome();return}
+if(d.none){S.units=[];app.querySelectorAll("[data-u]").forEach(c=>c.checked=false);refreshHome();return}
+if(d.go==="home")return home();if(d.go==="unit")return unitScreen();if(d.go==="dict")return dict();
+if(d.stage){S.stage=+d.stage;return unitScreen()}
+if(d.len!==undefined){S.len=+d.len;return unitScreen()}
+if(d.nextstage){S.stage=Math.min(6,S.stage+1);return unitScreen()}
+if(d.start){return start(d.start)}});
+app.addEventListener("change",e=>{const c=e.target;if(c.dataset&&c.dataset.u){const n=+c.dataset.u;S.units=c.checked?[...new Set(S.units.concat(n))]:S.units.filter(x=>x!==n);refreshHome()}});
+document.addEventListener("click",e=>{if(S.screen==="home"&&!e.target.closest(".dd"))closeDD()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.screen==="home")closeDD()});
+if(DATA.units.length===1)S.units=[DATA.units[0].u];
+home();
+</script>
+</body>
+</html>

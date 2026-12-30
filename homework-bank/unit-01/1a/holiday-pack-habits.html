@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two-week pack · 30 December – 11 January</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>/* Outcomes B2 course look (villevian/outcomes-b2-3rd-edition student pages) mapped onto the homework engine's class names */
+:root{--yellow:#F2B900;--yellow-dark:#D9A700;--yellow-soft:#FFF4CC;--ink:#1a1a1a;--muted:#6b6b6b;--line:#e8e8e8;--card:#fff;--bg:#faf9f6;--focus:#FFE68C;--success:#059669;--accent-blue:#2b4a7a;--listen-tint:#f3f6fb;--warmup-tint:#f0f7f4;--warmup-accent:#5a8a71;--leadin-tint:#fdf3ee;--leadin-accent:#c9704b;--leadin-border:#ead3c3}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.55;font-size:15.5px;-webkit-font-smoothing:antialiased}
+i,em{color:inherit}
+/* breadcrumb + lesson head */
+.crumb{max-width:1100px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--ink)}.crumb .sep{opacity:.5}.crumb .cur{color:var(--ink);font-weight:600}
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,360px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+.lesson-due{margin-top:10px;font-size:13px;color:var(--muted);font-weight:600}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px;font-size:13.5px;line-height:1.55}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 40px}
+/* vocabulary toggle */
+details.voc{margin:4px 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow)}
+details.voc summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:14.5px;list-style:none}
+details.voc summary::-webkit-details-marker{display:none}
+details.voc summary::after{content:'▾';float:right;color:var(--yellow-dark)}
+details.voc[open] summary::after{transform:rotate(180deg)}
+details.voc[open]{background:#fffbe8;border-color:#f0d47a;border-left-color:var(--yellow)}
+.vgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:4px 22px 20px}
+.vg h4{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-dark);margin:6px 0 10px;padding-bottom:6px;border-bottom:1px solid #f0d47a}
+.vg span{display:block;font-size:13px;line-height:1.5;font-weight:700;margin:5px 0;background:none;padding:0}
+.vg em.tr{font-weight:400;font-style:italic;color:#6b6b6b}
+/* status + tabs */
+.top{display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:8px}
+.top a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px}.top a:hover{color:var(--ink)}
+.bar{background:var(--card);border:1px solid var(--line);padding:6px 12px;font-size:12.5px;color:var(--muted)}
+.st.ok{color:var(--success);font-weight:600}.st.err{color:#b3261e}
+.tcom{display:none;margin-top:12px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:12px 16px;font-size:14.5px;white-space:pre-wrap}.tcom b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:4px}
+nav{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+nav button{min-width:44px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:700 15px 'Inter',sans-serif;cursor:pointer;padding:0 12px;transition:all .15s}
+nav button:hover{color:var(--ink);border-color:var(--ink)}
+nav button.on{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+main{padding:8px 0 20px}.sec{display:none}.sec.on{display:block}
+/* section head */
+.bsec{margin:30px 0 22px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink);flex-wrap:wrap;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.bsec .sub{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none;margin:0}
+.bsec>.kind{background:var(--yellow);padding:4px 12px}
+/* exercise heading */
+.ins{display:block;font-size:15.5px;font-weight:600;line-height:1.5;margin:26px 0 14px;padding:22px 0 14px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.bsec+.ins,.bsec+.good+div+.ins{border-top:0;padding-top:0}
+.ins b.x{display:block;margin-bottom:10px;font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ins .bl{margin-left:8px;vertical-align:middle}
+.bl{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;background:var(--listen-tint);color:var(--accent-blue);border:1px solid #d9e2ef;margin-left:4px}
+.hint{font-size:13px;color:var(--muted)}
+/* rows */
+.row{padding:10px 12px;margin:6px 0;background:#fafaf7;border:1px solid transparent;transition:all .15s}
+.row:hover{background:#fff;border-color:var(--line)}
+.row:focus-within{background:#fff;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.row .w{display:inline-block;min-width:30px;font-weight:700;color:var(--muted)}
+.ex0{background:var(--yellow-soft);border:1px solid #f0d47a}
+.ex0 .lab{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:2px 7px;margin-right:10px}
+.ex0 .ex0a{color:var(--success);font-weight:600}
+input.g,select.g{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:0;padding:6px 8px;background:#fff;color:var(--ink);max-width:100%}
+input.g:focus,select.g:focus,textarea.g:focus{outline:none;border-color:var(--yellow-dark);box-shadow:0 0 0 3px var(--focus)}
+textarea.g{width:100%;min-height:90px;font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:0;padding:10px 12px;background:#fff}
+textarea.g::placeholder,input.g::placeholder{color:#b8b8b8;font-style:italic}
+.right{border-color:var(--success)!important;background:#ecfdf5!important}.wrong{border-color:#d9534f!important;background:#fdecec!important}
+.fb{display:none;font-size:13.5px;margin-top:4px}.fb.show{display:block}.fb.ok{color:var(--success)}.fb.no{color:#b3261e}
+/* buttons */
+.ctl{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s;background:var(--ink);color:#fff;border-radius:0}
+.btn:hover{background:#333}
+.btn.l{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.l:hover{color:var(--ink);border-color:var(--ink)}
+.res{font-weight:600;color:var(--success);font-size:14px}
+.model{display:none;margin-top:14px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:16px 18px;font-size:14.5px;white-space:pre-wrap}.model.show{display:block}
+/* coloured boxes, as in the course pages */
+.good{background:var(--warmup-tint);border:1px solid #cde0d4;padding:18px 22px;margin:0 0 22px;font-size:14.5px}
+.good h4{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--warmup-accent)}
+.spk{background:var(--listen-tint);border:1px solid #d9e2ef;padding:18px 22px;margin:14px 0;font-size:14.5px}
+.spk h4{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-blue)}
+.spk ol,.spk ul{margin:4px 0 4px 20px;padding:0}.spk li{margin:4px 0}
+.up{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:18px 22px;margin:14px 0;font-size:14.5px}
+.up h4{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--leadin-accent)}
+.up ul{margin:4px 0 4px 20px;padding:0}
+.scr{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ef;padding:12px 14px;font-size:13.5px;margin:10px 0}
+.why{display:block;margin:6px 0 8px;font-size:13px;background:#fff;border-left:3px solid var(--yellow-dark);padding:6px 10px;color:#444}.why i{color:var(--muted)}
+details.rule{margin:14px 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent-blue)}
+details.rule summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:14px;color:var(--accent-blue)}
+details.rule .rb{padding:2px 18px 16px;font-size:14px;line-height:1.65}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.chips span{background:#fffbe8;color:var(--ink);padding:5px 11px;font-size:13px;font-weight:600;border:1px solid #f0d47a}
+.selfa{display:flex;margin-top:18px;border:1px solid var(--line);background:var(--card)}
+.selfa .l{background:var(--yellow);color:var(--ink);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 16px}
+.selfa .r{flex:1;padding:12px 16px;font-size:14px}
+.score button{width:40px;height:40px;border:1px solid var(--line);background:#fff;font:700 15px 'Inter',sans-serif;margin:8px 6px 8px 0;cursor:pointer}
+.score button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.done{display:none;margin-top:12px;background:#ecfdf5;color:var(--success);border:1px solid #a7f3d0;padding:12px 16px;font-weight:600}
+footer{max-width:1100px;margin:32px auto 0;padding:24px 40px 50px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:860px){.crumb{padding:16px 20px 0}.lesson-head{grid-template-columns:1fr;gap:18px;padding:18px 20px 22px}.lesson-title{font-size:26px}.wrap{padding:0 20px}footer{padding:22px 20px 40px}.selfa{flex-direction:column}.ins b.x{font-size:24px}}
+.msn{background:var(--card);border:1px solid var(--line);padding:24px 26px;margin:18px 0;max-width:900px}
+.mh{display:flex;gap:14px;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--line)}.mh b{font-size:16px;font-weight:700;color:var(--ink)}.mh small{display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-top:2px}
+.mn{flex:none;width:34px;height:34px;background:var(--yellow);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center}
+.msn p{margin:8px 0}.msn a{color:var(--accent-blue);font-weight:600}
+.msn.ok{border-color:#a7f3d0;background:#f6fdf9}.msn a.btn{color:#fff;text-decoration:none}
+.prog{font-weight:700;color:var(--success);margin:16px 0 0}.ctl label{font-size:14px}
+@media(max-width:860px){.msn{padding:18px}}
+.howto{margin:6px 0 14px;padding:14px 18px;background:#FFF4CC;border-left:4px solid #F2B900;font-size:15px;line-height:1.55}
+.howto a{color:#1a1a1a;font-weight:600}
+</style></head><body><div style="max-width:1100px;margin:14px auto 0;padding:12px 18px;background:#f3f6fb;border-left:4px solid #2b4a7a;font:14px/1.5 Inter,system-ui,sans-serif;color:#1a1a1a;box-sizing:border-box">📦 <b>Homework bank · template.</b> Answers are not saved on this page. To give it to a student, copy it into their cabinet, set their code, and fill in the parts marked <b>✏️ Teacher</b>. <a href="../../index.html" style="color:#2b4a7a;font-weight:600">← Back to the homework bank</a></div>
+<nav class="crumb"><a href="../../index.html">Homework bank</a><span class="sep">›</span><span>Unit 1 · Entertainment</span><span class="sep">›</span><span class="cur">Two-week pack</span></nav><header class="lesson-head"><div><div class="lesson-tag"><span class="lesson-tag-num">1A</span><span class="lesson-tag-section">Two-week pack · 30 Dec – 11 Jan</span></div><h1 class="lesson-title">Ten small missions</h1><div class="lesson-due">Due: our next lesson · a little every day</div></div><aside class="lesson-outcomes"><div class="lesson-outcomes-label">Goal</div>Keep the habit phrases from Unit 1A alive and come back to our next lesson ready to talk about your habits, then and now. Each mission has a suggested day, but any order is fine. Questions? Write to me in Telegram.</aside></header>
+<div class="wrap"><div class="top"><a href="../../index.html">← Back to the homework bank</a><div class="bar"><span class="st" id="st">Loading…</span></div></div>
+<div class="tcom" id="tcom"><b>💬 Teacher’s comment</b><div id="tcomt"></div></div>
+<div class="howto"><b>How this page works.</b> Do your <a href="homework-habits.html">the homework</a> first, if you haven’t finished it. Then do about one mission a day, in any order (each one has a suggested day). Write in the box under each mission (it saves automatically) and tick <b>Done</b> when you finish it. Before our next lesson, press <b>Send to my teacher</b> at the bottom.</div>
+<p class="prog" id="prog"></p><main><div class="msn" id="m1"><div class="mh"><span class="mn">1</span><div><b>Lexis drill: ten minutes a day</b><small>Suggested: days 1–14 · remember → create</small></div></div><p>Open your <a href="lexis-1a.html"><b>Lexis drill 1A</b></a> and do one round a day. To come back here, tap <b>← Back to the two-week pack</b> at the top of the drill. Start with <b>Remember</b>, and move one step up the stairs when a stage feels easy. The phrases from our lesson are there too: <i>glued to, now and then, on demand, not as much as I’d like to</i>.</p>
+<textarea class="g" data-k="m1" placeholder="Days I did it, and which stage I reached:" style="min-height:60px"></textarea><div class="ctl"><label style="font-weight:600"><input type="checkbox" class="dn" data-d="d1"> Done</label><input class="g" type="hidden" data-k="d1"></div></div><div class="msn" id="m2"><div class="mh"><span class="mn">2</span><div><b>Listening: Christmas habits, then and now</b><small>Suggested: day 2 · understand</small></div></div><p>Two friends, Jessica and Mike, compare their Christmas now with when they were kids. Same habit phrases as in our lesson, a new conversation (about 2 minutes). Open the page, listen and do the tasks there.</p>
+<p><a class="btn" href="https://villevian.github.io/Outcomes-B2-3rd-edition/units/unit-01-entertainment/1a-what-kind-of-things/student/listening-extra-christmas.html" target="_blank" rel="noopener">🎧 Open the listening (new tab)</a></p><p class="hint">The listening opens in a new tab. When you finish the tasks there, close that tab and you are back on this page.</p>
+<p>Then come back and write: <b>five habit phrases you heard</b>, and <b>one thing that changed in your family’s Christmas</b> (or New Year) since you were a child.</p>
+<textarea class="g" data-k="m2" placeholder="Phrases I heard: used to …, …&#10;In my family, we used to … Now we tend to …" style="min-height:100px"></textarea><div class="ctl"><label style="font-weight:600"><input type="checkbox" class="dn" data-d="d2"> Done</label><input class="g" type="hidden" data-k="d2"></div></div><div class="msn" id="m3"><div class="mh"><span class="mn">3</span><div><b>Your Lisbon story</b><small>Suggested: day 3 · apply</small></div></div><p>Voice message, 1–2 minutes: your trip to Lisbon. How many times have you been there? What do you tend to do there? How did you spend this trip? What do you want to do next time?</p>
+<div class="up"><h4>Use</h4><ul><li><i>It’s the fifth time I’ve been to Lisbon.</i></li><li><i>We tend to… · now and then · hardly ever</i></li><li><i>We spent the whole day + -ing</i> (twice!)</li><li><i>We had a great time</i> (not <i>passed</i>)</li></ul></div><p class="hint">🎙 Send your voice message to me in our Telegram chat. If you want, practise with ChatGPT first.</p>
+<div class="spk"><h4>🤖 Practise with ChatGPT</h4>Open ChatGPT (voice mode is best), paste the prompt and answer out loud.<pre class="scr" id="p3">I&#x27;m practising English (level B2). I&#x27;m going to tell you about my trip to Lisbon in 1–2 minutes. Please listen and then give me feedback like a friendly teacher:
+1. Three things I said naturally.
+2. My grammar mistakes, especially: &quot;It&#x27;s the first / fifth time I&#x27;ve…&quot; (Present Perfect), &quot;spend time + -ing&quot;, past tense for a finished trip, tend to / used to / would.
+3. Word-for-word translations from Ukrainian (for example &quot;pass a good time&quot;) and a more natural English version.
+4. A corrected version of my story that keeps my words as much as possible.
+Then ask me two follow-up questions about the trip.</pre><button class="btn" onclick="cpy('p3',this)">Copy prompt</button></div><div class="ctl"><label style="font-weight:600"><input type="checkbox" class="dn" data-d="d3"> Done</label><input class="g" type="hidden" data-k="d3"></div></div><div class="msn" id="m4"><div class="mh"><span class="mn">4</span><div><b>Habit audit</b><small>Suggested: days 4–6 · analyse</small></div></div><p>For three days, notice how often you really do these things: check your phone, read, walk, watch TV or series, work on your laptop after hours. Make quick notes. Then write <b>five honest sentences</b> with the chunks:</p>
+<div class="chips"><span>more often than I should</span><span>probably less than I think I do</span><span>not as much as I’d like to</span><span>less often than I used to</span><span>more than I expected</span></div>
+<textarea class="g" data-k="m4" placeholder="My notes: …&#10;1. I check my phone more often than I should: …" style="min-height:130px"></textarea><div class="ctl"><label style="font-weight:600"><input type="checkbox" class="dn" data-d="d4"> Done</label><input class="g" type="hidden" data-k="d4"></div></div><div class="msn" id="m5"><div class="mh"><span class="mn">5</span><div><b>“Do you … much?” family survey</b><small>Suggested: day 7 · apply</small></div></div><p>Ask three people at home (in any language) four “Do you … much?” questions: <i>Do you read much? Do you go out much? Do you watch TV much? Do you play games much?</i> Then report their answers in English, six sentences, without the word <i>usually</i>.</p>
+<div class="chips"><span>tends to</span><span>doesn’t tend to</span><span>hardly ever</span><span>now and then</span><span>not as a rule</span><span>all the time</span><span>is glued to</span><span>is really into</span></div>
+<textarea class="g" data-k="m5" placeholder="My brother is really into … and he … all the time.&#10;Another person hardly ever …" style="min-height:110px"></textarea><div class="ctl"><label style="font-weight:600"><input type="checkbox" class="dn" data-d="d5"> Done</label><input class="g" type="hidden" data-k="d5"></div></div><div class="msn" id="m6"><div class="mh"><span class="mn">6</span><div><b>Watch something on demand, then review it</b><small>Suggested: days 8–9 · evaluate</small></div></div><p>Watch a film or an episode of a series these two weeks, whenever you like: on demand! Then write a short review (80–100 words) as if for a friend. Was it hilarious, gripping, a bit over-the-top? Would you recommend it?</p>
+<div class="chips"><span>hilarious</span><span>it cracked me up</span><span>gripping</span><span>disturbing</span><span>raises sensitive issues</span><span>over-the-top</span><span>uplifting</span><span>weird</span><span>dreadful</span><span>catchy</span><span>not really my kind of thing</span></div>
+<p class="hint">Want examples first? Listen to <a href="https://villevian.github.io/Outcomes-B2-3rd-edition/units/unit-01-entertainment/1a-what-kind-of-things/student/listening-extra-how-did-you-like-it.html" target="_blank" rel="noopener">How did you like it?</a> (opens in a new tab): two people talk about films and books with these adjectives.</p>
+<textarea class="g" data-k="m6" placeholder="Last night I watched … on demand. It was …" style="min-height:130px"></textarea><div class="ctl"><label style="font-weight:600"><input type="checkbox" class="dn" data-d="d6"> Done</label><input class="g" type="hidden" data-k="d6"></div></div><div class="msn" id="m7"><div class="mh"><span class="mn">7</span><div><b>Small talk with a UK colleague</b><small>Suggested: day 10 · create</small></div></div><p>A role-play with ChatGPT. A new colleague from the UK office asks you about your habits before an online meeting. Answer like the people in our listening: a habit phrase plus one detail.</p>
+<div class="spk"><h4>🤖 Practise with ChatGPT</h4>Open ChatGPT (voice mode is best), paste the prompt and answer out loud.<pre class="scr" id="p7">Let&#x27;s do a role-play to practise my English (level B2). You are Tom, a friendly new colleague from our London office. I work in an office. We are waiting for an online meeting to start and making small talk.
+Ask me about my habits, one question at a time: for example &quot;Do you work from home much?&quot;, &quot;Do you travel for work much?&quot;, &quot;Do you read much?&quot;, &quot;Do you go out much in your city?&quot;. React naturally to my answers and sometimes share your own habits.
+Use and encourage these phrases: tend to, used to, would, now and then, once in a while, hardly ever, not as a rule, not as much as I&#x27;d like to, more often than I should.
+After 8 questions, stop the role-play and give me feedback: what sounded natural, my mistakes with corrections, and 5 phrases I could add next time.</pre><button class="btn" onclick="cpy('p7',this)">Copy prompt</button></div>
+<textarea class="g" data-k="m7" placeholder="Phrases I used well / mistakes ChatGPT found:" style="min-height:70px"></textarea><div class="ctl"><label style="font-weight:600"><input type="checkbox" class="dn" data-d="d7"> Done</label><input class="g" type="hidden" data-k="d7"></div></div><div class="msn" id="m8"><div class="mh"><span class="mn">8</span><div><b>A childhood ritual with would</b><small>Suggested: day 11 · create</small></div></div><p>Write 6–8 sentences about a ritual from your childhood: New Year’s Eve, a summer at your grandparents’, or a normal school morning. Start with <i>used to</i> once, then tell the whole series of actions with <i>would (’d)</i>, at least four times. Then read it aloud and record yourself once.</p>
+<details class="rule"><summary>📘 Відкрий, подивись правило: would for a series of actions</summary><div class="rb"><i>When I was a child, I used to wake up pretty early, even earlier than my parents. I’d make my breakfast myself and watch TV. I’d play with my dolls until they woke up.</i><br>Would only with action verbs (make, play, go), not with states (think, love, believe, have = own): ✗ <i>I would love</i> → ✓ <i>I used to love</i>.</div></details>
+<textarea class="g" data-k="m8" placeholder="When I was a child, every New Year’s Eve we used to … We’d … Then I’d …" style="min-height:140px"></textarea><div class="ctl"><label style="font-weight:600"><input type="checkbox" class="dn" data-d="d8"> Done</label><input class="g" type="hidden" data-k="d8"></div></div><div class="msn" id="m9"><div class="mh"><span class="mn">9</span><div><b>Habits for 2027</b><small>Suggested: day 12 · evaluate</small></div></div><p>Five habits for the new year: what do you tend to do now, and what would you like to change? One sentence each.</p>
+<div class="chips"><span>I tend to …, but I’d like to …</span><span>I … more often than I should, so …</span><span>I don’t … as much as I’d like to, so …</span><span>I used to …, and I want to start again</span></div>
+<textarea class="g" data-k="m9" placeholder="1. I tend to check my work mail late in the evening, but I’d like to …" style="min-height:110px"></textarea><div class="ctl"><label style="font-weight:600"><input type="checkbox" class="dn" data-d="d9"> Done</label><input class="g" type="hidden" data-k="d9"></div></div><div class="msn" id="m10"><div class="mh"><span class="mn">10</span><div><b>Final voice message: me and my habits, then and now</b><small>Suggested: days 13–14, before our next lesson · create</small></div></div><p>A 2-minute voice message to me in Telegram. Bring together everything from these two weeks: what you used to do, what you’d do as a child, what you tend to do now, and one habit you want to change in 2027.</p>
+<div class="up"><h4>Checklist</h4><ul><li><i>used to</i> once, <i>would</i> at least twice, <i>tend to</i> once</li><li>two “how often” phrases and one “than I …” chunk</li><li>no <i>usually</i> twice in a row; a short pause instead of <i>uh</i></li><li>listen once before you send it</li></ul></div>
+<div class="spk"><h4>🤖 Practise with ChatGPT</h4>Open ChatGPT (voice mode is best), paste the prompt and answer out loud.<pre class="scr" id="p10">I&#x27;m preparing a 2-minute voice message for my English teacher about my habits, then and now (level B2). I will say it to you first. Please check:
+1. used to / would / tend to (would is not used with state verbs like think, love, believe);
+2. how-often phrases and chunks like &quot;not as much as I&#x27;d like to&quot;, &quot;more often than I should&quot;;
+3. past tense for finished things and word-for-word translations from Ukrainian.
+Give me my mistakes with corrections, then a short list of what to improve before I record it again. Don&#x27;t rewrite the whole text; keep it mine.</pre><button class="btn" onclick="cpy('p10',this)">Copy prompt</button></div>
+<textarea class="g" data-k="m10" placeholder="Notes for my message:" style="min-height:70px"></textarea><div class="ctl"><label style="font-weight:600"><input type="checkbox" class="dn" data-d="d10"> Done</label><input class="g" type="hidden" data-k="d10"></div></div>
+<div class="ctl" style="margin-top:26px"><button class="btn" id="submit">Send to my teacher</button><span class="st" id="st2"></span></div>
+<div class="done" id="done">✓ Sent to your teacher. You can still change your answers: they save automatically.</div><p style="margin-top:18px"><a href="../../index.html" style="font-weight:600;color:#1a1a1a;text-decoration:none;border-bottom:2px solid #F2B900">← Back to the homework bank</a></p></main></div>
+<footer>Two-week pack after our lesson. Valentyna Hordiienko · Middle Learning Architect</footer><script>
+const SB_URL="https://zuegojpfhgigsvyrnymt.supabase.co",SB_KEY="sb_publishable__Xn8xRhne9Hp2ckaXu6xCQ_MOe52bng";
+const LESSON="BANK Outcomes B2 1A: two-week pack habits";const STUDENT_CODE="";const KEY={};
+const rpc=(f,b)=>fetch(SB_URL+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null});
+const $=id=>document.getElementById(id);let student="",timer=null,submitted=false,ready=false;
+const norm=s=>(s||"").toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").replace(/[.!?]+$/,"").trim();
+const okv=(k,v)=>KEY[k].some(x=>norm(x)===norm(v));
+function collect(){const a={};document.querySelectorAll("input.g[data-k],select.g[data-k],textarea.g[data-k]").forEach(x=>a[x.dataset.k]=x.value);
+ document.querySelectorAll("input[type=radio][data-k]:checked").forEach(x=>a[x.dataset.k]=x.value);const s=document.querySelector("#score .on");a.self=s?+s.dataset.v:null;return a}
+function fill(a){document.querySelectorAll("input.g[data-k],select.g[data-k],textarea.g[data-k]").forEach(x=>{if(a[x.dataset.k]!=null)x.value=a[x.dataset.k]});
+ document.querySelectorAll("input[type=radio][data-k]").forEach(x=>x.checked=a[x.dataset.k]===x.value);document.querySelectorAll("#score button").forEach(b=>b.classList.toggle("on",a.self!=null&&+b.dataset.v===a.self));if(window.afterFill)afterFill()}
+function scores(){const a=collect(),r={};for(const k in KEY){const p=k.replace(/_[^_]+$/,"");r[p]=r[p]||[0,0];r[p][1]++;if(a[k]!=null&&okv(k,a[k]))r[p][0]++}const o={};for(const p in r)o[p]=r[p][0]+"/"+r[p][1];return o}
+function status(t,c=""){$("st").textContent=t;$("st").className="st "+c}
+function local(){try{localStorage.setItem("hw:"+LESSON+":"+(STUDENT_CODE||"preview"),JSON.stringify(collect()))}catch(e){}}
+async function save(){if(!ready)return;local();if(!STUDENT_CODE){status("Template preview — answers are not sent anywhere.");return}status("Saving…");
+ try{await rpc("save_hw",{p_code:STUDENT_CODE,p_lesson:LESSON,p_answers:collect(),p_score:scores(),p_submitted:submitted});status("Saved ✓ "+new Date().toLocaleTimeString().slice(0,5),"ok")}
+ catch(e){status("Not saved online — check your internet. Your answers are kept on this device.","err")}}
+function later(){clearTimeout(timer);timer=setTimeout(save,1200)}
+async function start(){let a=null;if(STUDENT_CODE){try{const r=await rpc("get_my_hw",{p_code:STUDENT_CODE,p_lesson:LESSON});const d=r&&r[0];
+ if(d){student=d.name;if(d.answers){a=d.answers;submitted=!!d.submitted;if(submitted)$("done").style.display="block"}if(d.teacher_comment){$("tcomt").textContent=d.teacher_comment;$("tcom").style.display="block"}}}catch(e){}}
+ if(!a){try{a=JSON.parse(localStorage.getItem("hw:"+LESSON+":"+(STUDENT_CODE||"preview"))||localStorage.getItem("hw:"+LESSON+":preview")||"null")}catch(e){}}if(a)fill(a);ready=true;
+ if(!STUDENT_CODE)status("Template preview — answers are not sent anywhere.");else status(student?(a?"Welcome back, "+student+"! Your answers are loaded.":"Hi, "+student+"! Your answers save automatically."):"Your answers save automatically.","ok")}
+function fbk(k,ok,txt){const f=$("fb_"+k);if(!f)return;f.className="fb show "+(ok?"ok":"no");f.querySelector(".h").innerHTML=txt}
+function chkSet(p){let n=0,t=0;for(const k in KEY){if(k.replace(/_[^_]+$/,"")!==p)continue;const el=document.querySelector(`.g[data-k="${k}"]`);if(!el)continue;t++;const ok=okv(k,el.value);if(ok)n++;
+ el.classList.remove("right","wrong");el.classList.add(ok?"right":"wrong");fbk(k,ok,ok?"✓":"✗ <b>"+KEY[k][0]+"</b>")}$("r_"+p).textContent=n+" / "+t+(n===t?" ✓ Well done!":"");save()}
+function chkRad(p,why){let n=0,t=0;for(const k in KEY){if(k.replace(/_[^_]+$/,"")!==p)continue;t++;const s=document.querySelector(`input[data-k="${k}"]:checked`);const ok=!!s&&okv(k,s.value);if(ok)n++;
+ const w=(why&&why[k])?" "+why[k]:"";fbk(k,ok,(ok?"✓":"✗ <b>"+KEY[k][0]+"</b>")+w)}$("r_"+p).textContent=n+" / "+t+(n===t?" ✓ Well done!":"");save()}
+function model(id){$(id).classList.toggle("show")}
+document.querySelectorAll("#score button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#score button").forEach(x=>x.classList.remove("on"));b.classList.add("on");later()});
+document.addEventListener("input",e=>{if(e.target.closest("main"))later()});document.addEventListener("change",e=>{if(e.target.closest("main"))later()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.sec").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(b.dataset.s).classList.add("on");scrollTo(0,0)});
+$("submit").onclick=async()=>{submitted=true;await save();$("done").style.display="block"};
+
+
+function cpy(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{const o=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=o,1500)}).catch(()=>{})}
+function prog(){let n=0;document.querySelectorAll('.dn').forEach(c=>{const h=document.querySelector('[data-k="'+c.dataset.d+'"]');c.checked=h.value==='1';c.closest('.msn').classList.toggle('ok',c.checked);if(c.checked)n++});$('prog').textContent=n+' of 10 missions done'+(n===10?' 🎉':'')}
+document.querySelectorAll('.dn').forEach(c=>c.onchange=()=>{document.querySelector('[data-k="'+c.dataset.d+'"]').value=c.checked?'1':'';prog();later()});
+window.afterFill=prog;prog();
+start();
+</script></body></html>
