@@ -56,7 +56,7 @@ main{padding-top:26px!important}html{scroll-padding-top:110px}body.layout-horizo
 body.layout-horizontal .work-area{grid-template-columns:minmax(340px,32%) minmax(0,1fr)}
 .band{display:grid;gap:12px;margin:0 0 28px;height:clamp(200px,17vw,380px)}.band.b2{grid-template-columns:1.4fr 1fr}.band.b3{grid-template-columns:1.3fr 1fr 1fr}.band.b4{grid-template-columns:repeat(4,1fr)}
 .band figure{position:relative;margin:0;overflow:hidden;min-width:0;min-height:0}.band img{width:100%;height:100%;object-fit:cover;display:block}.band figcaption{position:absolute;left:0;bottom:0;background:#fff;font-size:13px;padding:6px 12px}
-.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px;margin-bottom:22px;grid-column:1/-1}.pc{background:#fff;border:1px solid var(--line,#e8e8e8);display:flex;flex-direction:column}.pc .ph{aspect-ratio:3/2;overflow:hidden}.pc img{width:100%;height:100%;object-fit:cover;display:block}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),260px));gap:16px;margin-bottom:22px;grid-column:1/-1}.pc{background:#fff;border:1px solid var(--line,#e8e8e8);display:flex;flex-direction:column}.pc .ph{aspect-ratio:3/2;overflow:hidden}.pc img{width:100%;height:100%;object-fit:cover;display:block}
 .pc .tx{padding:12px 14px 14px;font-size:14px;line-height:1.5}.pc .tx b{display:block;font-size:16.5px;line-height:1.3}.pc .vt-gloss{display:block;margin-top:3px}
 .vocab-toggle-panel>div:has(.vt-group-head):not(:has(.vt-item:not([hidden]))){display:none}
 .cred{margin:0 auto 24px;font-size:12.5px;color:#6b6b6b}.cred summary{cursor:pointer;min-height:32px}.cred ul{columns:2;padding-left:18px}.cred a{color:inherit}
@@ -85,13 +85,16 @@ L={'1A':('coll','50% 35%',['aud','mic','pop','talk','lift','back']),'1B':('aud',
 '15A':('bors','50% 50%',['bors','veg','wok','varen']),'15B':('ramen','50% 50%',['ramen','varen','wok','pop']),'15C':('veg','50% 50%',['waste','street','veg','mic']),
 '16A':('phone','50% 50%',['phone','cowork','clock','talk']),'16B':('stall','50% 45%',['stall','bees','proto','mic']),'16C':('bulb','50% 40%',['bulb','proto','phone','mic'])}
 CARDS={}
+# only words that a picture explains at once; abstract words stay as text
+for l in open(HERE+'cards.txt'):
+    c,v=l.strip().split('|');CARDS[c]=dict(x.split('=') for x in v.split(';'))
 BANDS={('2A','vocabulary'):['pain','viln','roth'],('2A','listening'):['bri','boa','roth'],('2A','grammar'):['hall','cast'],('2A','conversations'):['schl','bost','albe'],('2A','practice'):['guid','brug','cube','posi']}
 DROP={('2A','listening'),('2A','conversations'),('2A','grammar'),('2A','practice'),('2A','vocabulary')}
 # SPOIL: in "guess" and "remember" tasks the header and the step photos must not show the answer
 L.update({'3B':('pegs','50% 50%',['pegs','shoes','clock','bag']),'7A':('light','50% 60%',['rain','fog','flood','light']),'9C':('cowork','50% 50%',['cowork','talk','bulb','talk']),'12C':('surg','50% 40%',['wait','bag','hotel','talk']),'13C':('cake','50% 50%',['cake','wed','gran','talk']),'15B':('ramen','50% 50%',['ramen','stea','wok','pop']),'16A':('talk','50% 40%',['talk','cowork','clock','talk'])})
 L['16A']=('talk','50% 40%',['talk','card','bulb','truc'])
 for c,(k,ph,*_) in PTK.D.items():
-    if k in('zoom','memory'): assert not set(ph)&{L[c][0],*L[c][2]},c
+    if k in('zoom','memory'): assert not set(ph)&{L[c][0],*L[c][2],*CARDS.get(c,{}).values()},c
 def sub1(rx,rep,s): return re.sub(rx,lambda m:rep,s,count=1,flags=re.S)
 def lesson(code,d):
     hero,pos,th=L[code];S=ORDER.get(code) or [f for f in('vocabulary','reading','listening','grammar','speaking') if os.path.exists(f'{d}/student/{f}.html')]

@@ -23,7 +23,7 @@ All texts here are our own. Publisher texts, tests and keys do not go into this 
 
 `photostyle.py` gives every lesson the photo look (photo header, picture steps, photo bands) and puts a picture task at the start of each lesson in Units 3–16. Run it **last** (after `gen.py` or `images.py`). It can be run again safely.
 
-Pictures are not used as a dictionary. A picture is there only when the task needs it.
+In Key vocabulary only some words have a picture: describing adjectives, objects and actions that you can see (`cards.txt`). Abstract words stay as text.
 
 - `tasks.txt`: one line per lesson: lesson | kind of task | pictures | instruction | personal question | possible answer
 - `ptasks.py`: the nine kinds: zoom, memory, odd, rank, story, moment, compare, caption, guess
