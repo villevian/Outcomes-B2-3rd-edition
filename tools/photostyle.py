@@ -146,3 +146,5 @@ open(ROOT+'tools/pictures-2.html','w').write('<!doctype html><html lang="en"><me
 # zoom check: what the student sees first in the "guess from a detail" tasks
 z=''.join(f'<div style="grid-column:span 2;aspect-ratio:16/9;overflow:hidden"><img style="height:100%;transform:scale(4)" src="{url(v[1][0],960)}" alt=""></div>' for c,v in PTK.D.items() if v[0]=='zoom')
 f=ROOT+'tools/pictures-2.html';t=open(f).read();open(f,'w').write(t.replace('</style>','</style>'+z,1))
+
+import kitchen;kitchen.run(R)

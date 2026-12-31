@@ -29,3 +29,4 @@ In Key vocabulary only some words have a picture: describing adjectives, objects
 - `ptasks.py`: the nine kinds: zoom, memory, odd, rank, story, moment, compare, caption, guess
 - `newpics.txt`: extra pictures with author and licence
 - `pictures-2.html`: contact sheet with the extra pictures
+- `kitchen.py`: lesson 15A only: 22 drawn kitchen verbs (our own SVG, no licence needed) and the exercises around them

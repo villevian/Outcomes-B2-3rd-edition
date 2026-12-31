@@ -17,6 +17,5 @@
 11C|be stuck in traffic=jam;overtake=over;go through a red light=ligh;a pedestrian=pede
 13A|get engaged=ring;be expecting=preg
 14C|hit the jackpot=slot;a gamble=roul
-15A|chop=chop;grate=grat;stir=stir;simmer=simm;be greasy=frie
 15B|mouth-watering=chcl;reheat=micr;overeat=buff
 15C|leftovers=left;grow your own=gard;be past its sell-by date=expi
